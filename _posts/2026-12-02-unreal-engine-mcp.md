@@ -12,7 +12,7 @@ alternate: /en/unreal-engine-mcp/
 toc_style: dashes
 related_posts: false
 listed: true
-cover: assets/img/posts/unreal-engine-mcp/cover.jpg
+cover: assets/img/posts/unreal-engine-mcp/cover.png
 summary: "实测 UE 5.8.1 的 MCP 服务：握手、三个入口、830 个工具，以及一次让 Agent 改灯再改回的完整记录。"
 card_tags: ["Unreal Engine", "MCP", "Agent"]
 ---

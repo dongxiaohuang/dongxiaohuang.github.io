@@ -13,14 +13,17 @@ sitemap: false
 <title>EN / 中文</title>
 <script>
   // Swaps the referring page to its other-language URL: /x/ <-> /zh/x/, plus the essay pairs
-  // from _data/published_essays.yml. Pages with no translation fall back to that language's home.
+  // from _data/published_essays.yml and posts that name their translation in `alternate`.
+  // Pages with no translation fall back to that language's home.
   var pages = {
     {%- for p in site.pages -%}{%- if p.url contains '.' -%}{%- continue -%}{%- endif -%}{{ p.url | jsonify }}: 1,{%- endfor -%}
     {%- for p in site.projects -%}{{ p.url | jsonify }}: 1,{%- endfor -%}
     {%- for p in site.news -%}{{ p.url | jsonify }}: 1,{%- endfor -%}
+    {%- for p in site.posts -%}{{ p.url | jsonify }}: 1,{%- endfor -%}
   };
   var pairs = {
     {%- for e in site.data.published_essays.essays -%}{%- if e.live -%}{{ e.zh_permalink | jsonify }}: {{ e.en_permalink | jsonify }}, {{ e.en_permalink | jsonify }}: {{ e.zh_permalink | jsonify }},{%- endif -%}{%- endfor -%}
+    {%- for p in site.posts -%}{%- if p.alternate -%}{{ p.url | jsonify }}: {{ p.alternate | jsonify }},{%- endif -%}{%- endfor -%}
   };
   var from = "/";
   try {

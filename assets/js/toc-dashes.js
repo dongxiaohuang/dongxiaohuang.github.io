@@ -1,6 +1,7 @@
 // Dash table of contents, enabled with `toc_style: dashes` in front matter (see _plugins/toc_style.rb).
-// Wide screens get a fixed column of dashes on the left, one per h2/h3, that opens into the heading list
-// on hover or keyboard focus. Narrower screens get a collapsible list at the top of the post instead.
+// Wide screens get a fixed column of short dashes on the left, one per h2/h3, with the current section
+// darker. Hovering, focusing or clicking the column opens a card with the heading titles beside it.
+// Narrower screens get a collapsible list at the top of the post instead.
 (function () {
   var script = document.currentScript;
   var content = document.querySelector("#markdown-content") || document.querySelector(".post-content");
@@ -14,53 +15,79 @@
   var lang = (script && script.dataset.lang) || document.documentElement.lang || "en";
   var label = lang.indexOf("zh") === 0 ? "目录" : "Contents";
 
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function level(h) {
+    return h.tagName === "H3" ? "toc-dashes-h3" : "toc-dashes-h2";
+  }
+
   function buildList(className) {
-    var list = document.createElement("ol");
-    list.className = className;
-    return list;
+    var list = el("ol", className);
+    var items = headings.map(function (h) {
+      var item = el("li", "toc-dashes-item " + level(h));
+      var link = el("a", "", h.textContent.trim());
+      link.href = "#" + h.id;
+      item.append(link);
+      list.append(item);
+      return item;
+    });
+    return { list: list, items: items };
   }
 
-  function buildItem(h) {
-    var item = document.createElement("li");
-    item.className = h.tagName === "H3" ? "toc-dashes-item toc-dashes-h3" : "toc-dashes-item toc-dashes-h2";
-    var link = document.createElement("a");
-    link.href = "#" + h.id;
-    var dash = document.createElement("span");
-    dash.className = "toc-dashes-dash";
-    dash.setAttribute("aria-hidden", "true");
-    var text = document.createElement("span");
-    text.className = "toc-dashes-text";
-    text.textContent = h.textContent.trim();
-    link.append(dash, text);
-    item.append(link);
-    return item;
-  }
-
-  var nav = document.createElement("nav");
-  nav.className = "toc-dashes";
-  nav.setAttribute("aria-label", label);
-  var navList = buildList("toc-dashes-list");
-  nav.append(navList);
-
-  var inline = document.createElement("details");
-  inline.className = "toc-dashes-inline";
-  var summary = document.createElement("summary");
-  summary.textContent = label;
-  var inlineList = buildList("toc-dashes-inline-list");
-  inline.append(summary, inlineList);
-
-  var rows = headings.map(function (h, i) {
+  headings.forEach(function (h, i) {
     if (!h.id) h.id = "section-" + (i + 1);
     h.classList.add("toc-dashes-target");
-    var row = buildItem(h);
-    navList.append(row);
-    inlineList.append(buildItem(h));
-    return row;
   });
 
-  document.body.append(nav);
+  var root = el("div", "toc-dashes");
+  var rail = el("button", "toc-dashes-rail");
+  rail.type = "button";
+  rail.setAttribute("aria-label", label);
+  rail.setAttribute("aria-expanded", "false");
+  var dashes = headings.map(function (h) {
+    var dash = el("span", "toc-dashes-dash " + level(h));
+    rail.append(dash);
+    return dash;
+  });
+
+  var panel = el("nav", "toc-dashes-panel");
+  panel.setAttribute("aria-label", label);
+  var card = el("div", "toc-dashes-card");
+  var panelList = buildList("toc-dashes-list");
+  card.append(el("div", "toc-dashes-title", label), panelList.list);
+  panel.append(card);
+  root.append(rail, panel);
+  document.body.append(root);
+
+  var inline = el("details", "toc-dashes-inline");
+  inline.append(el("summary", "", label), buildList("toc-dashes-inline-list").list);
   var langSwitch = content.querySelector(":scope > .post-lang-switch");
   content.insertBefore(inline, langSwitch ? langSwitch.nextSibling : content.firstChild);
+
+  function setOpen(open) {
+    root.classList.toggle("is-open", open);
+    rail.setAttribute("aria-expanded", String(open));
+  }
+  rail.addEventListener("click", function () {
+    setOpen(!root.classList.contains("is-open"));
+  });
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) {
+      setOpen(false);
+      event.target.blur();
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (!root.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
 
   var current = -1;
   function update() {
@@ -72,8 +99,10 @@
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
     if (index === current) return;
-    if (current >= 0) rows[current].classList.remove("is-active");
-    if (index >= 0) rows[index].classList.add("is-active");
+    [dashes, panelList.items].forEach(function (group) {
+      if (current >= 0) group[current].classList.remove("is-active");
+      if (index >= 0) group[index].classList.add("is-active");
+    });
     current = index;
   }
 
