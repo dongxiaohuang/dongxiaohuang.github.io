@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>图解 Unreal Engine MCP</title><style>*{box-sizing:border-box}
+<script>/* figure-only mode: keep the full article hidden until the figure is laid out (see the end of this file) */if(/^#only-/.test(location.hash))document.documentElement.classList.add("only-boot")</script><style>html.only-boot body{visibility:hidden}</style>
+<title>The Illustrated Unreal Engine MCP</title><style>*{box-sizing:border-box}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#222;font-size:18px;line-height:1.5;background:#fff}
 .wrap{max-width:940px;margin:0 auto;padding:0 24px 80px}
 header.site{padding:28px 0 18px;border-bottom:1px solid #e6e6e6}
@@ -2792,6 +2793,7 @@ window.renderFinal=()=>{window.FROZEN=true;document.body.classList.add('static')
 /* figure-only mode: ...html#only-<id> shows just that figure (used for per-figure embeds in notes).
    Every embedded figure is zoomed so its CONTENT is the same width (FIGW px, capped by the pane), then reports its height to the note. */
 (function(){const m=location.hash.match(/^#only-(\w+)/);if(!m)return;const id=m[1];
+  setTimeout(()=>document.documentElement.classList.remove('only-boot'),3000);
   document.body.classList.add('only');
   document.querySelectorAll('.wrap > *').forEach(e=>{if(e.id!=='fig-'+id)e.style.display='none'});
   const f=document.getElementById('fig-'+id);if(f){f.style.margin='0 auto';f.style.padding='8px 0'}
@@ -2799,6 +2801,7 @@ window.renderFinal=()=>{window.FROZEN=true;document.body.classList.add('static')
   const fit = () => {
     if (!f) return;
     window.__fig = {nat: f.clientWidth, zoom: 1};
+    document.documentElement.classList.remove('only-boot');
     parent.postMessage({figH: Math.ceil(f.getBoundingClientRect().height) + 16, fig: id}, "*");
   };
   setTimeout(()=>{f&&f._f&&f._f.play&&f._f.play();setTimeout(fit,150)},250);
