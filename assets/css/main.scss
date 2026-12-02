@@ -283,10 +283,6 @@ html[data-theme="dark"] .figure-frame {
   background-color: #fbfaf6;
 }
 
-.post-lang-switch {
-  font-size: 0.9rem;
-}
-
 // Dash table of contents (assets/js/toc-dashes.js): a fixed column of short dashes on wide screens
 // that opens a card of headings beside it, and a collapsible list at the top of the post otherwise.
 .toc-dashes-target {
@@ -369,10 +365,10 @@ html[data-theme="dark"] .figure-frame {
 }
 
 .toc-dashes-card {
-  width: 280px;
-  max-height: min(80vh, 640px);
+  width: 248px;
+  max-height: min(80vh, 600px);
   overflow-y: auto;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid var(--global-divider-color);
   border-radius: 8px;
   background: var(--global-card-bg-color);
@@ -381,19 +377,19 @@ html[data-theme="dark"] .figure-frame {
     0 2px 4px -2px rgba(0, 0, 0, 0.05);
 
   .toc-dashes-title {
-    padding: 4px;
-    color: var(--global-text-color);
-    font-size: 11px;
+    padding: 4px 6px 6px;
+    color: var(--global-text-color-light);
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    line-height: 20px;
+    letter-spacing: 0.06em;
+    line-height: 16px;
     text-transform: uppercase;
   }
 
   .toc-dashes-list {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -401,11 +397,11 @@ html[data-theme="dark"] .figure-frame {
 
   a {
     display: block;
-    padding: 6px 4px;
+    padding: 4px 6px;
     border-radius: 4px;
     color: var(--global-text-color-light);
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 1.4;
     text-decoration: none;
     transition:
       color 0.15s,
@@ -419,12 +415,23 @@ html[data-theme="dark"] .figure-frame {
   }
 
   .toc-dashes-h3 a {
-    padding-left: 16px;
+    padding-left: 18px;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  &:lang(zh) a {
+    font-size: 13px;
+  }
+
+  &:lang(zh) .toc-dashes-h3 a {
+    font-size: 12px;
   }
 
   .is-active a {
     color: var(--global-text-color);
     font-weight: 500;
+    opacity: 1;
   }
 }
 

@@ -66,8 +66,7 @@
 
   var inline = el("details", "toc-dashes-inline");
   inline.append(el("summary", "", label), buildList("toc-dashes-inline-list").list);
-  var langSwitch = content.querySelector(":scope > .post-lang-switch");
-  content.insertBefore(inline, langSwitch ? langSwitch.nextSibling : content.firstChild);
+  content.insertBefore(inline, content.firstChild);
 
   function setOpen(open) {
     root.classList.toggle("is-open", open);
