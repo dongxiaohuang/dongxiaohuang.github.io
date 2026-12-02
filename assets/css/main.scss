@@ -261,6 +261,167 @@ body:has(.essay-frame) footer {
   }
 }
 
+// One figure of an illustrated-essay page embedded in a post (assets/js/figure-frames.js sizes it).
+// The background image is a static capture shown until the figure has loaded.
+.figure-frame {
+  display: block;
+  width: 100%;
+  margin: 1rem 0 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fff center / contain no-repeat;
+}
+
+.post-lang-switch {
+  font-size: 0.9rem;
+}
+
+// Dash table of contents (assets/js/toc-dashes.js): a fixed column of dashes on wide screens,
+// a collapsible list at the top of the post otherwise.
+.toc-dashes-target {
+  scroll-margin-top: 80px;
+}
+
+.toc-dashes {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 1rem;
+  z-index: 20;
+  max-width: 18rem;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  .toc-dashes-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .toc-dashes-dash {
+    flex: none;
+    width: 1.25rem;
+    height: 2px;
+    margin-top: 0.55em;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.45;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
+  }
+
+  .toc-dashes-h3 .toc-dashes-dash {
+    width: 0.75rem;
+    margin-right: 0.5rem;
+  }
+
+  .toc-dashes-text {
+    display: none;
+  }
+
+  .is-active a {
+    color: var(--global-text-color);
+  }
+
+  .is-active .toc-dashes-dash {
+    background: var(--global-theme-color);
+    opacity: 1;
+  }
+
+  .is-active .toc-dashes-text {
+    font-weight: 600;
+  }
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--global-divider-color);
+    background: var(--global-card-bg-color);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+
+    .toc-dashes-text {
+      display: block;
+    }
+
+    .toc-dashes-h3 .toc-dashes-text {
+      font-size: 0.8rem;
+    }
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--global-text-color);
+
+    .toc-dashes-dash {
+      opacity: 1;
+    }
+  }
+}
+
+html[data-theme="dark"] .toc-dashes:hover,
+html[data-theme="dark"] .toc-dashes:focus-within {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.toc-dashes-inline {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+
+  summary {
+    color: var(--global-text-color-light);
+    cursor: pointer;
+  }
+
+  .toc-dashes-inline-list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .toc-dashes-h3 {
+    margin-left: 1rem;
+  }
+
+  .toc-dashes-dash {
+    display: none;
+  }
+
+  a {
+    color: var(--global-text-color);
+  }
+}
+
+@media (min-width: 1200px) {
+  .toc-dashes {
+    display: block;
+  }
+
+  .toc-dashes-inline {
+    display: none;
+  }
+}
+
 article img,
 .post img {
   max-width: 100%;
