@@ -677,3 +677,35 @@ html[data-theme="dark"] {
   --global-divider-color: #2b333d;
   --global-footer-bg-color: #d9dee5;
 }
+
+// Mobile menu fix: the desktop `align-items: center` above also applies when
+// the navbar collapses, centering every row. Restore the theme's left-aligned
+// list on phones, put the three icons on one row, and drop the search divider.
+@media (max-width: 575.98px) {
+  .navbar.navbar-light .navbar-nav {
+    align-items: flex-start;
+  }
+
+  .navbar .navbar-menu-list {
+    flex-flow: row wrap !important; // beats the `flex-nowrap` utility on the list
+  }
+
+  .navbar .navbar-menu-list > .nav-item {
+    flex: 1 1 100%;
+  }
+
+  .navbar .navbar-menu-list > .nav-item:has(> #search-toggle),
+  .navbar .navbar-menu-list > .toggle-container,
+  .navbar .navbar-menu-list > .nav-item:has(> a[href$="/language/"]) {
+    flex: 0 0 auto;
+  }
+
+  .navbar.navbar-light .nav-item:has(> #search-toggle) {
+    margin-left: 0;
+    padding-left: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}
