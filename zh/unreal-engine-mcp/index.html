@@ -1,0 +1,171 @@
+<!DOCTYPE html> <html lang="zh"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 图解 Unreal Engine MCP | Dongxiao Huang </title> <meta name="author" content="Dongxiao Huang"> <meta name="description" content="Unreal MCP 是运行在 Unreal Editor 进程内的 MCP 服务，它把编辑器操作暴露成工具，让客户端可以查询和调用。"> <meta name="keywords" content="Dongxiao Huang, NLP, artificial intelligence, games, Tencent, Imperial College London"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=82a08384244d3c7c8526ab709baf63ff"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=9e36e7c5c65b1d1071b16a31666a4a35"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dongxiaohuang.com/zh/unreal-engine-mcp/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Dongxiao</span> Huang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/language/"><i class="fa-solid fa-language" title="EN / 中文" aria-label="EN / 中文"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">图解 Unreal Engine MCP</h1> <p class="post-meta"> Created on December 02, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> unreal-engine   <i class="fa-solid fa-hashtag fa-sm"></i> mcp   <i class="fa-solid fa-hashtag fa-sm"></i> agent   ·   <i class="fa-solid fa-tag fa-sm"></i> illustrations </p> </header> <article class="post-content"> <div id="markdown-content"> <p class="post-lang-switch"><a href="/en/unreal-engine-mcp/">English version</a></p> <script src="/assets/js/figure-frames.js"></script> <p><strong>什么是 UE MCP。</strong> Unreal MCP 是运行在 Unreal Editor 进程内的 Model Context Protocol（MCP，模型上下文协议）服务。它把编辑器操作暴露成工具，让客户端可以查询和调用。</p> <p><strong>我们怎么检测。</strong> 测试于 2026 年 12 月 1 日，环境是 macOS、Unreal Engine 5.8.1，临时项目启用了 <strong>Unreal MCP</strong> 和 <strong>All Toolsets</strong>。我们用 <a href="https://github.com/modelcontextprotocol/inspector" rel="external nofollow noopener" target="_blank">MCP Inspector</a> 查看工具列表、工具集目录和当前关卡，用本地协议探针读取灯光、资产和蓝图，再用 Python 脚本批量记录各工具的返回。能力总览按工具名和说明人工归类，没有逐项实测。</p> <h2 id="discovery">握手之后，客户端用 tools/list 发现 Unreal 的三个入口</h2> <p>测试项目 <code class="language-plaintext highlighter-rouge">IllustratedMCP</code> 启用了 <strong>Unreal MCP</strong> 和 <strong>All Toolsets</strong>。Inspector 通过 Streamable HTTP（可流式传输的 HTTP）连到 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:8000/mcp</code>，Protocol 面板显示会话使用 <code class="language-plaintext highlighter-rouge">2025-11-25</code> 版 MCP 协议。连接后，Tools 页列出 <code class="language-plaintext highlighter-rouge">list_toolsets</code>、<code class="language-plaintext highlighter-rouge">describe_toolset</code> 和 <code class="language-plaintext highlighter-rouge">call_tool</code>。实际运行 <code class="language-plaintext highlighter-rouge">list_toolsets</code> 得到工具集目录。</p> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-counts" style="height:160px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-counts.png')" sandbox="allow-scripts allow-same-origin" loading="lazy" title="counts"></iframe> <p><em>2026 年 12 月 1 日实测。从左到右是顶层接口数、工具集数和工具集内的工具总数。工具集是分组，和工具的计数单位不同。</em></p> <p><strong>握手只协商能力。</strong> MCP 客户端先发 <code class="language-plaintext highlighter-rouge">initialize</code>，双方交换协议版本、能力和实现信息。服务端声明 <code class="language-plaintext highlighter-rouge">capabilities.tools</code>，表示它支持工具。客户端成功初始化后发 <code class="language-plaintext highlighter-rouge">notifications/initialized</code>，然后在需要发现工具时调用标准方法 <code class="language-plaintext highlighter-rouge">tools/list</code>。这次实测的 <code class="language-plaintext highlighter-rouge">initialize</code> 响应里没有 <code class="language-plaintext highlighter-rouge">instructions</code>，也没有 Unreal 工具名。 <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle" rel="external nofollow noopener" target="_blank">MCP 生命周期规范</a></p> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-lifecycle" style="height:602px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-lifecycle.png')" sandbox="allow-scripts allow-same-origin" loading="lazy" title="lifecycle"></iframe> <p><em>点任意消息弹出实测 JSON 和规范原文。运行阶段会话一直保留，用完才关闭。握手与 tools/list 取自批量采集，find_actors 取自另一次协议探针会话。点线表示的关闭步骤来自 MCP 规范，本次没有记录。</em></p> <p><strong>工具名来自 <code class="language-plaintext highlighter-rouge">tools/list</code> 的响应。</strong> UE 5.8 默认开启 <strong>Enable Tool Search</strong>（ 打开 <strong>Edit → Editor Preferences → General → Model Context Protocol</strong>，也可以在偏好设置里直接搜 <code class="language-plaintext highlighter-rouge">Tool Search</code>，关闭后会直接返回800+tools），所以我在 Inspector 里看到的是 <code class="language-plaintext highlighter-rouge">list_toolsets</code>、<code class="language-plaintext highlighter-rouge">describe_toolset</code> 和 <code class="language-plaintext highlighter-rouge">call_tool</code>。每项都有名称、说明和参数定义。实测中，<code class="language-plaintext highlighter-rouge">call_tool</code> 的描述明确引导客户端先用 <code class="language-plaintext highlighter-rouge">list_toolsets</code> 和 <code class="language-plaintext highlighter-rouge">describe_toolset</code> 找工具及其参数。关闭该设置时，UE 会通过同一个 <code class="language-plaintext highlighter-rouge">tools/list</code> 直接公布各工具的定义。 <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" rel="external nofollow noopener" target="_blank">MCP 工具规范</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8#tool-search" rel="external nofollow noopener" target="_blank">Epic 的 UE 5.8 文档</a></p> <p>Unreal 的业务工具由 Toolset Registry（工具集注册表）注册，编辑器在游戏线程串行执行工具调用。这是 Epic 的实现方式。 <a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8" rel="external nofollow noopener" target="_blank">Epic 的 UE 5.8 文档</a></p> <p>下面是用实测记录做的离线 Inspector，点 <strong>Connect</strong> 开始。</p> <ul> <li> <strong>看握手：</strong> 在 <strong>Protocol</strong> 面板展开消息，最新的在上。</li> <li> <strong>试调用：</strong> 在 <strong>Tools</strong> 里选工具，选样例或填参数，点 <strong>Execute Tool</strong>。没有实测记录的参数只生成请求预览。</li> </ul> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-discovery&amp;tool=describe_toolset" style="height:596px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-discovery.png')" sandbox="allow-scripts allow-same-origin allow-downloads" loading="lazy" title="discovery"></iframe> <h2 id="capability">按任务看 Unreal MCP 能做什么</h2> <p>分类参考 <a href="https://ludusengine.com/" rel="external nofollow noopener" target="_blank">Ludus</a> 的任务目录，逐项对照MCP本机工具清单；左侧数字是“有工具可用的子项 / 子项总数”。置灰表示没找到专用工具。</p> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-capability" style="height:836px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-capability.png')" sandbox="allow-scripts allow-same-origin" loading="lazy" title="capability"></iframe> <p><em>能力分类是对 2026 年 12 月 1 日工具快照的人工归纳。<strong>Supported</strong> 只说明有对应工具，不代表实际调通。点任务可展开工具名，再点工具名跳到下方目录。左上角按钮可切换中英文。</em></p> <h2 id="catalog">工具目录按 Unreal 实际注册的 toolset 展开</h2> <p>本机 UE 5.8.1 的实测快照包含 <strong>52 个 toolset、830 个工具集内工具</strong>，另有 <code class="language-plaintext highlighter-rouge">tools/list</code> 公布的 <strong>3 个顶层工具</strong>。左侧按完整名称的第一段折叠命名空间，展开后可选具体 toolset。右侧标题保留 Unreal 返回的完整名称，调用时也使用该名称。例如 <code class="language-plaintext highlighter-rouge">EditorToolset</code> 下有 <code class="language-plaintext highlighter-rouge">EditorAppToolset</code> 和 <code class="language-plaintext highlighter-rouge">LogsToolset</code>，<code class="language-plaintext highlighter-rouge">editor_toolset</code> 下的 <code class="language-plaintext highlighter-rouge">ActorTools</code> 完整名称是 <code class="language-plaintext highlighter-rouge">editor_toolset.toolsets.actor.ActorTools</code>。点工具可看原始描述、参数和输入定义。搜索会匹配工具名、toolset 名、描述和参数名。</p> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-catalog" style="height:587px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-catalog.png')" sandbox="allow-scripts allow-same-origin" loading="lazy" title="catalog"></iframe> <p><em>分类直接来自 Unreal MCP。打开目录即可浏览，实测响应和调用演示见上面的 Inspector。</em></p> <h2 id="example">实战例子：让客户端找到太阳，把它压低</h2> <p><strong>我们想做什么。</strong> 只给 Claude Code 一句话，让它在 Unreal 里完成一次“改灯、看效果、改回去”，借此看清 Agent 和 Unreal MCP 之间每一步传了什么。</p> <blockquote> <p>把当前关卡里的太阳（方向光）压低到接近日落，截一张视口图看效果，然后恢复原来的值。不要保存关卡。最后用两三句话告诉我结果。</p> </blockquote> <p>下面是 2026 年 12 月 2 日在临时空关卡里的实际记录，共 27 步。中间加了一个记录代理抓取消息，只放行发现、查灯、读写变换和截图。</p> <iframe class="figure-frame" src="/assets/figures/unreal-engine-mcp.html?v=4edd7bd7cf#only-example" style="height:524px;background-image:url('/assets/img/posts/unreal-engine-mcp/fig-example.png')" sandbox="allow-scripts allow-same-origin" loading="lazy" title="example"></iframe> <p><em>上排 6 个阶段，下一行是阶段内的步骤，按编号 1–27 的时间顺序发生；‹ › 逐步翻看。改之前的图是当天早先用同一相机位置截的，日落图来自本次会话。长内容已节选。</em></p> <p><strong>注意：</strong> 模型改和恢复时都只传了 <code class="language-plaintext highlighter-rouge">rotation</code>，灯的位置从 <code class="language-plaintext highlighter-rouge">(0, 0, 400)</code> 被清成了 <code class="language-plaintext highlighter-rouge">(0, 0, 0)</code>；它靠读回发现并用完整变换改了回来。改任何一项都应传完整变换，改完再读一次。</p> <script src="/assets/js/zh-nav.js"></script> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Dongxiao Huang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on knowledge-enhanced language models, game knowledge graphs, and recommendation, and patents from building games data systems at Tencent.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Games data, AI agents, teaching and talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Illustrated notes on LLM inference, caching and API pricing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-lt-i-class-quot-fa-solid-fa-language-quot-title-quot-en-中文-quot-aria-label-quot-en-中文-quot-gt-lt-i-gt",
+          title: "&lt;i class=&quot;fa-solid fa-language&quot; title=&quot;EN / 中文&quot; aria-label=&quot;EN / 中文&quot;&gt;&lt;/i&gt;",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/language/";
+          },
+        },{id: "news-the-first-run-of-natural-language-processing-39-projects-scut-nlp-course-39-relative-url-a-credit-course-run-jointly-by-tencent-games-academy-and-south-china-university-of-technology-finished-i-taught-on-it-as-one-of-eleven-tencent-lecturers",
+          title: 'The first run of [_Natural Language Processing_]({{ &amp;#39;/projects/scut-nlp-course/&amp;#39; | relative_url }}), a credit...',
+          description: "",
+          section: "News",},{id: "news-livestream-chatgpt-code-interpreter-an-ai-tool-changing-data-analysis",
+          title: 'Livestream: ChatGPT Code Interpreter, an AI Tool Changing Data Analysis',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2023-08-24-code-interpreter-livestream/";
+            },},{id: "news-named-one-of-tencent-s-outstanding-mentors-of-2024-the-company-s-annual-award-for-mentors-of-new-team-members",
+          title: 'Named one of Tencent’s Outstanding Mentors of 2024, the company’s annual award for...',
+          description: "",
+          section: "News",},{id: "news-talk-at-kingston-university-data-driven-game-publishing",
+          title: 'Talk at Kingston University: Data-Driven Game Publishing',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-10-07-kingston/";
+            },},{id: "projects-databrain-ai-agents",
+          title: 'DataBrain AI agents',
+          description: "Tencent IEG Global, London, 2023 to 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/games-data-agent/";
+            },},{id: "projects-jd-smart-speaker",
+          title: 'JD smart speaker',
+          description: "JD.com, Beijing, November 2018 to August 2020",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/jd-speaker/";
+            },},{id: "projects-data-driven-game-publishing",
+          title: 'Data-Driven Game Publishing',
+          description: "Invited talk at Kingston University, 7 October 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/kingston-talk/";
+            },},{id: "projects-overseas-games-data-platform",
+          title: 'Overseas games data platform',
+          description: "Tencent Interactive Entertainment Group, August 2020 to October 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/overseas-games-data/";
+            },},{id: "projects-natural-language-processing-course",
+          title: 'Natural Language Processing course',
+          description: "Adjunct Lecturer, School of Software Engineering, South China University of Technology, March 2021 to July 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/scut-nlp-course/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%64%6F%6E%78%68%75%61%6E%67@%74%65%6E%63%65%6E%74.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/dongxiaohuang", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/dongxiao-huang-b2b835151", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=psALtkgAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0002-8673-6504", "_blank");
+        },
+      },{
+        id: 'social-zhihu',
+        title: 'Zhihu',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.zhihu.com/people/sergio-89/posts", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> <script defer src="/assets/js/toc-dashes.js?v=1bda3a590f" data-lang="zh"></script> </body> </html>

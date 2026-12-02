@@ -1,0 +1,1 @@
+window.addEventListener("message",function(e){var o=e.data;o&&(o.figH||o.figScroll)&&document.querySelectorAll("iframe.figure-frame").forEach(function(i){i.contentWindow===e.source&&(o.figH&&(i.style.height=o.figH+"px"),o.figScroll&&i.scrollIntoView({behavior:"smooth"}))})});
