@@ -708,4 +708,28 @@ html[data-theme="dark"] {
       display: none;
     }
   }
+
+  // Visual alignment: the glyphs were centred in unequal boxes, so the row
+  // started ~14px right of the link text and the spacing was uneven. Give
+  // the three icons identical boxes with the glyphs flush left, and an even
+  // gap between the boxes, so the first glyph lines up with the link text.
+  .navbar .navbar-menu-list {
+    column-gap: 0.75rem;
+  }
+
+  .navbar.navbar-light #search-toggle .nav-link,
+  .navbar.navbar-light #light-toggle,
+  .navbar.navbar-light .nav-item > a[href$="/language/"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    height: 2.25rem;
+    width: 2.25rem;
+    padding: 0;
+  }
+
+  .navbar.navbar-light .nav-item > a[href$="/language/"] i {
+    width: 1.15em;
+  }
 }
