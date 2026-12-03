@@ -37,13 +37,12 @@ nav_order: 4
       <a class="essay-item" href="{{ p.url | relative_url }}" data-path="{{ p.url | relative_url }}">
         {% if p.cover %}<img class="essay-cover" src="{{ p.cover | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
-          <span class="essay-date">{{ p.date | date: "%b %-d, %Y" }}</span>
+          <span class="essay-date">{{ p.date | date: "%b %-d, %Y" }}<span class="essay-views" hidden> · <i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span></span>
           <span class="essay-title">{{ p.title | split: ":" | first }}</span>
           <span class="essay-desc">{{ p.summary | default: p.description }}</span>
           <span class="essay-tags">
             {% for t in p.card_tags %}<span class="essay-tag">#{{ t }}</span>{% endfor %}
           </span>
-          <span class="essay-views" hidden><i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span>
         </span>
       </a>
     {% else %}
@@ -54,7 +53,7 @@ nav_order: 4
       <a class="essay-item" href="{{ e_url }}" data-path="{{ e_url }}">
         {% if e.cover %}<img class="essay-cover" src="{{ e.cover | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
-          <span class="essay-date">{{ e.date | date: "%b %-d, %Y" }}</span>
+          <span class="essay-date">{{ e.date | date: "%b %-d, %Y" }}<span class="essay-views" hidden> · <i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span></span>
           {% if en %}
             <span class="essay-title">{{ e.title_en | split: ":" | first }}</span>
             <span class="essay-desc">{{ e.summary_en }}</span>
@@ -65,7 +64,6 @@ nav_order: 4
           <span class="essay-tags">
             {% for t in e.tags_en %}<span class="essay-tag">#{{ t }}</span>{% endfor %}
           </span>
-          <span class="essay-views" hidden><i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span>
         </span>
       </a>
     {% endif %}
@@ -126,7 +124,7 @@ nav_order: 4
       var expanded = chipsWrap.classList.toggle('is-expanded');
       if (expanded) {
         chipsWrap.querySelectorAll('.essay-tag-chip').forEach(function (c) { c.classList.remove('is-hidden'); });
-        moreBtn.textContent = '收起';
+        moreBtn.textContent = 'Show less';
       } else {
         clampTags();
       }

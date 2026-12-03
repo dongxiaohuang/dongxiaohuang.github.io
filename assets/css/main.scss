@@ -963,8 +963,9 @@ html[data-theme="dark"] .selected-work .work-logo {
 
 // Tighten the top whitespace site-wide: the main container's mt-5 (3rem)
 // left a 63px gap below the navbar; 1.5rem brings it to ~39px (≈ 63 × 0.618).
+// The !important is required: Bootstrap's .mt-5 utility is itself !important.
 div.container[role="main"] {
-  margin-top: 1.5rem;
+  margin-top: 1.5rem !important;
 }
 
 // Blog search on /blog/ (notes.md): compact pill input with icon, plus tag chips.
