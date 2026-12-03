@@ -960,6 +960,12 @@ html[data-theme="dark"] .selected-work .work-logo {
   filter: invert(1);
 }
 
+// Tighten the top whitespace site-wide: the main container's mt-5 (3rem)
+// left a 63px gap below the navbar; 1.5rem brings it to ~39px (≈ 63 × 0.618).
+div.container[role="main"] {
+  margin-top: 1.5rem;
+}
+
 // Blog search on /blog/ (notes.md): compact pill input with icon, plus tag chips.
 // Vertical rhythm kept at a uniform 1rem: the intro paragraph's 2rem bottom
 // margin is trimmed on this page only, so the gaps (intro -> search ->
