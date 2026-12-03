@@ -12,6 +12,9 @@ nav_order: 4
 {% capture keys %}{% for e in essays %}{{ e.date }}|e|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% for p in posts %}{{ p.date | date: "%Y-%m-%d" }}|p|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% endcapture %}
 {% assign keys = keys | split: ";" | sort | reverse %}
 
+<input id="essay-search" type="search" placeholder="Search essays…" aria-label="Search essays" autocomplete="off">
+<p id="essay-search-empty" hidden>No essays match your search.</p>
+
 <div class="essay-list">
   {% for k in keys %}
     {% assign parts = k | strip | split: "|" %}
@@ -51,3 +54,21 @@ nav_order: 4
     {% endif %}
   {% endfor %}
 </div>
+
+<script>
+(function () {
+  var input = document.getElementById('essay-search');
+  var empty = document.getElementById('essay-search-empty');
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    document.querySelectorAll('.essay-item').forEach(function (item) {
+      var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+      item.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    if (empty) empty.hidden = visible !== 0;
+  });
+})();
+</script>

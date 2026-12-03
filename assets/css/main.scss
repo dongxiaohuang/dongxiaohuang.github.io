@@ -959,3 +959,25 @@ html[data-theme="dark"] {
 html[data-theme="dark"] .selected-work .work-logo {
   filter: invert(1);
 }
+
+// Blog search box on /blog/ (notes.md): full-width input above the essay list.
+#essay-search {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  margin: 1rem 0 1.25rem;
+  font-size: 1rem;
+  border: 1px solid var(--global-divider-color, #ddd);
+  border-radius: 0.375rem;
+  background: var(--global-card-bg-color, transparent);
+  color: var(--global-text-color, inherit);
+}
+
+#essay-search:focus {
+  outline: none;
+  border-color: var(--global-theme-color, #0076df);
+}
+
+#essay-search-empty {
+  color: var(--global-text-color-light, #666);
+  margin: 0 0 1rem;
+}
