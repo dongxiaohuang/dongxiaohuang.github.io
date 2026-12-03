@@ -961,9 +961,16 @@ html[data-theme="dark"] .selected-work .work-logo {
 }
 
 // Blog search on /blog/ (notes.md): compact pill input with icon, plus tag chips.
+// Vertical rhythm kept at a uniform 1rem: the intro paragraph's 2rem bottom
+// margin is trimmed on this page only, so the gaps (intro -> search ->
+// chips -> list) all read as one even step.
+body:has(#essay-search) .post-header .post-description {
+  margin-bottom: 0.75rem;
+}
+
 .blog-search {
   position: relative;
-  margin: 0.25rem 0 0.75rem;
+  margin: 0.25rem 0 1rem;
 }
 
 .blog-search i {
@@ -1000,7 +1007,16 @@ html[data-theme="dark"] .selected-work .work-logo {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.essay-tag-chip.is-hidden {
+  display: none;
+}
+
+.essay-tag-more {
+  border-style: dashed;
+  color: var(--global-text-color-light, #666);
 }
 
 .essay-tag-chip {

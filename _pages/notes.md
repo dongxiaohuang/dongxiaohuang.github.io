@@ -21,8 +21,9 @@ nav_order: 4
   <input id="essay-search" type="search" placeholder="Search essays or tags…" aria-label="Search essays" autocomplete="off">
 </div>
 {% if all_tags.size > 0 %}
-<div class="essay-tag-chips">
+<div class="essay-tag-chips" id="essay-tag-chips">
   {% for t in all_tags %}<button type="button" class="essay-tag-chip" data-tag="{{ t }}">#{{ t }}</button>{% endfor %}
+  <button type="button" class="essay-tag-chip essay-tag-more" id="essay-tag-more" hidden>…</button>
 </div>
 {% endif %}
 <p id="essay-search-empty" hidden>No essays match your search.</p>
@@ -95,5 +96,40 @@ nav_order: 4
       input.focus();
     });
   });
+  // Cap the tag chips at two rows, with a "… +N" toggle to expand.
+  var chipsWrap = document.getElementById('essay-tag-chips');
+  var moreBtn = document.getElementById('essay-tag-more');
+  function clampTags() {
+    if (!chipsWrap || !moreBtn || chipsWrap.classList.contains('is-expanded')) return;
+    var chips = Array.from(chipsWrap.querySelectorAll('.essay-tag-chip:not(.essay-tag-more)'));
+    chips.forEach(function (c) { c.classList.remove('is-hidden'); });
+    if (chips.length === 0) { moreBtn.hidden = true; return; }
+    var tops = Array.from(new Set(chips.map(function (c) { return c.offsetTop; }))).sort(function (a, b) { return a - b; });
+    if (tops.length <= 2) { moreBtn.hidden = true; return; }
+    var maxTop = tops[1];
+    var hidden = 0;
+    chips.forEach(function (c) { if (c.offsetTop > maxTop) { c.classList.add('is-hidden'); hidden++; } });
+    moreBtn.hidden = false;
+    if (moreBtn.offsetTop > maxTop) {
+      var visible = chips.filter(function (c) { return !c.classList.contains('is-hidden'); });
+      var last = visible[visible.length - 1];
+      if (last) { last.classList.add('is-hidden'); hidden++; }
+    }
+    moreBtn.textContent = '… +' + hidden;
+  }
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      var expanded = chipsWrap.classList.toggle('is-expanded');
+      if (expanded) {
+        chipsWrap.querySelectorAll('.essay-tag-chip').forEach(function (c) { c.classList.remove('is-hidden'); });
+        moreBtn.textContent = '收起';
+      } else {
+        clampTags();
+      }
+    });
+    window.addEventListener('resize', function () { if (!chipsWrap.classList.contains('is-expanded')) clampTags(); });
+    window.addEventListener('load', clampTags);
+    clampTags();
+  }
 })();
 </script>
