@@ -46,7 +46,8 @@ cv:
         end_date: present
         summary: >-
           Since August 2026, AI in Unreal Engine to make game development faster, in the AI Accelerator team.
-          2023 to 2026, lead of DataBrain, the AI agent platform the global publishing teams use daily.
+          2023 to 2026, lead of [DataBrain](https://databrain-global.intlgame.com/), the games data platform the global publishing teams use daily, building AI agents on it; responsible for its agent, intelligence and public-opinion algorithms.
+          Built [GameWiki](https://gamewiki.intlgame.com/), a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.
           Mentor for AI agent development inside Tencent.
         highlights:
           - Moved to London as Senior Researcher, promoted to Staff Researcher in March 2024 and Senior Staff Researcher in August 2025.
@@ -57,7 +58,7 @@ cv:
         start_date: 2020-08
         end_date: 2023-10
         summary: >-
-          Built the overseas games data platform from scratch and led its NLP work.
+          Built DataBrain, the overseas games data platform, from scratch and led its NLP work.
         highlights:
           - Joined as Researcher, promoted to Senior Researcher in March 2022.
           - Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in Electronics.
@@ -91,7 +92,7 @@ cv:
         awarder: Tencent
         date: 2025-12
         summary: Team award, the Tencent SSV digital teaching joint project team.
-      - title: Outstanding Mentor of 2024
+      - title: Tencent Company-level Outstanding Mentor of 2024
         awarder: Tencent
         date: 2025-06
         summary: Tencent's annual award for mentors of new team members.
@@ -107,6 +108,10 @@ cv:
         awarder: Tencent
         date: 2024-11
         summary: "Team award for Level Infinite AI Translation, an AI translation engine built for games."
+      - title: IEG Code Core Group, 2024–2025
+        awarder: Tencent
+        date: 2024-06
+        summary: "Also a member of the Python Working Group of Tencent's company-wide Code Standards Oteam, which defines the company's coding standards."
       - title: Tencent Excellence in Operations Award
         awarder: Tencent
         date: 2023-12
@@ -122,6 +127,14 @@ cv:
         awarder: Tencent
         date: 2021-12
         summary: Team award, the TencentNLP Oteam.
+
+    Open Source:
+      - name: "UER-py / TencentPretrain: XLM-RoBERTa multilingual model support"
+        date: 2021
+        summary: >-
+          Contributed XLM-RoBERTa multilingual model support and HuggingFace checkpoint conversion to
+          [UER-py](https://github.com/dbiir/UER-py), carried over into its successor
+          [TencentPretrain](https://github.com/Tencent/TencentPretrain).
 
     Publications:
       - title: Knowledge-augmented Few-shot Visual Relation Detection
@@ -240,11 +253,11 @@ cv:
         summary: IELTS 7.0
 
     Projects:
-      - name: AI agents for the overseas games data platform
+      - name: AI agents on DataBrain
         summary: At Tencent in the UK, building agent features on the games data platform.
         start_date: 2023-10
         end_date: present
-      - name: Overseas games data platform
+      - name: "DataBrain: overseas games data platform"
         summary: At Tencent IEG, NLP work on a platform built from scratch for overseas games data.
         start_date: 2020-08
         end_date: 2023-10

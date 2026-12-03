@@ -26,24 +26,31 @@ latest_posts:
 
 我是腾讯 IEG Global（伦敦）的 Senior Staff Researcher。2026 年 8 月起在 AI Accelerator 团队，尝试把 AI 用到 Unreal Engine 里，给游戏研发提效。
 
-在这之前我负责 DataBrain，腾讯全球游戏发行团队每天用来查游戏数据的平台。平台上的 AI agent 让大家用自然语言提问，直接拿到图表、数据来源和自动生成的看板。我也在腾讯内部担任 AI agent 开发导师。
+在这之前我负责 [DataBrain](https://databrain-global.intlgame.com/)，腾讯全球游戏发行团队每天用来查游戏数据的平台，负责其中的 agent、情报与舆情算法。我在 DataBrain 上构建的 AI agent 让大家用自然语言提问，直接拿到图表、数据来源和自动生成的看板。我也在腾讯内部担任 AI agent 开发导师。
 
-来伦敦之前，我在腾讯互动娱乐事业群三年，从 0 搭建海外游戏数据平台；再之前在京东做京东智能音箱的 NLP。硕士毕业于帝国理工学院 Computing Science，本科毕业于上海大学。
+来伦敦之前，我在腾讯互动娱乐事业群三年，从 0 搭建海外游戏数据平台 DataBrain；再之前在京东做京东智能音箱的 NLP。硕士毕业于帝国理工学院 Computing Science，本科毕业于上海大学。
 
 ## 代表工作
 
 <div class="selected-work">
   <a class="work-item" href="{{ '/zh/projects/games-data-agent/' | relative_url }}">
     <div class="work-main">
-      <span class="work-title">DataBrain AI agent</span>
-      <span class="work-desc">用自然语言查询市场、Steam、评论和达人数据，自动给出图表和看板。</span>
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/agent-mono.png' | relative_url }}" alt="" width="20" height="20">基于 DataBrain 的 AI agent</span>
+      <span class="work-desc">构建在 DataBrain 之上：用自然语言查询市场、Steam、评论和达人数据，自动给出图表和看板。</span>
     </div>
     <span class="work-meta">腾讯 IEG Global<br>2023 – 2026</span>
   </a>
+  <a class="work-item" href="https://gamewiki.intlgame.com/">
+    <div class="work-main">
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/gamewiki-mono.png' | relative_url }}" alt="" width="20" height="20">GameWiki</span>
+      <span class="work-desc">游戏知识库产品，把组织经验转化为随问随答的 AI 专家。</span>
+    </div>
+    <span class="work-meta">腾讯 IEG Global</span>
+  </a>
   <a class="work-item" href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">
     <div class="work-main">
-      <span class="work-title">海外游戏数据平台</span>
-      <span class="work-desc">从 0 搭建的海外游戏数据平台，负责语言与知识层。</span>
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/databrain-mono.png' | relative_url }}" alt="" width="20" height="20">DataBrain：海外游戏数据平台</span>
+      <span class="work-desc">从 0 搭建的海外游戏数据平台，负责语言与知识层，以及 agent、情报与舆情算法。</span>
     </div>
     <span class="work-meta">腾讯 IEG<br>2020 – 2023</span>
   </a>
@@ -75,6 +82,18 @@ latest_posts:
         </tr>
       {%- endfor -%}
     </table>
+  </div>
+</div>
+
+## 开源贡献
+
+<div class="selected-work">
+  <div class="work-item">
+    <div class="work-main">
+      <span class="work-title"><a href="https://github.com/dbiir/UER-py" style="color: inherit">UER-py</a><img class="gh-stars" src="https://img.shields.io/github/stars/dbiir/UER-py?style=social" alt="GitHub stars of dbiir/UER-py" style="height: 1.1em; vertical-align: -0.2em; margin-left: 0.3rem"> / <a href="https://github.com/Tencent/TencentPretrain" style="color: inherit">TencentPretrain</a><img class="gh-stars" src="https://img.shields.io/github/stars/Tencent/TencentPretrain?style=social" alt="GitHub stars of Tencent/TencentPretrain" style="height: 1.1em; vertical-align: -0.2em; margin-left: 0.3rem"></span>
+      <span class="work-desc">为 UER-py 贡献 XLM-RoBERTa 多语言模型支持和 HuggingFace 权重转换，沿用至其后继项目 TencentPretrain。</span>
+    </div>
+    <span class="work-meta">2021</span>
   </div>
 </div>
 

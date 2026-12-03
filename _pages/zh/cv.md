@@ -19,7 +19,8 @@ nav: false
       <div class="cv-title">Senior Staff Researcher</div>
       <div class="cv-org">腾讯 IEG Global</div>
       <p>2026.08 起在 AI Accelerator 团队，尝试 Unreal Engine + AI，给游戏研发提效。</p>
-      <p>2023 – 2026 负责 <a href="{{ '/zh/projects/games-data-agent/' | relative_url }}">DataBrain</a>，全球发行团队每天使用的 AI agent 平台。</p>
+      <p>2023 – 2026 负责 <a href="https://databrain-global.intlgame.com/">DataBrain</a>，全球发行团队每天使用的游戏数据平台，并在其上构建 AI agent；负责 agent、情报与舆情算法。</p>
+      <p>打造知识库产品 <a href="https://gamewiki.intlgame.com/">GameWiki</a>，把组织经验转化为随问随答的 AI 专家。</p>
       <p>在腾讯内部担任 AI agent 开发导师。</p>
       <p class="cv-note">以 Senior Researcher 调往伦敦，2024.03 晋升 Staff Researcher，2025.08 晋升 Senior Staff Researcher。</p>
     </div>
@@ -29,7 +30,7 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">Senior Researcher（NLP）</div>
       <div class="cv-org">腾讯互动娱乐事业群</div>
-      <p>从 0 搭建<a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">海外游戏数据平台</a>，负责其中的 NLP 工作。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
+      <p>从 0 搭建海外游戏数据平台 <a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">DataBrain</a>，负责其中的 NLP 工作。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
       <p class="cv-note">以 Researcher 入职，2022.03 晋升 Senior Researcher。</p>
     </div>
   </div>
@@ -97,7 +98,7 @@ nav: false
   <div class="cv-item">
     <div class="cv-when">2025.06</div>
     <div class="cv-body">
-      <div class="cv-title">2024 年度优秀导师</div>
+      <div class="cv-title">2024 年度腾讯公司级优秀导师</div>
       <p class="cv-note">腾讯每年对带新人导师的评优。</p>
     </div>
   </div>
@@ -120,6 +121,13 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">腾讯微创新奖</div>
       <p class="cv-note">团队奖：Level Infinite AI Translation，更懂游戏的 AI 翻译引擎。</p>
+    </div>
+  </div>
+  <div class="cv-item">
+    <div class="cv-when">2024–2025</div>
+    <div class="cv-body">
+      <div class="cv-title">IEG 代码核心组成员</div>
+      <p class="cv-note">2024-2025 届；同时是腾讯公司代码规范 Oteam 规范制定小组（Python 语言组）成员。</p>
     </div>
   </div>
   <div class="cv-item">
@@ -187,6 +195,17 @@ nav: false
     <div class="cv-body">
       <div class="cv-title"><a href="{{ '/zh/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter：革新数据分析的 AI 工具</a></div>
       <p class="cv-note">视频号「腾讯程序员」和知乎同步直播，约 5600 人观看。</p>
+    </div>
+  </div>
+</div>
+
+<h2 class="cv-section">开源贡献</h2>
+<div class="cv-list">
+  <div class="cv-item">
+    <div class="cv-when">2021<span>UER-py / TencentPretrain</span></div>
+    <div class="cv-body">
+      <div class="cv-title">XLM-RoBERTa 多语言模型支持</div>
+      <p class="cv-note">为 <a href="https://github.com/dbiir/UER-py">UER-py</a> 贡献 XLM-RoBERTa 多语言模型支持和 HuggingFace 权重转换，沿用至其后继项目 <a href="https://github.com/Tencent/TencentPretrain">TencentPretrain</a>。</p>
     </div>
   </div>
 </div>

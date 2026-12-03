@@ -17,7 +17,7 @@ selected_papers: false
 social: true
 
 announcements:
-  enabled: true
+  enabled: false
   scrollable: true
   limit: 5
 
@@ -29,24 +29,31 @@ latest_posts:
 
 I am a Senior Staff Researcher at Tencent IEG Global in London. Since August 2026 I have been in the AI Accelerator team, trying out AI in Unreal Engine to make game development faster.
 
-Before that I led DataBrain, the platform Tencent’s global game publishing teams use every day to get at games data. Its AI agents let people ask questions in plain English and get back charts, sources and generated dashboards. I also mentor AI agent development inside Tencent.
+Before that I led [DataBrain](https://databrain-global.intlgame.com/), the games data platform Tencent’s global game publishing teams use every day, and was responsible for its agent, intelligence and public-opinion algorithms. The AI agents I built on DataBrain let people ask questions in plain English and get back charts, sources and generated dashboards. I also mentor AI agent development inside Tencent.
 
-Before London I spent three years in Tencent’s Interactive Entertainment Group building the overseas games data platform from scratch, and before Tencent I worked on NLP for the JD smart speaker at JD.com. I have an MSc in Computing Science from Imperial College London and a BEng from Shanghai University.
+Before London I spent three years in Tencent’s Interactive Entertainment Group building DataBrain, the overseas games data platform, from scratch, and before Tencent I worked on NLP for the JD smart speaker at JD.com. I have an MSc in Computing Science from Imperial College London and a BEng from Shanghai University.
 
 ## Selected Work
 
 <div class="selected-work">
   <a class="work-item" href="{{ '/projects/games-data-agent/' | relative_url }}">
     <div class="work-main">
-      <span class="work-title">DataBrain AI agents</span>
-      <span class="work-desc">Plain-English questions over market, Steam, review and creator data, answered with charts and generated dashboards.</span>
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/agent-mono.png' | relative_url }}" alt="" width="20" height="20">AI agents on DataBrain</span>
+      <span class="work-desc">Built on DataBrain: plain-English questions over market, Steam, review and creator data, answered with charts and generated dashboards.</span>
     </div>
     <span class="work-meta">Tencent IEG Global<br>2023 – 2026</span>
   </a>
+  <a class="work-item" href="https://gamewiki.intlgame.com/">
+    <div class="work-main">
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/gamewiki-mono.png' | relative_url }}" alt="" width="20" height="20">GameWiki</span>
+      <span class="work-desc">A games knowledge-base product that turns an organisation’s know-how into an AI expert you can ask at any time.</span>
+    </div>
+    <span class="work-meta">Tencent IEG Global</span>
+  </a>
   <a class="work-item" href="{{ '/projects/overseas-games-data/' | relative_url }}">
     <div class="work-main">
-      <span class="work-title">Overseas games data platform</span>
-      <span class="work-desc">Built from scratch for data on games outside China, including the language and knowledge layer.</span>
+      <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/databrain-mono.png' | relative_url }}" alt="" width="20" height="20">DataBrain: overseas games data platform</span>
+      <span class="work-desc">Built from scratch for data on games outside China. Led the language and knowledge layer, and the agent, intelligence and public-opinion algorithms.</span>
     </div>
     <span class="work-meta">Tencent IEG<br>2020 – 2023</span>
   </a>
@@ -62,3 +69,19 @@ Before London I spent three years in Tencent’s Interactive Entertainment Group
 Research with Tsinghua University on knowledge-enhanced language models, game knowledge graphs and recommendation, published at ECAI 2023, SEKE 2023, CCKS 2021 and in _Electronics_. [All publications]({{ '/publications/' | relative_url }})
 
 From 2021 to 2023 I was an adjunct lecturer at the School of Software Engineering, South China University of Technology, teaching [_Natural Language Processing_]({{ '/projects/scut-nlp-course/' | relative_url }}), a credit course run jointly by Tencent Games Academy and SCUT. In October 2026 I gave the talk [_Data-Driven Game Publishing_]({{ '/projects/kingston-talk/' | relative_url }}) at Kingston University. I also wrote on [Zhihu](https://www.zhihu.com/people/sergio-89/posts), where I had more than 10,000 followers.
+
+## <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+
+{% include news.liquid limit=true %}
+
+## Open Source
+
+<div class="selected-work">
+  <div class="work-item">
+    <div class="work-main">
+      <span class="work-title"><a href="https://github.com/dbiir/UER-py" style="color: inherit">UER-py</a><img class="gh-stars" src="https://img.shields.io/github/stars/dbiir/UER-py?style=social" alt="GitHub stars of dbiir/UER-py" style="height: 1.1em; vertical-align: -0.2em; margin-left: 0.3rem"> / <a href="https://github.com/Tencent/TencentPretrain" style="color: inherit">TencentPretrain</a><img class="gh-stars" src="https://img.shields.io/github/stars/Tencent/TencentPretrain?style=social" alt="GitHub stars of Tencent/TencentPretrain" style="height: 1.1em; vertical-align: -0.2em; margin-left: 0.3rem"></span>
+      <span class="work-desc">Contributed XLM-RoBERTa multilingual model support and HuggingFace checkpoint conversion to UER-py, carried over into its successor TencentPretrain.</span>
+    </div>
+    <span class="work-meta">2021</span>
+  </div>
+</div>

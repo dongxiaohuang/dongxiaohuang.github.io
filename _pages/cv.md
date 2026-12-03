@@ -20,7 +20,8 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
       <div class="cv-title">Senior Staff Researcher</div>
       <div class="cv-org">Tencent IEG Global</div>
       <p>Since August 2026, in the AI Accelerator team: AI in Unreal Engine to make game development faster.</p>
-      <p>2023 to 2026: led <a href="{{ '/projects/games-data-agent/' | relative_url }}">DataBrain</a>, the AI agent platform the global publishing teams use daily.</p>
+      <p>2023 to 2026: led <a href="https://databrain-global.intlgame.com/">DataBrain</a>, the games data platform the global publishing teams use daily, and built AI agents on it; responsible for its agent, intelligence and public-opinion algorithms.</p>
+      <p>Built <a href="https://gamewiki.intlgame.com/">GameWiki</a>, a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.</p>
       <p>Mentor for AI agent development inside Tencent.</p>
       <p class="cv-note">Moved to London as Senior Researcher; promoted to Staff Researcher in March 2024 and Senior Staff Researcher in August 2025.</p>
     </div>
@@ -30,7 +31,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title">Senior Researcher, NLP</div>
       <div class="cv-org">Tencent Interactive Entertainment Group</div>
-      <p>Built the <a href="{{ '/projects/overseas-games-data/' | relative_url }}">overseas games data platform</a> from scratch and led its NLP work. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
+      <p>Built <a href="{{ '/projects/overseas-games-data/' | relative_url }}">DataBrain</a>, the overseas games data platform, from scratch and led its NLP work. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
       <p class="cv-note">Joined as Researcher; promoted to Senior Researcher in March 2022.</p>
     </div>
   </div>
@@ -98,7 +99,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
   <div class="cv-item">
     <div class="cv-when">2025.06</div>
     <div class="cv-body">
-      <div class="cv-title">Outstanding Mentor of 2024</div>
+      <div class="cv-title">Tencent Company-level Outstanding Mentor of 2024</div>
       <p class="cv-note">Tencent's annual award for mentors of new team members.</p>
     </div>
   </div>
@@ -121,6 +122,13 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title">Tencent Micro-Innovation Award</div>
       <p class="cv-note">Team award for Level Infinite AI Translation, an AI translation engine built for games.</p>
+    </div>
+  </div>
+  <div class="cv-item">
+    <div class="cv-when">2024–2025</div>
+    <div class="cv-body">
+      <div class="cv-title">IEG Code Core Group</div>
+      <p class="cv-note">Also a member of the Python Working Group of Tencent's company-wide Code Standards Oteam, which defines the company's coding standards.</p>
     </div>
   </div>
   <div class="cv-item">
@@ -188,6 +196,17 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title"><a href="{{ '/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter, an AI Tool Changing Data Analysis</a></div>
       <p class="cv-note">Livestream on WeChat Channels and Zhihu, watched by about 5,600 people.</p>
+    </div>
+  </div>
+</div>
+
+<h2 class="cv-section">Open source</h2>
+<div class="cv-list">
+  <div class="cv-item">
+    <div class="cv-when">2021<span>UER-py / TencentPretrain</span></div>
+    <div class="cv-body">
+      <div class="cv-title">XLM-RoBERTa multilingual model support</div>
+      <p class="cv-note">Contributed XLM-RoBERTa multilingual model support and HuggingFace checkpoint conversion to <a href="https://github.com/dbiir/UER-py">UER-py</a>, carried over into its successor <a href="https://github.com/Tencent/TencentPretrain">TencentPretrain</a>.</p>
     </div>
   </div>
 </div>

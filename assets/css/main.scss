@@ -572,6 +572,13 @@ article img,
     font-variant-numeric: tabular-nums;
   }
 
+  .work-logo {
+    height: 1.25em;
+    width: auto;
+    vertical-align: -0.25em;
+    margin-right: 0.45rem;
+  }
+
   .work-item:hover .work-title {
     color: var(--global-theme-color);
   }
@@ -744,7 +751,6 @@ article img,
       font-weight: 500;
       letter-spacing: 0.04em;
     }
-
 
     .author,
     .periodical {
@@ -948,4 +954,8 @@ html[data-theme="dark"] {
   .navbar.navbar-light .nav-item > a[href$="/language/"] i {
     width: 1.15em;
   }
+}
+
+html[data-theme="dark"] .selected-work .work-logo {
+  filter: invert(1);
 }
