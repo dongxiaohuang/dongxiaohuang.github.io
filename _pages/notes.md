@@ -11,8 +11,20 @@ nav_order: 4
 {% assign posts = site.posts | where: "listed", true | where: "lang", "en" %}
 {% capture keys %}{% for e in essays %}{{ e.date }}|e|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% for p in posts %}{{ p.date | date: "%Y-%m-%d" }}|p|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% endcapture %}
 {% assign keys = keys | split: ";" | sort | reverse %}
+{% assign all_tags = "" | split: "" %}
+{% for e in essays %}{% for t in e.tags_en %}{% assign all_tags = all_tags | push: t %}{% endfor %}{% endfor %}
+{% for p in posts %}{% for t in p.card_tags %}{% assign all_tags = all_tags | push: t %}{% endfor %}{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
 
-<input id="essay-search" type="search" placeholder="Search essays…" aria-label="Search essays" autocomplete="off">
+<div class="blog-search">
+  <i class="fa-solid fa-magnifying-glass fa-sm"></i>
+  <input id="essay-search" type="search" placeholder="Search essays or tags…" aria-label="Search essays" autocomplete="off">
+</div>
+{% if all_tags.size > 0 %}
+<div class="essay-tag-chips">
+  {% for t in all_tags %}<button type="button" class="essay-tag-chip" data-tag="{{ t }}">#{{ t }}</button>{% endfor %}
+</div>
+{% endif %}
 <p id="essay-search-empty" hidden>No essays match your search.</p>
 
 <div class="essay-list">
@@ -60,8 +72,9 @@ nav_order: 4
   var input = document.getElementById('essay-search');
   var empty = document.getElementById('essay-search-empty');
   if (!input) return;
-  input.addEventListener('input', function () {
-    var q = input.value.trim().toLowerCase();
+  function norm(s) { return s.trim().toLowerCase().replace(/^#+/, ''); }
+  function apply() {
+    var q = norm(input.value);
     var visible = 0;
     document.querySelectorAll('.essay-item').forEach(function (item) {
       var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
@@ -69,6 +82,18 @@ nav_order: 4
       if (hit) visible++;
     });
     if (empty) empty.hidden = visible !== 0;
+    document.querySelectorAll('.essay-tag-chip').forEach(function (chip) {
+      chip.classList.toggle('is-active', q !== '' && chip.getAttribute('data-tag').toLowerCase() === q);
+    });
+  }
+  input.addEventListener('input', apply);
+  document.querySelectorAll('.essay-tag-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var tag = chip.getAttribute('data-tag');
+      input.value = (norm(input.value) === tag.toLowerCase()) ? '' : tag;
+      apply();
+      input.focus();
+    });
   });
 })();
 </script>
