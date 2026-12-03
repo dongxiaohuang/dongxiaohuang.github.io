@@ -7,4 +7,3 @@ nav: false
 ---
 
 <iframe class="essay-frame" src="{{ '/assets/essays/kv-cache.en.html' | relative_url }}?v=9454f01c3a" title="{{ page.title }}"></iframe>
-

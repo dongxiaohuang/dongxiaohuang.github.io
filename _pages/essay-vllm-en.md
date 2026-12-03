@@ -7,4 +7,3 @@ nav: false
 ---
 
 <iframe class="essay-frame" src="{{ '/assets/essays/vllm.en.html' | relative_url }}?v=d5f9185279" title="{{ page.title }}"></iframe>
-

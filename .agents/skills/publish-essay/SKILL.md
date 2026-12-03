@@ -32,16 +32,16 @@ ruby bin/essay-status --json
 
 哈希以脚本输出为准，不要另算。
 
-| status | 含义 | 动作 |
-| --- | --- | --- |
-| synced | 笔记、中文稿、英文稿、图拷贝、笔记回写一致 | 不改 |
-| missing | 稿或图拷贝不存在 | 按下面的步骤生成 |
-| source-drifted | 笔记正文变了 | 重做中文稿，再整篇重译英文 |
-| figure-drifted | 图解 HTML 变了，或站点拷贝不一致 | 重新拷贝 HTML，更新两边的 `figure_sha` |
-| translation-drifted | 中文已跟上，英文还对着旧原文 | 从新的中文整篇重译，不在旧英文上改 |
-| en-hand-edited | 英文正文被人改过，原文没变 | 停下来问。没有明确同意就不要覆盖 |
-| needs-en-hash | 稿已对齐，还没记录英文正文哈希 | `ruby bin/essay-status --fill-en-hash ID` |
-| unstamped | 站点已对齐，笔记还没回写 | `ruby bin/essay-status --stamp ID` |
+| status              | 含义                                       | 动作                                      |
+| ------------------- | ------------------------------------------ | ----------------------------------------- |
+| synced              | 笔记、中文稿、英文稿、图拷贝、笔记回写一致 | 不改                                      |
+| missing             | 稿或图拷贝不存在                           | 按下面的步骤生成                          |
+| source-drifted      | 笔记正文变了                               | 重做中文稿，再整篇重译英文                |
+| figure-drifted      | 图解 HTML 变了，或站点拷贝不一致           | 重新拷贝 HTML，更新两边的 `figure_sha`    |
+| translation-drifted | 中文已跟上，英文还对着旧原文               | 从新的中文整篇重译，不在旧英文上改        |
+| en-hand-edited      | 英文正文被人改过，原文没变                 | 停下来问。没有明确同意就不要覆盖          |
+| needs-en-hash       | 稿已对齐，还没记录英文正文哈希             | `ruby bin/essay-status --fill-en-hash ID` |
+| unstamped           | 站点已对齐，笔记还没回写                   | `ruby bin/essay-status --stamp ID`        |
 
 `--stamp` 和 `--fill-en-hash` 只在稿件已经对齐时写入。它们会改 Obsidian 笔记的三个字段，或英文稿的 `en_body_sha`。
 
@@ -125,7 +125,7 @@ Obsidian 双链：
 > ##### 标题
 >
 > 正文
-{: .block-tip }
+> {: .block-tip }
 ```
 
 `![[某图.png]]`：在 Attachments 下按文件名找到图片，拷到 `assets/img/essays/<id>/`，改成普通 Markdown 图片。

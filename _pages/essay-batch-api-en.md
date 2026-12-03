@@ -7,4 +7,3 @@ nav: false
 ---
 
 <iframe class="essay-frame" src="{{ '/assets/essays/batch-api.en.html' | relative_url }}?v=848b98f37a" title="{{ page.title }}"></iframe>
-

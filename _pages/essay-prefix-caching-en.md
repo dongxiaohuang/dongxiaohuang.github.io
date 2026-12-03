@@ -7,4 +7,3 @@ nav: false
 ---
 
 <iframe class="essay-frame" src="{{ '/assets/essays/prefix-caching.en.html' | relative_url }}?v=ce28a4142b" title="{{ page.title }}"></iframe>
-
