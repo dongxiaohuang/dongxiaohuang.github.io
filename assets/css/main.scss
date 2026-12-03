@@ -1025,6 +1025,16 @@ body:has(#essay-search) .post-header .post-description {
   color: var(--global-text-color-light, #666);
 }
 
+// Per-article view count on /blog/ (notes.md): small muted line under the tags.
+.essay-views {
+  font-size: 0.82rem;
+  color: var(--global-text-color-light, #666);
+}
+
+.essay-views i {
+  margin-right: 0.15rem;
+}
+
 .essay-tag-chip {
   padding: 0.2rem 0.65rem;
   font-size: 0.85rem;

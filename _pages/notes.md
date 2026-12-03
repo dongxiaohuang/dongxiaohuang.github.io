@@ -34,7 +34,7 @@ nav_order: 4
     {% assign i = parts[2] | plus: 0 %}
     {% if parts[1] == "p" %}
       {% assign p = posts[i] %}
-      <a class="essay-item" href="{{ p.url | relative_url }}">
+      <a class="essay-item" href="{{ p.url | relative_url }}" data-path="{{ p.url | relative_url }}">
         {% if p.cover %}<img class="essay-cover" src="{{ p.cover | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
           <span class="essay-date">{{ p.date | date: "%b %-d, %Y" }}</span>
@@ -43,12 +43,15 @@ nav_order: 4
           <span class="essay-tags">
             {% for t in p.card_tags %}<span class="essay-tag">#{{ t }}</span>{% endfor %}
           </span>
+          <span class="essay-views" hidden><i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span>
         </span>
       </a>
     {% else %}
       {% assign e = essays[i] %}
       {% assign en = site.pages | where: "url", e.en_permalink | first %}
-      <a class="essay-item" href="{% if en %}{{ e.en_permalink | relative_url }}{% else %}{{ e.zh_permalink | relative_url }}{% endif %}">
+      {% assign e_url = e.zh_permalink | relative_url %}
+      {% if en %}{% assign e_url = e.en_permalink | relative_url %}{% endif %}
+      <a class="essay-item" href="{{ e_url }}" data-path="{{ e_url }}">
         {% if e.cover %}<img class="essay-cover" src="{{ e.cover | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
           <span class="essay-date">{{ e.date | date: "%b %-d, %Y" }}</span>
@@ -62,6 +65,7 @@ nav_order: 4
           <span class="essay-tags">
             {% for t in e.tags_en %}<span class="essay-tag">#{{ t }}</span>{% endfor %}
           </span>
+          <span class="essay-views" hidden><i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span>
         </span>
       </a>
     {% endif %}
@@ -131,5 +135,23 @@ nav_order: 4
     window.addEventListener('load', clampTags);
     clampTags();
   }
+  // Per-article view counts from GoatCounter (JSON endpoint; 404 = no views yet).
+  document.querySelectorAll('.essay-item').forEach(function (item) {
+    var path = item.getAttribute('data-path');
+    var slot = item.querySelector('.essay-views');
+    var num = item.querySelector('.essay-views-count');
+    if (!path || !slot || !num) return;
+    fetch('https://dongxiaohuang.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+      .then(function (r) {
+        if (r.status === 404) return { count: '0' };
+        if (!r.ok) throw new Error('count fetch failed');
+        return r.json();
+      })
+      .then(function (d) {
+        num.textContent = (d.count || '0') + ' views';
+        slot.hidden = false;
+      })
+      .catch(function () { /* leave hidden on network error */ });
+  });
 })();
 </script>
