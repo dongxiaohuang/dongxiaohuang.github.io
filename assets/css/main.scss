@@ -901,10 +901,54 @@ html[data-theme="dark"] {
   --global-footer-bg-color: #d9dee5;
 }
 
+// Navbar expands at the md breakpoint (768px), matching the header's
+// `navbar-expand-md`. The theme only ships `navbar-expand-sm` rules, so the
+// `-md` equivalents live here — without them the navbar would stay collapsed
+// at every width, because no `navbar-expand-md` rule exists in the theme CSS.
+@media (min-width: 768px) {
+  .navbar-expand-md .navbar-collapse {
+    flex-basis: auto;
+    width: auto;
+    display: flex !important;
+  }
+
+  .navbar-expand-md .navbar-nav {
+    flex-direction: row;
+  }
+
+  .navbar-expand-md .navbar-nav .dropdown-menu {
+    position: absolute;
+  }
+
+  .navbar-expand-md .navbar-nav .nav-link {
+    padding: 0.5rem;
+  }
+
+  .navbar-expand-md .navbar-toggler {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .navbar-expand-md > .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 // Mobile menu fix: the desktop `align-items: center` above also applies when
 // the navbar collapses, centering every row. Restore the theme's left-aligned
-// list on phones, put the three icons on one row, and drop the search divider.
-@media (max-width: 575.98px) {
+// list below the md breakpoint (the navbar collapses at 768px), put the three
+// icons on one row, and drop the search divider.
+@media (max-width: 767.98px) {
+  .navbar .navbar-toggler-main {
+    margin-left: auto;
+  }
+
+  .navbar .navbar-collapse-main {
+    text-align: left;
+  }
+
   .navbar.navbar-light .navbar-nav {
     align-items: flex-start;
   }
