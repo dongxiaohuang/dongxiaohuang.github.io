@@ -48,12 +48,15 @@ Note: without a cache, the three turns must Prefill 3,200 + 3,700 + 4,200 = **11
 
 Why does the cache accept a match only at the **start**, and not “a matching stretch in the middle is fine too”? Because K and V depend not only on the word itself, but also on **every word to its left**.
 
-> **Why can K and V be reused only as a prefix? (derived from the mechanism, not from a vendor document).** Criterion: a word's K and V at one layer are determined by “this word and every word to its left”.
->
-> - The decoder's self-attention is masked: word $i$ can see only words 1 through $i$, and cannot see anything to the right.
-> - In layer 1, the output of word $i$ depends only on $t_1,\dots,t_i$. The input of layer 2 is the output of layer 1, so in layer 2 it still depends only on $t_1,\dots,t_i$. Carry this down layer by layer, and every layer is the same.
-> - So the K and V of word $i$ can be written $K_i, V_i = f(t_1,\dots,t_i)$: as long as these $i$ words (together with their positions) do not change, the K and V are **identical, with nothing changed**, and can be used directly.
-> - The other way around: if word $j$ changes, then for every word from $j$ to the right, the “left” they depend on has changed, and their K and V are all invalid.
+<details class="callout" markdown="1">
+<summary><strong>Why can K and V be reused only as a prefix? (derived from the mechanism, not from a vendor document).</strong> Criterion: a word's K and V at one layer are determined by “this word and every word to its left”.</summary>
+
+- The decoder's self-attention is masked: word $i$ can see only words 1 through $i$, and cannot see anything to the right.
+- In layer 1, the output of word $i$ depends only on $t_1,\dots,t_i$. The input of layer 2 is the output of layer 1, so in layer 2 it still depends only on $t_1,\dots,t_i$. Carry this down layer by layer, and every layer is the same.
+- So the K and V of word $i$ can be written $K_i, V_i = f(t_1,\dots,t_i)$: as long as these $i$ words (together with their positions) do not change, the K and V are **identical, with nothing changed**, and can be used directly.
+- The other way around: if word $j$ changes, then for every word from $j$ to the right, the “left” they depend on has changed, and their K and V are all invalid.
+
+</details>
 
 <iframe
   class="figure-frame"
@@ -89,11 +92,14 @@ _Request A is already cached. Click a word in request B to change it: this block
 
 vLLM manages this with a “hash → block” hash table plus a free-block queue. Each block has a reference count. **Only full blocks are cached**. A cache lookup is a table lookup by hash: is B's $h_1$ in the table? Yes, cache hit. Is $h_2$? … up to the first one that is missing. After that there is no need to look further. This process is a few hash-table lookups, $O(\text{number of blocks})$, so it is on the order of milliseconds.
 
-> **Why blocks, rather than caching per token?** Criterion: the tradeoff between management cost and reuse granularity.
->
-> - vLLM chooses “block + hash table”: metadata (the hash, the reference count) is amortized to one copy per block, and a lookup is a hash-table query. SGLang takes another path: token granularity (one token per page) plus a prefix tree. Matching is finer, but you have to maintain a tree.
-> - GPU memory is already paged by block (vLLM's [PagedAttention](https://arxiv.org/abs/2309.06180)). A cache block and a GPU-memory block line up naturally. Reuse does not copy. It only adds one more pointer to the same block.
-> - The cost: tokens in a trailing partial block have no hash and **are not cached**. And the hit length is always a multiple of the block size.
+<details class="callout" markdown="1">
+<summary><strong>Why blocks, rather than caching per token?</strong> Criterion: the tradeoff between management cost and reuse granularity.</summary>
+
+- vLLM chooses “block + hash table”: metadata (the hash, the reference count) is amortized to one copy per block, and a lookup is a hash-table query. SGLang takes another path: token granularity (one token per page) plus a prefix tree. Matching is finer, but you have to maintain a tree.
+- GPU memory is already paged by block (vLLM's [PagedAttention](https://arxiv.org/abs/2309.06180)). A cache block and a GPU-memory block line up naturally. Reuse does not copy. It only adds one more pointer to the same block.
+- The cost: tokens in a trailing partial block have no hash and **are not cached**. And the hit length is always a multiple of the block size.
+
+</details>
 
 ## Many requests in one prefix tree (SGLang) {#many-requests-in-one-prefix-tree-sglang}
 
@@ -355,12 +361,15 @@ _Breakpoint simulator. Click a triangle to pick a breakpoint, drag the ⋮ handl
 
 **DeepSeek: add nothing.** The official wording is that it is on by default for all users, and no code change is needed. Each request leaves one cache-prefix unit at “the end of the user input” and one at “the end of the model output”. It also leaves units at a detected common prefix and at fixed token intervals. A later request hits only if it **matches in full** some prefix unit, and the prefix has to have already been written into the disk cache. So the long-document example in the docs is that the first two requests both miss, and only the third one hits. The official docs also say explicitly that it is “best effort”, and do not guarantee a 100% hit.
 
-> **The breakpoint principle the three share.** Criterion: put the breakpoint at the boundary between “static” and “dynamic”.
->
-> - Anthropic: mark the breakpoint on the last static block (after the system prompt, the tools, and the fixed documents), or use the top-level field and let the system place it on the last block automatically.
-> - OpenAI: keep `prompt_cache_key` stable for the same kind of request. When using `explicit`, mark the breakpoint at the end of the static content.
-> - DeepSeek: there is no breakpoint you can mark, so you can only rely on the prompt itself “staying the same at the front”.
-> - Whichever vendor: after you ship, look at the hit numbers. Do not only trust “I wrote it right”.
+<details class="callout" markdown="1">
+<summary><strong>The breakpoint principle the three share.</strong> Criterion: put the breakpoint at the boundary between “static” and “dynamic”.</summary>
+
+- Anthropic: mark the breakpoint on the last static block (after the system prompt, the tools, and the fixed documents), or use the top-level field and let the system place it on the last block automatically.
+- OpenAI: keep `prompt_cache_key` stable for the same kind of request. When using `explicit`, mark the breakpoint at the end of the static content.
+- DeepSeek: there is no breakpoint you can mark, so you can only rely on the prompt itself “staying the same at the front”.
+- Whichever vendor: after you ship, look at the hit numbers. Do not only trust “I wrote it right”.
+
+</details>
 
 ## A practical checklist {#a-practical-checklist}
 

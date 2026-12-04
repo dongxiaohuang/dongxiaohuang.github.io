@@ -1063,3 +1063,25 @@ body:has(#essay-search) .post-header .post-description {
   color: var(--global-text-color-light, #666);
   margin: 0 0 1rem;
 }
+
+// Collapsible callouts (converted essay callouts): collapsed by default, no blue line.
+details.callout {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::marker {
+    color: var(--global-text-color-light);
+  }
+
+  p:last-child,
+  ul:last-child,
+  ol:last-child {
+    margin-bottom: 0;
+  }
+}
