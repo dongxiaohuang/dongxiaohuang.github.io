@@ -108,6 +108,72 @@ ninja.data = [{
             window.location.href = "/en/batch-api/";
           
         },
+      },{id: "post-图解-vllm-把显存当内存管-一块-gpu-多服务几倍的请求",
+        
+          title: "图解 vLLM：把显存当内存管，一块 GPU 多服务几倍的请求",
+        
+        description: "显存到底被什么占满了，PagedAttention 怎样像操作系统管内存一样管 KV Cache。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/vllm/";
+          
+        },
+      },{id: "post-the-illustrated-vllm-treat-gpu-memory-like-ram-and-serve-more-requests",
+        
+          title: "The Illustrated vLLM: Treat GPU Memory Like RAM and Serve More Requests",
+        
+        description: "What actually fills GPU memory, and how PagedAttention manages the KV cache the way an operating system manages RAM.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/vllm/";
+          
+        },
+      },{id: "post-图解-prefix-caching-前缀缓存-为什么开头一样-就能少算-少付钱",
+        
+          title: "图解 Prefix Caching（前缀缓存）：为什么开头一样，就能少算、少付钱",
+        
+        description: "Agent 每一轮的开头都一样，模型凭什么说“这段我读过了”，又有哪些写法会把缓存弄坏。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/prefix-caching/";
+          
+        },
+      },{id: "post-the-illustrated-prefix-caching-why-a-shared-beginning-skips-work-and-cost",
+        
+          title: "The Illustrated Prefix Caching: Why a Shared Beginning Skips Work and Cost",
+        
+        description: "Every agent turn starts the same way. How the model knows it has read that part already, and which habits break the cache.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/prefix-caching/";
+          
+        },
+      },{id: "post-图解-kv-cache-为什么输出比输入贵-缓存又为什么能省钱",
+        
+          title: "图解 KV Cache：为什么输出比输入贵，缓存又为什么能省钱",
+        
+        description: "输出为什么比输入贵，缓存命中为什么便宜，从自注意力里的 K 和 V 讲起。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/kv-cache/";
+          
+        },
+      },{id: "post-the-illustrated-kv-cache-why-output-tokens-cost-more-and-why-the-cache-is-cheap",
+        
+          title: "The Illustrated KV Cache: Why Output Tokens Cost More, and Why the Cache...",
+        
+        description: "Why output tokens cost more than input, and why a cache hit is cheap, starting from the K and V in self-attention.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/kv-cache/";
+          
+        },
       },{id: "news-the-first-run-of-natural-language-processing-39-projects-scut-nlp-course-39-relative-url-a-credit-course-run-jointly-by-tencent-games-academy-and-south-china-university-of-technology-finished-i-taught-on-it-as-one-of-eleven-tencent-lecturers",
           title: 'The first run of [_Natural Language Processing_]({{ &amp;#39;/projects/scut-nlp-course/&amp;#39; | relative_url }}), a credit...',
           description: "",
