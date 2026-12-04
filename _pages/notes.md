@@ -7,7 +7,13 @@ nav: true
 nav_order: 4
 ---
 
-{% assign essays = site.data.published_essays.essays | where: "live", true %}
+{% assign essays = "" | split: "" %}
+{% for e in site.data.published_essays.essays %}
+{% if e.live %}
+    {% assign is_post = site.posts | where: "canonical_id", e.id | first %}
+    {% unless is_post %}{% assign essays = essays | push: e %}{% endunless %}
+{% endif %}
+{% endfor %}
 {% assign posts = site.posts | where: "listed", true | where: "lang", "en" %}
 {% capture keys %}{% for e in essays %}{{ e.date }}|e|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% for p in posts %}{{ p.date | date: "%Y-%m-%d" }}|p|{{ forloop.index0 | prepend: "00" | slice: -3, 3 }};{% endfor %}{% endcapture %}
 {% assign keys = keys | split: ";" | sort | reverse %}
