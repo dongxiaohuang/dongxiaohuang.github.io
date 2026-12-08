@@ -1,0 +1,335 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> A Visual Guide to Muse Product Design | Dongxiao Huang </title> <meta name="author" content="Dongxiao Huang"> <meta name="description" content="Xiaolin hands Muse a long to-do list. Over one week, every new thing it can do brings a new problem."> <meta name="keywords" content="Dongxiao Huang, NLP, artificial intelligence, games, Tencent, Imperial College London"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=82a08384244d3c7c8526ab709baf63ff"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=9e36e7c5c65b1d1071b16a31666a4a35"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dongxiaohuang.com/en/muse-product-design/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Dongxiao</span> Huang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/language/"><i class="fa-solid fa-language" title="EN / 中文" aria-label="EN / 中文"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">A Visual Guide to Muse Product Design</h1> <p class="post-meta"> Created on December 07, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> agent   <i class="fa-solid fa-hashtag fa-sm"></i> personal-agent   <i class="fa-solid fa-hashtag fa-sm"></i> product-design   ·   <i class="fa-solid fa-tag fa-sm"></i> illustrations </p> </header> <article class="post-content"> <div id="markdown-content"> <p><em>Xiaolin hands Muse a long to-do list. Over one week, every new thing it can do brings a new problem.</em></p> <p>In the previous guide, <a href="/en/muse-security-architecture/"><em>A Visual Guide to Muse Security Architecture</em></a>, Xiaolin gave her email and credit card to <strong>Muse</strong>, Meta’s personal agent, and a scammer spent a week trying to talk them out of it. That one was about how Muse keeps bad actors out.</p> <p>This one is about the other half: on days with no bad actors, how Muse gets Xiaolin’s work done, and why it looks the way it does.</p> <p>Xiaolin is a freelance designer. She has lots of clients and lots of email, her expense claims always slip to the end of the month, and the dinner she promised her parents keeps getting pushed back. She carries a to-do list in her head that keeps growing, and she runs through it at night when she can’t sleep.</p> <p>On Monday evening she installs Muse, picks an avatar, and then stares at the empty input box: what should I have it do?</p> <p>Over the next seven days, each time Muse shows off a new ability, a new problem comes with it. Muse’s design is a series of fixes for those problems, one after another.</p> <h2 id="idea">Meta’s idea: let it do the work, not make more work</h2> <p>The original post says the magic of Muse is watching it actually get things done for you. The first line of its system prompt is (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>):</p> <blockquote> <p><em>Your purpose is to make your user’s life better.</em></p> </blockquote> <p>But an assistant that can really get things done, and that speaks up on its own, can easily become a different kind of burden. So the whole design comes down to one line: <strong>let it work on its own, speak up only when it’s worth it, and ask first before anything hard to undo.</strong></p> <p>Give the same sentence, “keep an eye on things for me this week”, to four kinds of AI, with one typical example in each square. In the top row, it moves only when Xiaolin speaks; in the bottom row, it moves on its own. The left column only talks; the right column acts:</p> <p><img src="/assets/img/posts/muse-product-design/fig01-four-assistants.png" alt="Four kinds of AI assistant reacting to the same request: chatbot, turn-by-turn agent, proactive briefing and Muse"></p> <ul> <li> <strong>Chatbot (e.g. ChatGPT): one reply, then it waits.</strong> It gives you five time-management tips, and you still have to do the work.</li> <li> <strong>Turn-by-turn agent (e.g. Manus): one task, then it waits.</strong> It can act, but if you don’t send the next message, it stops there.</li> <li> <strong>Proactive briefing (e.g. ChatGPT Pulse): it speaks up, but doesn’t act.</strong> It pushes a set of update cards every morning; after reading them, Xiaolin still does the work herself.</li> <li> <strong>Muse: works quietly, speaks up once.</strong> Expenses, the dinner booking and the contract all get handled in the background. Only one thing really needs her: client A is late paying.</li> </ul> <p>The example in each square is my own classification, based on how each product is most typically used, and their replies in the figure are illustrative. The boundaries are moving too: ChatGPT, for example, can also run scheduled tasks, and everyone is heading for the bottom-right corner. The original post’s own comparison is a single sentence: “Unlike other AI apps, Muse isn’t a turn-by-turn experience.”</p> <h2 id="anatomy">Where Muse lives: a computer of its own, and Xiaolin’s phone</h2> <p>Anyone who has had a personal assistant knows that a good assistant has their own desk and computer, and all you need is a phone: to hand over tasks, check progress and sign off. Muse is split the same way:</p> <p><img src="/assets/img/posts/muse-product-design/fig02-anatomy.png" alt="On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone"></p> <ul> <li> <strong>On the left is Muse’s own computer:</strong> it has a file system and a terminal, so it can write code and build tools for the task at hand; and a full browser, so it can search, browse websites, fill in forms, and complete bookings and purchases (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>). It can produce documents, PDFs and web pages.</li> <li> <strong>It is always working:</strong> once you set a goal or a task, it keeps going and follows up, both on schedule and when something relevant happens. All of this runs alongside whatever you mention in passing in the conversation.</li> <li> <strong>On the right is Xiaolin’s phone:</strong> each panel is a screen, and each one matches one of the days that follow.</li> </ul> <p>Giving it an avatar and a personality was, in the original post’s words, “the most natural choice”. In a long conversation, talking to a company logo feels strange, and everyone on the team pictured someone different. So Muse lets each person create their own: avatar, name and style. It became one of users’ favourite features. The author’s Muse is called Veda, a Sanskrit name meaning wisdom.</p> <h2 id="monday">Monday: not knowing what to ask</h2> <p>Xiaolin stares at “Ask me anything…” in the input box, types a few words, and deletes them. She knows it is capable; she just can’t think of the first thing to hand over.</p> <p>Most AI apps give you exactly this: an empty box, which assumes you already know what it can do. The original post says early testing turned up this problem unexpectedly: Muse could do so much that people didn’t know where to start (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p>So Muse is designed to keep thinking about “what can I do for you”. It generates ideas from your goals, your habits and what it has learned in conversation:</p> <p><img src="/assets/img/posts/muse-product-design/fig03-ideas.png" alt="Muse generates ideas from goals, habits and conversation"></p> <p>The ideas show up in three ways: small tips in the first few days; suggestions in the <strong>Ideas</strong> tab; and, once it knows your goals, new ideas or changes to existing plans that it proposes on its own, based on what it observes and what you talk about.</p> <p>A good assistant doesn’t sit waiting for instructions on day one. They look through your calendar and ask: “Want me to chase these unpaid invoices?” (That line in the figure is illustrative.)</p> <h2 id="tuesday">Tuesday: three things at once</h2> <p>On Tuesday morning, before walking into a meeting, Xiaolin sends three messages in a row: sort out this month’s expenses; book a restaurant for Saturday dinner with my parents; when does that contract expire? Then she closes the app.</p> <p>Many chat AIs work one question at a time: you can only say the next thing after it answers the last one, so you have to stay at the chat box. Muse doesn’t work that way:</p> <p><img src="/assets/img/posts/muse-product-design/fig04-one-conversation.png" alt="Three requests in one long conversation, handled in parallel in the background, plus a side chat about moving house"></p> <p>Muse has <strong>one long conversation</strong>, like chatting with a real person. You can interrupt it, or drop several things at once without waiting for it to finish replying. It works on multiple tasks in the background at the same time, and keeps going when the app is closed. Its memory carries across conversations and holds a lot of context (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p>But in early testing, some people still wanted separate context for certain topics, more so as projects got more complex. Hence <strong>side chats</strong>. Xiaolin opens one just for moving house, so it doesn’t get mixed up with the expenses and the dinner booking.</p> <p>It’s what you’d do with a human assistant too: you mention three things in the corridor, they note them down, you go to your meeting and they go and do them. For something as big as moving house, you’d book a separate time to talk it through.</p> <h2 id="wednesday">Wednesday: it speaks first</h2> <p>On Wednesday afternoon, Xiaolin’s phone lights up. Muse says: client A’s payment is 15 days late; want me to draft a reminder email? It’s the first message Muse has sent her on its own this week.</p> <p>An AI that messages you on its own can easily turn into spam. The original post is blunt about it: since Muse can message you without being prompted, the bar for sending a message has to be high, and every message has to be genuinely helpful and worth the interruption (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p><img src="/assets/img/posts/muse-product-design/fig05-proactive.png" alt="Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log"></p> <p>When background work is done, Muse first judges whether the result is worth showing you, and notifies you only when there is something genuinely new or a decision you need to make. The other four things from that day, Xiaolin would only see in the activity log.</p> <p>The original post reckons the default level is right for most people. You can also tell your Muse at any time to turn messages off, send fewer, or send more. The four-step dial in the figure is my illustration; in practice you adjust it by telling it in one sentence.</p> <p>Speaking up first also forced a small decision. When the message arrives, Xiaolin replies three times in a row: “OK”, “and book Saturday’s dinner while you’re at it”, “what about the contract?”</p> <p><img src="/assets/img/posts/muse-product-design/fig06-bubbles.png" alt="A flat transcript compared with chat bubbles"></p> <p>Once messages no longer go back and forth in turns, and users love to send several in a row (the author jokes, “like me”), a flat, unbroken transcript becomes unreadable. So Muse uses <strong>chat bubbles</strong>: they mark where one thought ends and the next begins.</p> <p>A good assistant’s notes to you come one card at a time too, not as one long roll of paper.</p> <h2 id="thursday">Thursday: what is it actually doing?</h2> <p>Xiaolin is in meetings all Thursday. Muse is busy in the background all day, and that makes her a little uneasy: what is it actually doing?</p> <p>The original post puts it this way: “You can’t trust what you can’t see.” Being able to do several things in the background at once is great, but it also made the team worry: what exactly is it doing? So they added more and more transparency to the interface (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>):</p> <p><img src="/assets/img/posts/muse-product-design/fig07-transparency.png" alt="Avatar status, activity log, permissions and an editable Memory"></p> <ul> <li> <strong>A line of text under the avatar:</strong> shows a snippet of what it is working on right now.</li> <li> <strong>Tap the avatar:</strong> see the full activity log, and the permissions you have approved.</li> <li> <strong>The Memory file:</strong> what it remembers about you, which you can read and edit directly. The permissions screen and settings are laid open to you in the same way.</li> </ul> <p>Looking through Memory, Xiaolin finds that Muse has the wrong city for where her parents live, and fixes it on the spot (illustrative).</p> <p>A good assistant leaves their work log open on the desk so you can flip through it whenever you pass; and if something in their notebook is wrong, you can pick up a pen and correct it.</p> <h2 id="friday">Friday: a three-month goal</h2> <p>On Friday, Xiaolin says: “Help me save ¥30,000 by March.” This isn’t something that can be done today.</p> <p>The original post says the team themselves started giving the agent several long-running tasks, mostly tied to goals they wanted to reach. A single activity tab was no longer enough; they needed to see at a glance everything Muse was following up on, and how it planned to get there (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p><img src="/assets/img/posts/muse-product-design/fig08-goals.png" alt="The Goals tab: a goal broken into actionable steps"></p> <p>Muse is good at breaking a goal down into a plan it can carry out. The <strong>Goals</strong> tab keeps track of all of it. You can work with it there directly, or talk about these tasks in the chat. The amounts and steps in the figure are illustrative.</p> <p>It’s like the whiteboard on the wall of an assistant’s office: the goal written at the top, and the steps crossed off one by one below.</p> <h2 id="saturday">Saturday: where did the money go?</h2> <p>On Saturday, Xiaolin asks: “Where did all my money go this month?”</p> <p>If the answer were a block of text, it would be long. The original post’s example: if you ask someone to plan a trip, you don’t want a 2,000-word reply, you want an itinerary; to track spending over time, you might want a live dashboard rather than a message every day (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p><img src="/assets/img/posts/muse-product-design/fig09-artifacts.png" alt="A long block of text compared with a spending dashboard artifact"></p> <p>Muse can make rich, interactive outputs that it sends you in the chat, and that can also exist on their own outside the chat. They’re called <strong>Artifacts</strong>. The examples in the original post include a spending tracker, an interactive study guide, and a dashboard for finding sleep patterns. The team thinks people will increasingly want interfaces made for them, rather than the block of text a chat gives you today.</p> <details> <summary>Technical detail: how Spaces relate to Artifacts</summary> <p>The design post doesn’t break this part down. What follows is paraphrased from a Muse internal document circulating online (<a href="https://github.com/asgeirtj/system_prompts_leaks/tree/main/Meta/muse-agent" rel="external nofollow noopener" target="_blank">system_prompts_leaks</a>); it is unofficial and unverified.</p> <ul> <li> <strong>A Space isn’t a separate thing; it’s a new name for one kind of Artifact.</strong> There are three kinds of Artifact: Documents (generated files; once downloaded they’re ordinary files with no live state), Pages (static web pages hosted on Xiaolin’s computer), and Interactive apps (also hosted, but with their own database, so they keep state and survive a restart). Only Pages and Interactive apps are called <strong>Spaces</strong>; Documents are not.</li> <li> <strong>The difference is whether it goes in the sidebar.</strong> All Artifacts live in the Library; a Space can additionally be placed in the sidebar (in the navigation bar, or the spaces area below it), and moving it around doesn’t change whether it’s a Space.</li> <li> <strong>Public sharing follows the same line.</strong> Only static Pages can be published as a public link; Interactive apps can’t be made public. What gets published is only a static snapshot, so data in the app’s own database doesn’t leak out with it, and every publish or update needs Xiaolin to approve it there and then. There is no “auto-publish”.</li> </ul> </details> <p>The “track spending” step in Friday’s plan is this dashboard. The numbers in the figure are illustrative.</p> <p>When you ask an assistant to arrange a trip, what they hand you is an itinerary, not a long letter.</p> <h2 id="sunday">Sunday: booking a table, paying a deposit</h2> <p>On Sunday, Muse books Saturday’s dinner with Xiaolin’s parents: it searches for restaurants, reads menus, compares prices and fills in the booking form, all without bothering her. When it’s time to pay a ¥500 deposit, a card pops up on her phone.</p> <p>There are two bad ways to handle this. Ask at every step, and Xiaolin will soon tap “Allow” on everything just to make the pop-ups go away; the original post calls this <strong>banner blindness</strong>. Ask about nothing, and one mistake costs real money.</p> <p>Muse’s default is to let ordinary web browsing through, and to stop and ask you when it reaches anything hard to undo (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>):</p> <p><img src="/assets/img/posts/muse-product-design/fig10-irreversible.png" alt="Browsing, comparing prices and filling in forms go straight through; a hard-to-undo action like paying a deposit brings up an approval card"></p> <ul> <li> <strong>It comes to you only for key actions:</strong> the original post’s examples are writing emails and buying things. This is human-in-the-loop.</li> <li> <strong>Deterministic UI, not chat:</strong> the original post says Muse can handle a lot in conversation, but in a few places conversation isn’t enough, and the UI has to be deterministic with no room for negotiation: structured approval cards with a clear “accept / decline”, and secure storage for your account passwords.</li> <li> <strong>The line can move:</strong> beyond the defaults, you can make it more cautious or more relaxed.</li> </ul> <p>Which side of the line each action falls on in the figure is my own illustration, drawn from “stops for anything hard to undo”; the original post doesn’t give a full list. Why “approval” has to go through a card rather than chat is covered in <a href="/en/muse-security-architecture/#wednesday">the Wednesday section</a> of the previous guide, <em>A Visual Guide to Muse Security Architecture</em>.</p> <p>An assistant can compare prices and fill in forms for you, but before charging your card, they have to hand you the bill to sign.</p> <h2 id="recap">The week in review: every ability brings a problem</h2> <p>After seven days, Muse’s design reads as a chain: each time Muse gains an ability, Xiaolin gets a new problem, and the design gets a new answer.</p> <p><img src="/assets/img/posts/muse-product-design/fig11-recap.png" alt="The week in review: each day's new ability, the problem it brought, and the design that answers it"></p> <p>Notice that the right-hand column is almost entirely interface; none of it is “train the model to be smarter”. The model makes it capable; the interface makes Xiaolin comfortable.</p> <table> <thead> <tr> <th>Day</th> <th>Muse’s new ability</th> <th>Xiaolin’s problem</th> <th>Muse’s design</th> <th>The original post’s reason</th> </tr> </thead> <tbody> <tr> <td>Monday</td> <td>Can do anything</td> <td>Doesn’t know where to start</td> <td>Onboarding tips, Ideas tab, proactive ideas</td> <td>In early testing, people didn’t know where to start</td> </tr> <tr> <td>Tuesday</td> <td>One long conversation, parallel background</td> <td>Too many topics in one conversation</td> <td>Side chats</td> <td>As projects got complex, some wanted separate context</td> </tr> <tr> <td>Wednesday</td> <td>Messages on its own</td> <td>Too many interruptions</td> <td>A high bar, plus telling it to send fewer or more</td> <td>Proactive messages must be worth the interruption</td> </tr> <tr> <td>Wednesday</td> <td>Messages no longer in turns</td> <td>The transcript becomes unreadable</td> <td>Chat bubbles</td> <td>Mark where one thought ends</td> </tr> <tr> <td>Thursday</td> <td>Keeps working with the app closed</td> <td>Doesn’t know what it’s doing</td> <td>Avatar status, activity log, permissions, editable Memory</td> <td>You can’t trust what you can’t see</td> </tr> <tr> <td>Friday</td> <td>Runs long-term tasks</td> <td>Loses track of what it’s following up</td> <td>Goals tab</td> <td>Need to see everything it’s following, and the plan</td> </tr> <tr> <td>Saturday</td> <td>Can make rich outputs</td> <td>A block of text is the wrong shape</td> <td>Artifacts</td> <td>An itinerary, not 2,000 words</td> </tr> <tr> <td>Sunday</td> <td>Gets things done on the web for you</td> <td>Taps at random, or “Allow” blindly</td> <td>Approval cards only for hard-to-undo actions</td> <td>Avoid banner blindness</td> </tr> </tbody> </table> <h2 id="real-world">In the real world: the tryout that nearly got missed</h2> <p>Xiaolin is fictional. What follows is the author Mona’s own story (<a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">source</a>).</p> <p>In the week before launch, she had her own Muse (Veda) handle her children’s back-to-school preparation: keep an eye on the flood of school emails and the school district website, put key dates in the family calendar, add the school supplies to a shopping cart, find the hoodie her son wanted (still on sale), and book a dinner to celebrate the first day of school.</p> <p>Buried in that pile of emails was the sign-up for her son’s sports tryout, closing in 12 hours. She says herself that she would definitely have missed it.</p> <p><img src="/assets/img/posts/muse-product-design/fig12-tryout.png" alt="Veda reminds the author, before she boards a plane, that tryout sign-up is about to close"></p> <p>Veda messaged her before she boarded her flight. She called her husband, who submitted the form 4 hours before the deadline. She writes that without that reminder, her son would have missed the tryout.</p> <p>That moment drew on several days’ worth of design from earlier: watching the email in the background all along (Tuesday), speaking up only when it really mattered (Wednesday), and speaking up just in time, before she got on the plane.</p> <h2 id="closing">Closing</h2> <p>That week, Xiaolin received only one message Muse sent on its own, and tapped one approval card. Everything else, she only found out was done by looking back through the activity log. On Saturday evening, she finally had that long-postponed dinner with her parents.</p> <p>At the start of the original post, the author says what Muse wants to give back is the scarcest thing of all: <strong>time with the people you love</strong>. The whole design also comes down to one line: <strong>let it do more of the work, but keep every step visible to you, adjustable by you, and stoppable by you.</strong></p> <h2 id="sources">Sources</h2> <ul> <li>Original post: Mona Sarantakos with Christine Awad, <a href="https://muse.ai/blog/how-we-designed-muse" rel="external nofollow noopener" target="_blank">How We Designed Muse</a>, Muse blog, 2026-09-08</li> <li>Further reading recommended by the original post: Tarek Sheasha, <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" rel="external nofollow noopener" target="_blank">Security and Safety for AI Agents: Our Approach with Muse</a>, 2026-09-08; a <a href="https://www.youtube.com/watch?v=wHn0hTjvFoo" rel="external nofollow noopener" target="_blank">demo video</a> by Alex, head of product design (not watched)</li> </ul> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Dongxiao Huang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-9JCC2ZMHC2"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-9JCC2ZMHC2");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on knowledge-enhanced language models, game knowledge graphs, and recommendation, and patents from building games data systems at Tencent.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Games data, AI agents, teaching and talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Illustrated notes on LLM inference, caching and API pricing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-lt-i-class-quot-fa-solid-fa-language-quot-title-quot-en-中文-quot-aria-label-quot-en-中文-quot-gt-lt-i-gt",
+          title: "&lt;i class=&quot;fa-solid fa-language&quot; title=&quot;EN / 中文&quot; aria-label=&quot;EN / 中文&quot;&gt;&lt;/i&gt;",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/language/";
+          },
+        },{id: "post-图解-muse-产品设计",
+        
+          title: "图解 Muse 产品设计",
+        
+        description: "小林把一长串待办交给了 Muse。这一周，它每多露一手本事，就多带来一个麻烦。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-product-design/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-product-design",
+        
+          title: "A Visual Guide to Muse Product Design",
+        
+        description: "Xiaolin hands Muse a long to-do list. Over one week, every new thing it can do brings a new problem.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-product-design/";
+          
+        },
+      },{id: "post-图解-muse-安全架构",
+        
+          title: "图解 Muse 安全架构",
+        
+        description: "小林把邮箱和信用卡交给了 AI，一个骗子花了一周想把它们骗走。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-security-architecture/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-security-architecture",
+        
+          title: "A Visual Guide to Muse Security Architecture",
+        
+        description: "Xiaolin hands her email and credit card to an AI. A scammer spends a week trying to talk them out of it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-security-architecture/";
+          
+        },
+      },{id: "post-图解-unreal-engine-mcp",
+        
+          title: "图解 Unreal Engine MCP",
+        
+        description: "Unreal MCP 是运行在 Unreal Editor 进程内的 MCP 服务，它把编辑器操作暴露成工具，让客户端可以查询和调用。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-the-illustrated-unreal-engine-mcp",
+        
+          title: "The Illustrated Unreal Engine MCP",
+        
+        description: "Unreal MCP is an MCP server that runs inside the Unreal Editor process. It exposes editor operations as tools that a client can query and call.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-图解-batch-api-半价是用等待换来的",
+        
+          title: "图解 Batch API：半价是用等待换来的",
+        
+        description: "批处理为什么是半价：你让服务商挑时间算，它把活塞进 GPU 的空闲时段。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/batch-api/";
+          
+        },
+      },{id: "post-the-illustrated-batch-api-the-half-price-comes-from-waiting",
+        
+          title: "The Illustrated Batch API: The Half Price Comes from Waiting",
+        
+        description: "Why batch is half price: you let the provider pick the time, and it fits your jobs into idle GPU hours.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/batch-api/";
+          
+        },
+      },{id: "post-图解-vllm-把显存当内存管-一块-gpu-多服务几倍的请求",
+        
+          title: "图解 vLLM：把显存当内存管，一块 GPU 多服务几倍的请求",
+        
+        description: "显存到底被什么占满了，PagedAttention 怎样像操作系统管内存一样管 KV Cache。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/vllm/";
+          
+        },
+      },{id: "post-the-illustrated-vllm-treat-gpu-memory-like-ram-and-serve-more-requests",
+        
+          title: "The Illustrated vLLM: Treat GPU Memory Like RAM and Serve More Requests",
+        
+        description: "What actually fills GPU memory, and how PagedAttention manages the KV cache the way an operating system manages RAM.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/vllm/";
+          
+        },
+      },{id: "post-图解-prefix-caching-前缀缓存-为什么开头一样-就能少算-少付钱",
+        
+          title: "图解 Prefix Caching（前缀缓存）：为什么开头一样，就能少算、少付钱",
+        
+        description: "Agent 每一轮的开头都一样，模型凭什么说“这段我读过了”，又有哪些写法会把缓存弄坏。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/prefix-caching/";
+          
+        },
+      },{id: "post-the-illustrated-prefix-caching-why-a-shared-beginning-skips-work-and-cost",
+        
+          title: "The Illustrated Prefix Caching: Why a Shared Beginning Skips Work and Cost",
+        
+        description: "Every agent turn starts the same way. How the model knows it has read that part already, and which habits break the cache.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/prefix-caching/";
+          
+        },
+      },{id: "post-图解-kv-cache-为什么输出比输入贵-缓存又为什么能省钱",
+        
+          title: "图解 KV Cache：为什么输出比输入贵，缓存又为什么能省钱",
+        
+        description: "输出为什么比输入贵，缓存命中为什么便宜，从自注意力里的 K 和 V 讲起。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/kv-cache/";
+          
+        },
+      },{id: "post-the-illustrated-kv-cache-why-output-tokens-cost-more-and-why-the-cache-is-cheap",
+        
+          title: "The Illustrated KV Cache: Why Output Tokens Cost More, and Why the Cache...",
+        
+        description: "Why output tokens cost more than input, and why a cache hit is cheap, starting from the K and V in self-attention.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/kv-cache/";
+          
+        },
+      },{id: "news-the-first-run-of-natural-language-processing-39-projects-scut-nlp-course-39-relative-url-a-credit-course-run-jointly-by-tencent-games-academy-and-south-china-university-of-technology-finished-i-taught-on-it-as-one-of-eleven-tencent-lecturers",
+          title: 'The first run of [_Natural Language Processing_]({{ &amp;#39;/projects/scut-nlp-course/&amp;#39; | relative_url }}), a credit...',
+          description: "",
+          section: "News",},{id: "news-livestream-chatgpt-code-interpreter-an-ai-tool-changing-data-analysis",
+          title: 'Livestream: ChatGPT Code Interpreter, an AI Tool Changing Data Analysis',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2023-08-24-code-interpreter-livestream/";
+            },},{id: "news-selected-for-the-ieg-code-core-group-2024-2025-and-joined-the-python-working-group-of-tencent-39-s-company-wide-code-standards-oteam-which-defines-the-company-39-s-coding-standards",
+          title: 'Selected for the IEG Code Core Group (2024–2025) and joined the Python Working...',
+          description: "",
+          section: "News",},{id: "news-named-a-tencent-company-level-outstanding-mentor-of-2024-the-company-s-annual-award-for-mentors-of-new-team-members",
+          title: 'Named a Tencent Company-level Outstanding Mentor of 2024, the company’s annual award for...',
+          description: "",
+          section: "News",},{id: "news-talk-at-kingston-university-data-driven-game-publishing",
+          title: 'Talk at Kingston University: Data-Driven Game Publishing',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-10-07-kingston/";
+            },},{id: "projects-ai-agents-on-databrain",
+          title: 'AI agents on DataBrain',
+          description: "Tencent IEG Global, London, 2023 to 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/games-data-agent/";
+            },},{id: "projects-jd-smart-speaker",
+          title: 'JD smart speaker',
+          description: "JD.com, Beijing, November 2018 to August 2020",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/jd-speaker/";
+            },},{id: "projects-data-driven-game-publishing",
+          title: 'Data-Driven Game Publishing',
+          description: "Invited talk at Kingston University, 7 October 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/kingston-talk/";
+            },},{id: "projects-databrain-overseas-games-data-platform",
+          title: 'DataBrain: overseas games data platform',
+          description: "Tencent Interactive Entertainment Group, August 2020 to October 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/overseas-games-data/";
+            },},{id: "projects-natural-language-processing-course",
+          title: 'Natural Language Processing course',
+          description: "Adjunct Lecturer, School of Software Engineering, South China University of Technology, March 2021 to July 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/scut-nlp-course/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%64%6F%6E%78%68%75%61%6E%67@%74%65%6E%63%65%6E%74.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/dongxiaohuang", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/dongxiao-huang-b2b835151", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=psALtkgAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0002-8673-6504", "_blank");
+        },
+      },{
+        id: 'social-zhihu',
+        title: 'Zhihu',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.zhihu.com/people/sergio-89/posts", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> <script data-goatcounter="https://dongxiaohuang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> <script defer src="/assets/js/toc-dashes.js?v=245812c3fe" data-lang="en"></script> </body> </html>
