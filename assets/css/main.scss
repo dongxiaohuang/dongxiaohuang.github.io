@@ -610,6 +610,26 @@ article img,
   font-size: 0.92rem;
 }
 
+// Flush the news table with the section headings and size the date column to
+// its content. `!important` overrides the inline `width: 20%` on each <th>.
+.news .table {
+  th,
+  td {
+    vertical-align: baseline;
+  }
+
+  th[scope="row"] {
+    width: 1% !important;
+    white-space: nowrap;
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
+
+  td {
+    padding-right: 0;
+  }
+}
+
 .profile .more-info {
   font-family: inherit;
   font-size: 0.9rem;
@@ -1137,5 +1157,41 @@ details.callout {
   ul:last-child,
   ol:last-child {
     margin-bottom: 0;
+  }
+}
+
+// Back-to-top button (vanilla-back-to-top): a bare thin chevron. The plugin injects
+// its own styles at the top of <head>; `html:root` outranks both those and the
+// theme's `html[data-theme] #back-to-top` colours.
+html:root #back-to-top {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--global-text-color-light);
+  transition:
+    bottom 0.2s,
+    opacity 0.2s,
+    color 0.15s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  // A fixed 1px line whatever the icon size: 1 device pixel on standard
+  // screens, 2 on Retina.
+  svg path {
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
   }
 }
