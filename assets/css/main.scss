@@ -905,11 +905,21 @@ html[data-theme="dark"] {
 // `navbar-expand-md`. The theme only ships `navbar-expand-sm` rules, so the
 // `-md` equivalents live here — without them the navbar would stay collapsed
 // at every width, because no `navbar-expand-md` rule exists in the theme CSS.
+// The theme's `.collapse { display: none !important }` sits in Tailwind's
+// `@layer components`, and a layered `!important` beats any unlayered one, so
+// this override has to live in the same layer to take effect.
+@layer components {
+  @media (min-width: 768px) {
+    .navbar-expand-md .navbar-collapse {
+      display: flex !important;
+    }
+  }
+}
+
 @media (min-width: 768px) {
   .navbar-expand-md .navbar-collapse {
     flex-basis: auto;
     width: auto;
-    display: flex !important;
   }
 
   .navbar-expand-md .navbar-nav {

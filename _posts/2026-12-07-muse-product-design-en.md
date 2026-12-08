@@ -146,8 +146,8 @@ If the answer were a block of text, it would be long. The original post's exampl
 
 Muse can make rich, interactive outputs that it sends you in the chat, and that can also exist on their own outside the chat. They're called **Artifacts**. The examples in the original post include a spending tracker, an interactive study guide, and a dashboard for finding sleep patterns. The team thinks people will increasingly want interfaces made for them, rather than the block of text a chat gives you today.
 
-<details markdown="1">
-<summary>Technical detail: how Spaces relate to Artifacts</summary>
+<details class="callout" markdown="1">
+<summary><strong>Technical detail: how Spaces relate to Artifacts</strong></summary>
 
 The design post doesn't break this part down. What follows is paraphrased from a Muse internal document circulating online ([system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks/tree/main/Meta/muse-agent)); it is unofficial and unverified.
 

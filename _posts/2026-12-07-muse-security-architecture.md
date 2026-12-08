@@ -19,21 +19,24 @@ card_tags: ["Muse", "Personal Agent", "Agent 安全"]
 
 _小林把邮箱和信用卡交给了 AI，一个骗子花了一周想把它们骗走_
 
-> **TLDR**
->
-> **Why：为什么要这么麻烦**
->
-> - **本事就是风险：** 个人助手能读你的邮件、能上网、能替你发东西。这三样本事凑在一起，就是 Simon Willison 说的“致命三要素”。
-> - **读到的字会变成命令：** 骗子不用黑服务器，往你邮箱发封信、在网上挂个网页，就能对你的助手下指令（prompt injection）。
-> - **模型总会被骗：** Meta 自己也承认，再强的模型也拦不住所有骗局。所以问题不能是“怎么不上当”，只能是“上当了怎么不出事”。
->
-> **How：Muse 怎么做**
->
-> - **两招：** 把钥匙锁起来，Muse 手里只有替身 token（一串开不了任何门的假钥匙，请求出门时才由保安换成真的）；在门口站个保安 Sentinel，Muse 关不掉它。
-> - **两个房间：** 每人一台云端电脑。Muse 和邮件、网页这些不可信内容住一间；保安、钥匙柜、安检员住另一间。
-> - **七招七挡：** 要 token → 只有替身；外发邮件 → 盖章并弹窗问你；伪造“同意” → 审批不走聊天；改工具 → 工具劈成两半；要验证码 → 进门就过滤掉；网页下套 → 浏览器隔离加检查；骗你花钱 → 每次确认，加一次性卡号。
-> - **软硬两层：** 模型、标签、分类器会失手，规则兜底。但规则也有缝：2026-11-20 NebuSec 用 GET 请求加内核漏洞绕了过去，公布时已修复。
-> - **Meta 自己：** Secure VM 靠内部政策约束；Confidential VM 用密码学挡住 Meta，12 月初已能切换。
+<details class="callout" markdown="1" open>
+<summary><strong>TLDR</strong></summary>
+
+**Why：为什么要这么麻烦**
+
+- **本事就是风险：** 个人助手能读你的邮件、能上网、能替你发东西。这三样本事凑在一起，就是 Simon Willison 说的“致命三要素”。
+- **读到的字会变成命令：** 骗子不用黑服务器，往你邮箱发封信、在网上挂个网页，就能对你的助手下指令（prompt injection）。
+- **模型总会被骗：** Meta 自己也承认，再强的模型也拦不住所有骗局。所以问题不能是“怎么不上当”，只能是“上当了怎么不出事”。
+
+**How：Muse 怎么做**
+
+- **两招：** 把钥匙锁起来，Muse 手里只有替身 token（一串开不了任何门的假钥匙，请求出门时才由保安换成真的）；在门口站个保安 Sentinel，Muse 关不掉它。
+- **两个房间：** 每人一台云端电脑。Muse 和邮件、网页这些不可信内容住一间；保安、钥匙柜、安检员住另一间。
+- **七招七挡：** 要 token → 只有替身；外发邮件 → 盖章并弹窗问你；伪造“同意” → 审批不走聊天；改工具 → 工具劈成两半；要验证码 → 进门就过滤掉；网页下套 → 浏览器隔离加检查；骗你花钱 → 每次确认，加一次性卡号。
+- **软硬两层：** 模型、标签、分类器会失手，规则兜底。但规则也有缝：2026-11-20 NebuSec 用 GET 请求加内核漏洞绕了过去，公布时已修复。
+- **Meta 自己：** Secure VM 靠内部政策约束；Confidential VM 用密码学挡住 Meta，12 月初已能切换。
+
+</details>
 
 小林是一名自由职业设计师。客户多，邮件多，报销单永远拖到月底。
 
@@ -102,8 +105,8 @@ Meta 的答案是两招：
 
 它们都在左边房间外面。就算骗子完全控制了 Muse，也关不掉它们。
 
-<details markdown="1">
-<summary>技术细节：两个房间是怎么隔开的</summary>
+<details class="callout" markdown="1">
+<summary><strong>技术细节：两个房间是怎么隔开的</strong></summary>
 
 - **左边房间（runtime cell）：** 住着 Muse 本体，代码里叫 Hatch daemon，原文称它 “core agentic harness”。说白了，它就是一个一直开着的后台程序：把小林的话交给模型，模型说要用什么工具，它就去执行，再把结果交回模型，一轮轮循环到事情办完。同住的还有小林的工作文件，和 Muse 运行的所有程序。这个房间本身是一个 `systemd-nspawn` 容器。容器里的 root 映射到宿主上的非特权用户；有自己的 Debian 根文件系统和虚拟网卡；禁用了 `io_uring` 等系统调用；拿不到 `CAP_SYS_PTRACE`、`CAP_NET_ADMIN`。
 - **右边房间（host-side services）：** 原文里的名字带 hatch 前缀（Hatch 是 Muse 在代码里的小名，见原文脚注），各自是独立的 systemd unit：`hatch-safety`、`privsep` workers（执行内置 connector 的代码）、`hatch-authd`、Sentinel、存持久状态的 postgres、推理与遥测代理。
@@ -126,8 +129,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 就像酒店前台给你的是房卡，不是总钥匙。骗子把房卡骗走，也开不了别的门。
 
-<details markdown="1">
-<summary>技术细节：保安在门口查什么</summary>
+<details class="callout" markdown="1">
+<summary><strong>技术细节：保安在门口查什么</strong></summary>
 
 容器里的每个网络请求，都经一个 forward proxy（userns、veth 和 eBPF 过滤）送到 Sentinel。Sentinel 在第 4 层看最终 IP、端口和协议，在第 7 层看主机名、HTTP 方法、路径和解码后的请求体。还有 SSRF 限制：一个看起来公开的域名，如果 DNS 解析后指向内部设施，会被挡下。
 
@@ -159,8 +162,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 结果只有三种：放行、拒绝、问小林。问的时候，保安会把申请翻译成一句人话：小林当初要的是“整理一份报销表”，弹窗里写的却是“把 30 封邮件转发到 x.io”，哪里不对劲一眼就能看出来（图里申请单的写法是示意）。
 
-<details markdown="1">
-<summary>技术细节：章是怎么盖上去的</summary>
+<details class="callout" markdown="1">
+<summary><strong>技术细节：章是怎么盖上去的</strong></summary>
 
 原文叫它 **tainted egress**。用 eBPF `cgroup` 程序拦截网络、认出是哪个进程发的；再用挂在 Linux Security Module hook 上的 eBPF 程序传播“脏”记号，原文说这些 LSM hook 是他们自己加的。干净的请求必须同时符合一条范围很窄的自动放行策略、通过 URL 检查，才能免问；脏的或无法判断的进程一律回到正常审批。
 
@@ -191,8 +194,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 图里弹窗上的几个按钮，就是小林能给的几种**许可**。点“允许一次”，只放行这一次上传；点“本任务”，到这个任务做完为止；点“总是允许”，以后同类请求都不再问。原文说许可一共有五档：一次、本次会话、本任务、限时、永久，弹窗里出现哪几档由 Sentinel 决定（图里按钮的文字是示意）。不管选哪档，许可都只对这一个连接器、这一种用途有效，Sentinel 会检查之后的每次调用是否落在范围内。
 
-<details markdown="1">
-<summary>不是什么都问</summary>
+<details class="callout" markdown="1">
+<summary><strong>不是什么都问</strong></summary>
 
 只读的、之前已允许的、明显低风险的动作会直接通过。原文说，在哪里加摩擦、在哪里放行，会随真实用户的使用继续调整。
 
@@ -223,8 +226,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 - **authd 管给哪把：** 谁来领钥匙，只给它该拿的那一把。
 - **Sentinel 管能不能：** 这件事最后能不能做，由保安拍板。
 
-<details markdown="1">
-<summary>技术细节：权限还切得更细</summary>
+<details class="callout" markdown="1">
+<summary><strong>技术细节：权限还切得更细</strong></summary>
 
 每个 worker 按 `cgroup` 识别，有明确的钥匙白名单，改一个请求参数换不来别的钥匙。服务支持的话，读权限和写权限分开给；OAuth 权限之外还有更细的开关，比如给了 Gmail 读权限，还能单独去掉“读 Gmail 设置”的能力。浏览器也一样：控制浏览器的接口（CDP）放在容器外的 broker 里。
 
@@ -338,8 +341,8 @@ Muse 9 月 8 日上线。两个多月后，2026-11-20，安全公司 NebuSec 公
 
 所以原文同时宣布了 **Confidential VM**：用密码学手段、可验证地让 Meta 也打不开这台电脑，相当于把门锁换成只有租客能开的那种，源码开放给外部审计。原文说计划“later this year”上线；到 12 月初，Meta 帮助中心已经写明可以在两种 VM 之间切换（[Meta 帮助中心](https://www.meta.com/help/superintelligence/947796291517569/)，2026-12-04 读取）。
 
-<details markdown="1">
-<summary>原文里的其他数据政策</summary>
+<details class="callout" markdown="1">
+<summary><strong>原文里的其他数据政策</strong></summary>
 
 - **数据在哪：** 文件、Muse 生成或用到的东西、它对你的记忆，都在你的 VM 里，你可以查看、编辑、下载。第三方的钥匙存在 VM 里一个单独隔离的容器中。VM 持续备份。
 - **广告：** 对话和 VM 数据不给 Meta 广告系统。但 Muse 上网看起来就是你在上网，比如它替小林在某品牌官网买了衬衫，这个品牌可能在 Instagram 上给她投广告。

@@ -19,21 +19,24 @@ card_tags: ["Muse", "Personal Agent", "Agent Security"]
 
 _Xiaolin hands her email and credit card to an AI. A scammer spends a week trying to talk them out of it_
 
-> **TLDR**
->
-> **Why: why go to all this trouble**
->
-> - **Capability is risk:** A personal assistant can read your email, browse the web and send things on your behalf. Put those three together and you get what Simon Willison calls the "lethal trifecta".
-> - **Text it reads can become commands:** A scammer doesn't need to hack a server. One email to your inbox, or one page on the web, is enough to give your assistant instructions (prompt injection).
-> - **Models will always get fooled:** Meta itself admits that even the strongest model can't stop every scam. So the question can't be "how do we never get fooled", only "how do we make sure nothing bad happens when we do".
->
-> **How: what Muse does**
->
-> - **Two moves:** Lock the keys away, so Muse only ever holds a surrogate token (a fake key that opens no door, swapped for the real one by the guard only when a request leaves); and post a guard, Sentinel, at the door, which Muse can't switch off.
-> - **Two rooms:** Everyone gets their own cloud computer. Muse lives in one room with untrusted content like email and web pages; the guard, the key cabinet and the inspectors live in the other.
-> - **Seven attacks, seven blocks:** Asks for the token → only a surrogate; emails data out → stamped and you get a prompt; forges "consent" → approval doesn't go through chat; edits a tool → the tool is split in two; asks for a code → filtered out on the way in; web page sets a trap → isolated browser plus checks; tricks you into paying → confirm every time, plus a one-time card number.
-> - **A soft layer and a hard layer:** Models, labels and classifiers can slip; rules are the backstop. But rules have gaps too: on 2026-11-20 NebuSec got around them with GET requests plus a kernel bug, fixed by the time it was published.
-> - **Meta itself:** The Secure VM relies on internal policy; the Confidential VM keeps Meta out cryptographically, and by early December users could switch to it.
+<details class="callout" markdown="1" open>
+<summary><strong>TLDR</strong></summary>
+
+**Why: why go to all this trouble**
+
+- **Capability is risk:** A personal assistant can read your email, browse the web and send things on your behalf. Put those three together and you get what Simon Willison calls the "lethal trifecta".
+- **Text it reads can become commands:** A scammer doesn't need to hack a server. One email to your inbox, or one page on the web, is enough to give your assistant instructions (prompt injection).
+- **Models will always get fooled:** Meta itself admits that even the strongest model can't stop every scam. So the question can't be "how do we never get fooled", only "how do we make sure nothing bad happens when we do".
+
+**How: what Muse does**
+
+- **Two moves:** Lock the keys away, so Muse only ever holds a surrogate token (a fake key that opens no door, swapped for the real one by the guard only when a request leaves); and post a guard, Sentinel, at the door, which Muse can't switch off.
+- **Two rooms:** Everyone gets their own cloud computer. Muse lives in one room with untrusted content like email and web pages; the guard, the key cabinet and the inspectors live in the other.
+- **Seven attacks, seven blocks:** Asks for the token → only a surrogate; emails data out → stamped and you get a prompt; forges "consent" → approval doesn't go through chat; edits a tool → the tool is split in two; asks for a code → filtered out on the way in; web page sets a trap → isolated browser plus checks; tricks you into paying → confirm every time, plus a one-time card number.
+- **A soft layer and a hard layer:** Models, labels and classifiers can slip; rules are the backstop. But rules have gaps too: on 2026-11-20 NebuSec got around them with GET requests plus a kernel bug, fixed by the time it was published.
+- **Meta itself:** The Secure VM relies on internal policy; the Confidential VM keeps Meta out cryptographically, and by early December users could switch to it.
+
+</details>
 
 Xiaolin is a freelance designer. She has lots of clients and lots of email, and her expense claims always slip to the end of the month.
 
@@ -102,8 +105,8 @@ It's like a company: the secretary who opens the boss's mail sees "transfer the 
 
 They all sit outside the left room. Even if the scammer takes complete control of Muse, it can't switch them off.
 
-<details markdown="1">
-<summary>Technical detail: how the two rooms are separated</summary>
+<details class="callout" markdown="1">
+<summary><strong>Technical detail: how the two rooms are separated</strong></summary>
 
 - **The left room (runtime cell):** Home to Muse itself, called the Hatch daemon in the code, which the original post calls the "core agentic harness". Put simply, it's a background program that's always on: it hands Xiaolin's words to the model, runs whatever tool the model asks for, hands the result back to the model, and loops round by round until the job is done. Sharing the room are Xiaolin's working files and every program Muse runs. The room itself is a `systemd-nspawn` container. Root in the container maps to an unprivileged user on the host; it has its own Debian root filesystem and virtual network card; system calls such as `io_uring` are disabled; it can't get `CAP_SYS_PTRACE` or `CAP_NET_ADMIN`.
 - **The right room (host-side services):** In the original post their names carry a hatch prefix (Hatch is Muse's nickname in the code, per the post's footnote), and each is a separate systemd unit: `hatch-safety`, the `privsep` workers (which run the code of the built-in connectors), `hatch-authd`, Sentinel, postgres for persistent state, and the inference and telemetry proxies.
@@ -126,8 +129,8 @@ What Muse gets from the key cabinet is a **surrogate token** that looks like a k
 
 It's like the hotel front desk giving you a room card, not the master key. A scammer who tricks you out of the room card still can't open any other door.
 
-<details markdown="1">
-<summary>Technical detail: what the guard checks at the door</summary>
+<details class="callout" markdown="1">
+<summary><strong>Technical detail: what the guard checks at the door</strong></summary>
 
 Every network request in the container is sent to Sentinel through a forward proxy (userns, veth and eBPF filtering). At layer 4 Sentinel looks at the final IP, port and protocol; at layer 7 it looks at the hostname, HTTP method, path and decoded request body. There are also SSRF limits: a domain that looks public but resolves via DNS to internal infrastructure gets blocked.
 
@@ -159,8 +162,8 @@ What if the scammer tells Muse not to upload, but to "forward" through Gmail ins
 
 There are only three outcomes: allow, deny, ask Xiaolin. When it asks, the guard translates the request into plain words: what Xiaolin asked for was "make an expense sheet", but the prompt says "forward 30 emails to x.io", and what's wrong is obvious at a glance (the wording of the request in the figure is illustrative).
 
-<details markdown="1">
-<summary>Technical detail: how the stamp gets applied</summary>
+<details class="callout" markdown="1">
+<summary><strong>Technical detail: how the stamp gets applied</strong></summary>
 
 The original post calls this **tainted egress**. eBPF `cgroup` programs intercept network traffic and identify which process sent it; eBPF programs attached to Linux Security Module hooks then propagate the "tainted" mark, and the original post says they added these LSM hooks themselves. A clean request only skips the prompt if it both matches a narrowly scoped auto-allow policy and passes URL checks; tainted processes, or ones that can't be classified, all fall back to normal approval.
 
@@ -191,8 +194,8 @@ It's like online banking: a scammer can write "the boss already approved it" in 
 
 The buttons on the prompt in the figure are the kinds of **grant** Xiaolin can give. "Allow once" lets only this one upload through; "This task" lasts until the task is done; "Always" means similar requests won't be asked about again. The original post says there are five levels in all: once, this session, this task, time-limited and permanent, and Sentinel decides which ones appear in the prompt (the button wording in the figure is illustrative). Whichever she picks, the grant only covers this one connector and this one purpose, and Sentinel checks that every later call falls within that scope.
 
-<details markdown="1">
-<summary>It doesn't ask about everything</summary>
+<details class="callout" markdown="1">
+<summary><strong>It doesn't ask about everything</strong></summary>
 
 Read-only actions, actions she has already allowed, and clearly low-risk actions go straight through. The original post says where to add friction and where to let things through will keep being tuned as real people use it.
 
@@ -223,8 +226,8 @@ By now the three characters' roles are clear:
 - **authd decides which key:** Whoever comes for a key gets only the one it should have.
 - **Sentinel decides whether:** Whether the thing can finally be done is the guard's call.
 
-<details markdown="1">
-<summary>Technical detail: permissions are sliced even finer</summary>
+<details class="callout" markdown="1">
+<summary><strong>Technical detail: permissions are sliced even finer</strong></summary>
 
 Each worker is identified by its `cgroup` and has an explicit allowlist of keys; changing a request parameter won't get it a different key. Where the service supports it, read and write permissions are granted separately; beyond OAuth scopes there are finer switches too, so with Gmail read access granted, the ability to "read Gmail settings" can still be removed on its own. The browser works the same way: the interface that controls the browser (CDP) sits in a broker outside the container.
 
@@ -338,8 +341,8 @@ At launch the answer was: yes, but bound by internal policy. The original post s
 
 So the original post also announced the **Confidential VM**: using cryptography to verifiably keep even Meta from opening the computer, like changing the lock to one only the tenant can open, with the source code open to outside audit. The post said it was planned for "later this year"; by early December, the Meta Help Center already said you could switch between the two kinds of VM ([Meta Help Center](https://www.meta.com/help/superintelligence/947796291517569/), read 2026-12-04).
 
-<details markdown="1">
-<summary>Other data policies in the original post</summary>
+<details class="callout" markdown="1">
+<summary><strong>Other data policies in the original post</strong></summary>
 
 - **Where the data is:** Files, things Muse creates or uses, and its memory of you are all in your VM, and you can view, edit and download them. Third-party keys are stored in a separate isolated container inside the VM. The VM is continuously backed up.
 - **Ads:** Conversations and VM data aren't given to Meta's ad systems. But when Muse browses, it looks like you browsing; if it buys a shirt for Xiaolin on a brand's site, for example, that brand may show her ads on Instagram.

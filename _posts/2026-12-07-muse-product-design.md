@@ -146,8 +146,8 @@ Muse 很擅长把目标拆开，给出能执行的计划。**Goals** 标签页�
 
 Muse 能做出丰富、可交互的产物，在聊天里发给你，也可以独立于聊天存在。它们叫 **Artifacts**。原文举的例子有花销追踪器、交互式学习指南、找睡眠规律的仪表盘。团队认为，人们会越来越想要量身定做的界面，而不是今天聊天给的一段字。
 
-<details markdown="1">
-<summary>技术细节：Space 和 Artifacts 是什么关系</summary>
+<details class="callout" markdown="1">
+<summary><strong>技术细节：Space 和 Artifacts 是什么关系</strong></summary>
 
 设计博客没细分这部分，这里转述自网上流传的一份 Muse 内部文档（[system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks/tree/main/Meta/muse-agent)），非官方、未经核实。
 
