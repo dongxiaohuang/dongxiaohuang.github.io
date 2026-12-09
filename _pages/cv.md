@@ -10,7 +10,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
 <div class="cv">
 
 <p class="cv-lead">Working on Unreal Engine and AI to make game development faster, in Tencent's AI Accelerator team. Before that I led DataBrain, the data and AI agent platform for Tencent's global game publishing teams. Six years at Tencent on games data and AI. MSc Computing Science, Imperial College London.</p>
-<p class="cv-contact"><a href="mailto:donxhuang@tencent.com">donxhuang@tencent.com</a><span class="sep">·</span>London, UK<span class="sep">·</span><a href="https://github.com/dongxiaohuang">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/dongxiao-huang-b2b835151">LinkedIn</a></p>
+<p class="cv-contact"><a href="mailto:me@dongxiaohuang.com">me@dongxiaohuang.com</a><span class="sep">·</span>London, UK<span class="sep">·</span><a href="https://github.com/dongxiaohuang">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/dongxiao-huang-b2b835151">LinkedIn</a></p>
 
 <h2 class="cv-section">Experience</h2>
 <div class="cv-list">
@@ -20,7 +20,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
       <div class="cv-title">Senior Staff Researcher</div>
       <div class="cv-org">Tencent IEG Global</div>
       <p>Since August 2026, in the AI Accelerator team: AI in Unreal Engine to make game development faster.</p>
-      <p>2023 to 2026: led <a href="https://databrain-global.intlgame.com/">DataBrain</a>, the games data platform the global publishing teams use daily, and built AI agents on it; responsible for its agent, intelligence and public-opinion algorithms.</p>
+      <p>2023 to 2026: kept leading <a href="https://databrain-global.intlgame.com/">DataBrain</a>, the games data platform the global publishing teams use daily, with the focus moving to AI agents built on it; responsible for its agent, intelligence and public-opinion algorithms.</p>
       <p>Built <a href="https://gamewiki.intlgame.com/">GameWiki</a>, a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.</p>
       <p>Mentor for AI agent development inside Tencent.</p>
       <p class="cv-note">Moved to London as Senior Researcher; promoted to Staff Researcher in March 2024 and Senior Staff Researcher in August 2025.</p>
@@ -31,7 +31,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title">Senior Researcher, NLP</div>
       <div class="cv-org">Tencent Interactive Entertainment Group</div>
-      <p>Built <a href="{{ '/projects/overseas-games-data/' | relative_url }}">DataBrain</a>, the overseas games data platform, from scratch and led its NLP work. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
+      <p>Built <a href="{{ '/projects/overseas-games-data/' | relative_url }}">DataBrain</a>, the overseas games data platform, from scratch and led its NLP work: the first stage of the platform I led until 2026. A main code contributor to Tencent’s in-house pre-trained language models. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
       <p class="cv-note">Joined as Researcher; promoted to Senior Researcher in March 2022.</p>
     </div>
   </div>
@@ -48,7 +48,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title">Algorithm Engineer, NLP</div>
       <div class="cv-org">JD.com</div>
-      <p>NLP for the <a href="{{ '/projects/jd-speaker/' | relative_url }}">JD smart speaker</a>.</p>
+      <p>NLP for the JD Cloud &amp; AI platform: intent classification and entity recognition for the <a href="{{ '/projects/jd-speaker/' | relative_url }}">JD smart speaker</a> (F1 90% and 87%); coupon personalisation for JD Mall with xDeepFM (AUC 0.93, +6% returning users, scoring time cut from 10 hours to 30 minutes); a seven-class emotion model that replaced the one in JD Mall’s customer service (F1 87% → 90%); Q&amp;A mining and an FAQ system for government clients.</p>
     </div>
   </div>
 </div>
@@ -156,7 +156,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-when">2021</div>
     <div class="cv-body">
       <div class="cv-title">Tencent Open Source Collaboration Award</div>
-      <p class="cv-note">Team award: the TencentNLP Oteam.</p>
+      <p class="cv-note">For contributions to the TencentNLP Oteam.</p>
     </div>
   </div>
 </div>

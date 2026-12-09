@@ -1,7 +1,7 @@
 cv:
   name: Dongxiao Huang
   label: Senior Staff Researcher, Tencent IEG Global
-  email: donxhuang@tencent.com
+  email: me@dongxiaohuang.com
   location: United Kingdom
   image: ""
   summary: >-
@@ -46,7 +46,7 @@ cv:
         end_date: present
         summary: >-
           Since August 2026, AI in Unreal Engine to make game development faster, in the AI Accelerator team.
-          2023 to 2026, lead of [DataBrain](https://databrain-global.intlgame.com/), the games data platform the global publishing teams use daily, building AI agents on it; responsible for its agent, intelligence and public-opinion algorithms.
+          2023 to 2026, continued as lead of [DataBrain](https://databrain-global.intlgame.com/), the games data platform the global publishing teams use daily, with the focus moving to AI agents built on it; responsible for its agent, intelligence and public-opinion algorithms.
           Built [GameWiki](https://gamewiki.intlgame.com/), a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.
           Mentor for AI agent development inside Tencent.
         highlights:
@@ -58,7 +58,8 @@ cv:
         start_date: 2020-08
         end_date: 2023-10
         summary: >-
-          Built DataBrain, the overseas games data platform, from scratch and led its NLP work.
+          Built DataBrain, the overseas games data platform, from scratch and led its NLP work: the first stage of the platform I led until 2026.
+          A main code contributor to Tencent's in-house pre-trained language models.
         highlights:
           - Joined as Researcher, promoted to Senior Researcher in March 2022.
           - Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in Electronics.
@@ -77,7 +78,9 @@ cv:
         location: Beijing, China
         start_date: 2018-11
         end_date: 2020-08
-        summary: NLP for the JD smart speaker.
+        summary: >-
+          NLP for the JD Cloud & AI platform: intent classification and entity recognition for the JD smart speaker (F1 90% and 87%);
+          coupon personalisation for JD Mall with xDeepFM (AUC 0.93, +6% returning users, scoring time cut from 10 hours to 30 minutes); a seven-class emotion model that replaced the one in JD Mall's customer service (F1 87% to 90%); Q&A mining and an FAQ system for government clients.
 
     Awards:
       - title: Outstanding performance rating, four times
@@ -126,7 +129,7 @@ cv:
       - title: Tencent Open Source Collaboration Award
         awarder: Tencent
         date: 2021-12
-        summary: Team award, the TencentNLP Oteam.
+        summary: For contributions to the TencentNLP Oteam.
 
     Open Source:
       - name: "UER-py / TencentPretrain: XLM-RoBERTa multilingual model support"
@@ -258,11 +261,11 @@ cv:
         start_date: 2023-10
         end_date: present
       - name: "DataBrain: overseas games data platform"
-        summary: At Tencent IEG, NLP work on a platform built from scratch for overseas games data.
+        summary: At Tencent, one platform from 2020 to 2026, built from scratch for overseas games data, then led from London as the focus moved to AI agents.
         start_date: 2020-08
-        end_date: 2023-10
+        end_date: 2026-08
       - name: JD smart speaker
-        summary: NLP for JD.com's smart speaker.
+        summary: Intent and entity recognition for JD.com's smart speaker, plus coupon personalisation and a seven-class emotion model.
         start_date: 2018-11
         end_date: 2020-08
       - name: "Talk: Data-Driven Game Publishing, Kingston University"

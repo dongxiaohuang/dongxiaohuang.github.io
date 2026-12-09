@@ -11,7 +11,7 @@ profile:
   more_info: >
     <p>Tencent IEG Global, London</p>
     <p>AI agents · Unreal Engine · games data</p>
-    <p><a href="mailto:donxhuang@tencent.com">donxhuang@tencent.com</a></p>
+    <p><a href="mailto:me@dongxiaohuang.com">me@dongxiaohuang.com</a></p>
 
 selected_papers: false
 social: true
@@ -31,7 +31,7 @@ I am a Senior Staff Researcher at Tencent IEG Global in London. Since August 202
 
 Before that I led [DataBrain](https://databrain-global.intlgame.com/), the games data platform Tencent’s global game publishing teams use every day, and was responsible for its agent, intelligence and public-opinion algorithms. The AI agents I built on DataBrain let people ask questions in plain English and get back charts, sources and generated dashboards. I also mentor AI agent development inside Tencent.
 
-Before London I spent three years in Tencent’s Interactive Entertainment Group building DataBrain, the overseas games data platform, from scratch, and before Tencent I worked on NLP for the JD smart speaker at JD.com. I have an MSc in Computing Science from Imperial College London and a BEng from Shanghai University.
+DataBrain started in Shenzhen: I joined Tencent’s Interactive Entertainment Group in 2020 and spent three years building it from scratch, then kept leading it from London until 2026. Before Tencent I worked on NLP at JD.com, from the JD smart speaker to coupon personalisation and emotion models. I have an MSc in Computing Science from Imperial College London and a BEng from Shanghai University.
 
 ## Selected Work
 
@@ -53,14 +53,14 @@ Before London I spent three years in Tencent’s Interactive Entertainment Group
   <a class="work-item" href="{{ '/projects/overseas-games-data/' | relative_url }}">
     <div class="work-main">
       <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/databrain-mono.png' | relative_url }}" alt="" width="20" height="20">DataBrain: overseas games data platform</span>
-      <span class="work-desc">Built from scratch for data on games outside China. Led the language and knowledge layer, and the agent, intelligence and public-opinion algorithms.</span>
+      <span class="work-desc">One platform from 2020 to 2026: built from scratch for data on games outside China, then led from London as the focus moved to AI agents. Led the language and knowledge layer, and the agent, intelligence and public-opinion algorithms.</span>
     </div>
-    <span class="work-meta">Tencent IEG<br>2020 – 2023</span>
+    <span class="work-meta">Tencent IEG<br>2020 – 2026</span>
   </a>
   <a class="work-item" href="{{ '/projects/jd-speaker/' | relative_url }}">
     <div class="work-main">
       <span class="work-title">JD smart speaker</span>
-      <span class="work-desc">Natural language understanding for JD.com’s voice assistant.</span>
+      <span class="work-desc">Intent and entity recognition for the JD smart speaker (F1 90% and 87%), coupon personalisation (+6% returning users) and a seven-class emotion model (F1 87% → 90%).</span>
     </div>
     <span class="work-meta">JD.com, Beijing<br>2018 – 2020</span>
   </a>

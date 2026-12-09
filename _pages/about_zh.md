@@ -12,7 +12,7 @@ profile:
   more_info: >
     <p>腾讯 IEG Global · 伦敦</p>
     <p>AI agent · Unreal Engine · 游戏数据</p>
-    <p><a href="mailto:donxhuang@tencent.com">donxhuang@tencent.com</a></p>
+    <p><a href="mailto:me@dongxiaohuang.com">me@dongxiaohuang.com</a></p>
 
 selected_papers: false
 social: true
@@ -28,7 +28,7 @@ latest_posts:
 
 在这之前我负责 [DataBrain](https://databrain-global.intlgame.com/)，腾讯全球游戏发行团队每天用来查游戏数据的平台，负责其中的 agent、情报与舆情算法。我在 DataBrain 上构建的 AI agent 让大家用自然语言提问，直接拿到图表、数据来源和自动生成的看板。我也在腾讯内部担任 AI agent 开发导师。
 
-来伦敦之前，我在腾讯互动娱乐事业群三年，从 0 搭建海外游戏数据平台 DataBrain；再之前在京东做京东智能音箱的 NLP。硕士毕业于帝国理工学院 Computing Science，本科毕业于上海大学。
+DataBrain 起步于深圳：2020 年我加入腾讯互动娱乐事业群，用三年从 0 搭建它，之后在伦敦继续负责到 2026 年。再之前在京东做 NLP，从京东智能音箱到千人千券和情绪模型。硕士毕业于帝国理工学院 Computing Science，本科毕业于上海大学。
 
 ## 代表工作
 
@@ -50,14 +50,14 @@ latest_posts:
   <a class="work-item" href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">
     <div class="work-main">
       <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/databrain-mono.png' | relative_url }}" alt="" width="20" height="20">DataBrain：海外游戏数据平台</span>
-      <span class="work-desc">从 0 搭建的海外游戏数据平台，负责语言与知识层，以及 agent、情报与舆情算法。</span>
+      <span class="work-desc">2020 – 2026 一条线：先从 0 搭建海外游戏数据平台，后在伦敦继续负责，重心转向 AI agent。负责语言与知识层，以及 agent、情报与舆情算法。</span>
     </div>
-    <span class="work-meta">腾讯 IEG<br>2020 – 2023</span>
+    <span class="work-meta">腾讯 IEG<br>2020 – 2026</span>
   </a>
   <a class="work-item" href="{{ '/zh/projects/jd-speaker/' | relative_url }}">
     <div class="work-main">
       <span class="work-title">京东智能音箱</span>
-      <span class="work-desc">京东语音助手的自然语言理解。</span>
+      <span class="work-desc">京东智能音箱的意图与实体识别（F1 90% / 87%）、千人千券（用户回流 +6%）和七分类情绪模型（F1 87% → 90%）。</span>
     </div>
     <span class="work-meta">京东 · 北京<br>2018 – 2020</span>
   </a>

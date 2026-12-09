@@ -9,7 +9,7 @@ nav: false
 <div class="cv">
 
 <p class="cv-lead">在腾讯 AI Accelerator 团队做 Unreal Engine + AI，给游戏研发提效。之前负责 DataBrain，腾讯全球游戏发行团队使用的数据与 AI agent 平台。在腾讯做了六年游戏数据和 AI。帝国理工学院 Computing Science 硕士。</p>
-<p class="cv-contact"><a href="mailto:donxhuang@tencent.com">donxhuang@tencent.com</a><span class="sep">·</span>英国伦敦<span class="sep">·</span><a href="https://github.com/dongxiaohuang">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/dongxiao-huang-b2b835151">LinkedIn</a></p>
+<p class="cv-contact"><a href="mailto:me@dongxiaohuang.com">me@dongxiaohuang.com</a><span class="sep">·</span>英国伦敦<span class="sep">·</span><a href="https://github.com/dongxiaohuang">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/dongxiao-huang-b2b835151">LinkedIn</a></p>
 
 <h2 class="cv-section">工作经历</h2>
 <div class="cv-list">
@@ -19,7 +19,7 @@ nav: false
       <div class="cv-title">Senior Staff Researcher</div>
       <div class="cv-org">腾讯 IEG Global</div>
       <p>2026.08 起在 AI Accelerator 团队，尝试 Unreal Engine + AI，给游戏研发提效。</p>
-      <p>2023 – 2026 负责 <a href="https://databrain-global.intlgame.com/">DataBrain</a>，全球发行团队每天使用的游戏数据平台，并在其上构建 AI agent；负责 agent、情报与舆情算法。</p>
+      <p>2023 – 2026 继续负责 <a href="https://databrain-global.intlgame.com/">DataBrain</a>，全球发行团队每天使用的游戏数据平台，重心转向在其上构建 AI agent；负责 agent、情报与舆情算法。</p>
       <p>打造知识库产品 <a href="https://gamewiki.intlgame.com/">GameWiki</a>，把组织经验转化为随问随答的 AI 专家。</p>
       <p>在腾讯内部担任 AI agent 开发导师。</p>
       <p class="cv-note">以 Senior Researcher 调往伦敦，2024.03 晋升 Staff Researcher，2025.08 晋升 Senior Staff Researcher。</p>
@@ -30,7 +30,7 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">Senior Researcher（NLP）</div>
       <div class="cv-org">腾讯互动娱乐事业群</div>
-      <p>从 0 搭建海外游戏数据平台 <a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">DataBrain</a>，负责其中的 NLP 工作。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
+      <p>从 0 搭建海外游戏数据平台 <a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">DataBrain</a>，负责其中的 NLP 工作，这是我一直负责到 2026 年的 DataBrain 的第一阶段。参与腾讯内部预训练语言模型研发，是主要代码贡献者之一。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
       <p class="cv-note">以 Researcher 入职，2022.03 晋升 Senior Researcher。</p>
     </div>
   </div>
@@ -47,7 +47,7 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">NLP 算法工程师</div>
       <div class="cv-org">京东</div>
-      <p><a href="{{ '/zh/projects/jd-speaker/' | relative_url }}">京东智能音箱</a>的自然语言处理。</p>
+      <p>为京东云与 AI 的 NLP 中台做模型：<a href="{{ '/zh/projects/jd-speaker/' | relative_url }}">京东智能音箱</a>的意图识别与实体识别（F1 90% / 87%）；京东商城千人千券，上线 xDeepFM（AUC 0.93），用户回流相对提升 6%，打分耗时从 10 小时降到 30 分钟；七分类情绪模型，替换商城无人客服原有模型，F1 从 87% 提升到 90%；政务领域的 QA 挖掘工具和商务部 FAQ 系统。</p>
     </div>
   </div>
 </div>
@@ -155,7 +155,7 @@ nav: false
     <div class="cv-when">2021</div>
     <div class="cv-body">
       <div class="cv-title">腾讯开源协同奖</div>
-      <p class="cv-note">团队奖：TencentNLP Oteam。</p>
+      <p class="cv-note">表彰对 TencentNLP Oteam 的杰出贡献。</p>
     </div>
   </div>
 </div>
