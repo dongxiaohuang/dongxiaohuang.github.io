@@ -31,7 +31,7 @@ I am a Senior Staff Researcher at Tencent IEG Global in London. Since August 202
 
 Before that I led [DataBrain](https://databrain-global.intlgame.com/), the games data platform Tencent’s global game publishing teams use every day, and was responsible for its agent, intelligence and public-opinion algorithms. The AI agents I built on DataBrain let people ask questions in plain English and get back charts, sources and generated dashboards. I also mentor AI agent development inside Tencent.
 
-DataBrain started in Shenzhen: I joined Tencent’s Interactive Entertainment Group in 2020 and spent three years building it from scratch, then kept leading it from London until 2026. Before Tencent I worked on NLP at JD.com, from the JD smart speaker to coupon personalisation and emotion models. I have an MSc in Computing Science from Imperial College London and a BEng from Shanghai University.
+DataBrain started in Shenzhen: I joined Tencent’s Interactive Entertainment Group in 2020 and spent three years building it from scratch, then kept leading it from London until 2026. Before Tencent I worked on NLP at JD.com, from the JD smart speaker to coupon personalisation and emotion models. I have an MSc in Computing Science with Distinction from Imperial College London and a BEng from Shanghai University.
 
 ## Selected Work
 
