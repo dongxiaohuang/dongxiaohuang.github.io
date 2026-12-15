@@ -53,7 +53,7 @@ The example in each square is my own classification, based on how each product i
 
 Anyone who has had a personal assistant knows that a good assistant has their own desk and computer, and all you need is a phone: to hand over tasks, check progress and sign off. Muse is split the same way:
 
-![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy.svg' | relative_url }}){: .fig-light loading="lazy"}![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on the user's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy.svg' | relative_url }}){: .fig-light loading="lazy"}![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on the user's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **On the left is Muse's own computer:** it has a file system and a terminal, so it can write code and build tools for the task at hand; and a full browser, so it can search, browse websites, fill in forms, and complete bookings and purchases ([source](https://muse.ai/blog/how-we-designed-muse)). It can produce documents, PDFs and web pages.
@@ -98,7 +98,7 @@ On Wednesday afternoon, Xiaolin's phone lights up. Muse says: client A's payment
 
 An AI that messages you on its own can easily turn into spam. The original post is blunt about it: since Muse can message you without being prompted, the bar for sending a message has to be high, and every message has to be genuinely helpful and worth the interruption ([source](https://muse.ai/blog/how-we-designed-muse)).
 
-![Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive.svg' | relative_url }}){: .fig-light loading="lazy"}![Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Of five things finished in the background, only one is worth notifying the user about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive.svg' | relative_url }}){: .fig-light loading="lazy"}![Of five things finished in the background, only one is worth notifying the user about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 When background work is done, Muse first judges whether the result is worth showing you, and notifies you only when there is something genuinely new or a decision you need to make. The other four things from that day, Xiaolin would only see in the activity log.

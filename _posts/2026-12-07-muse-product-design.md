@@ -39,7 +39,7 @@ _小林把一长串待办交给了 Muse。这一周，它每多露一手本事�
 
 同一句“这周帮我盯着点”，交给四种 AI，每格放一个典型代表。上面一行是小林开口它才动，下面一行是它自己会动；左边只会说，右边会做：
 
-![四种 AI 助手对同一句话的反应：Chatbot、Turn-by-turn agent、Proactive briefing 和 Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants.svg' | relative_url }}){: .fig-light loading="lazy"}![四种 AI 助手对同一句话的反应：Chatbot、Turn-by-turn agent、Proactive briefing 和 Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![四种 AI 助手对同一句话的反应：Chatbot、Turn-by-turn agent、Proactive briefing 和 Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![四种 AI 助手对同一句话的反应：Chatbot、Turn-by-turn agent、Proactive briefing 和 Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **Chatbot（如 ChatGPT）：答一句，然后等。** 给你五条时间管理建议，事情还得你自己做。
@@ -53,7 +53,7 @@ _小林把一长串待办交给了 Muse。这一周，它每多露一手本事�
 
 请过私人助理的人都知道，好助理有自己的办公桌和电脑，你手里只要一部手机：交代事情、看进度、签字。Muse 也是这么分的：
 
-![左边是 Muse 自己的电脑（文件系统、终端、浏览器），右边是小林手机上的各个界面]({{ '/assets/img/posts/muse-product-design/fig02-anatomy.svg' | relative_url }}){: .fig-light loading="lazy"}![左边是 Muse 自己的电脑（文件系统、终端、浏览器），右边是小林手机上的各个界面]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![左边是 Muse 自己的电脑（文件系统、终端、浏览器），右边是用户手机上的各个界面]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![左边是 Muse 自己的电脑（文件系统、终端、浏览器），右边是用户手机上的各个界面]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **左边是 Muse 自己的电脑：** 有文件系统和终端，能自己写代码，给手头的任务造工具；有完整的浏览器，能搜索、逛网站、填表、完成预订和购买（[原文](https://muse.ai/blog/how-we-designed-muse)）。它能做出文档、PDF、网页。
@@ -70,7 +70,7 @@ _小林把一长串待办交给了 Muse。这一周，它每多露一手本事�
 
 所以 Muse 被设计成一直在想“我能为你做什么”。它根据你的目标、你的习惯、对话里学到的东西生成点子：
 
-![Muse 根据目标、习惯和对话生成点子]({{ '/assets/img/posts/muse-product-design/fig03-ideas.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 根据目标、习惯和对话生成点子]({{ '/assets/img/posts/muse-product-design/fig03-ideas-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Muse 根据目标、习惯和对话生成点子]({{ '/assets/img/posts/muse-product-design/fig03-ideas-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 根据目标、习惯和对话生成点子]({{ '/assets/img/posts/muse-product-design/fig03-ideas-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 这些点子有三种出现方式：上手头几天的小提示；**Ideas** 标签页里的建议；知道你的目标之后，它会根据观察和对话主动提新点子，或者调整原来的计划。
@@ -83,7 +83,7 @@ _小林把一长串待办交给了 Muse。这一周，它每多露一手本事�
 
 很多聊天 AI 是一问一答：它答完上一句，你才能说下一句，人得一直守在对话框前。Muse 不是这样：
 
-![一条长对话里同时交代三件事，Muse 在后台并行处理，另开 side chat 聊搬家]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation.svg' | relative_url }}){: .fig-light loading="lazy"}![一条长对话里同时交代三件事，Muse 在后台并行处理，另开 side chat 聊搬家]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![一条长对话里同时交代三件事，Muse 在后台并行处理，另开 side chat 聊搬家]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![一条长对话里同时交代三件事，Muse 在后台并行处理，另开 side chat 聊搬家]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 Muse 只有**一条长对话**，像和真人聊天。你可以打断它，也可以一次丢好几件事，不用等它回完上一句。它在后台同时处理多件任务，App 关了也照样在做。它的记忆跨对话保留，装得下大量上下文（[原文](https://muse.ai/blog/how-we-designed-muse)）。
@@ -98,7 +98,7 @@ Muse 只有**一条长对话**，像和真人聊天。你可以打断它，也�
 
 会主动发消息的 AI，最容易沦为垃圾通知。原文说得很直白：既然 Muse 能不经提示就给你发消息，发消息的门槛就必须高，每一条都得真有帮助、值得打断你（[原文](https://muse.ai/blog/how-we-designed-muse)）。
 
-![后台做完的五件事里，只有一件值得通知小林，其余进活动日志]({{ '/assets/img/posts/muse-product-design/fig05-proactive.svg' | relative_url }}){: .fig-light loading="lazy"}![后台做完的五件事里，只有一件值得通知小林，其余进活动日志]({{ '/assets/img/posts/muse-product-design/fig05-proactive-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![后台做完的五件事里，只有一件值得通知用户，其余进活动日志]({{ '/assets/img/posts/muse-product-design/fig05-proactive-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![后台做完的五件事里，只有一件值得通知用户，其余进活动日志]({{ '/assets/img/posts/muse-product-design/fig05-proactive-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 后台工作做完，Muse 会先判断结果值不值得拿给你看：只在真有新东西、或者需要你拿主意时才通知你。那天其余四件事，小林要去活动日志里才看得到。
@@ -107,7 +107,7 @@ Muse 只有**一条长对话**，像和真人聊天。你可以打断它，也�
 
 主动开口还逼出了一个小决定。小林收到消息，连回了三条：“好”“顺便把周六的饭订了”“合同呢？”
 
-![平铺的记录和聊天气泡的对比]({{ '/assets/img/posts/muse-product-design/fig06-bubbles.svg' | relative_url }}){: .fig-light loading="lazy"}![平铺的记录和聊天气泡的对比]({{ '/assets/img/posts/muse-product-design/fig06-bubbles-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![平铺的记录和聊天气泡的对比]({{ '/assets/img/posts/muse-product-design/fig06-bubbles-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![平铺的记录和聊天气泡的对比]({{ '/assets/img/posts/muse-product-design/fig06-bubbles-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 消息不再按轮次来回，用户又爱连发（作者自嘲“像我一样”），一条平铺、不分段的记录就读不下去了。所以 Muse 用**聊天气泡**：标出一个想法在哪结束，下一个从哪开始。
@@ -120,7 +120,7 @@ Muse 只有**一条长对话**，像和真人聊天。你可以打断它，也�
 
 原文的说法是：“You can’t trust what you can’t see.” 能在后台同时干好几件事很棒，但也让团队开始担心：它具体在做什么？所以他们在界面里加了越来越多的透明度（[原文](https://muse.ai/blog/how-we-designed-muse)）：
 
-![头像状态、活动日志、权限和可编辑的 Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency.svg' | relative_url }}){: .fig-light loading="lazy"}![头像状态、活动日志、权限和可编辑的 Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![头像状态、活动日志、权限和可编辑的 Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![头像状态、活动日志、权限和可编辑的 Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **头像下的一行字：** 显示它此刻在忙的事的片段。
@@ -137,7 +137,7 @@ Muse 只有**一条长对话**，像和真人聊天。你可以打断它，也�
 
 原文说，团队自己开始给 agent 布置好几个长期任务，大多和想达成的目标有关。只有一个活动标签页不够了，他们需要一眼看清 Muse 在跟进的一切，以及它打算怎么做到（[原文](https://muse.ai/blog/how-we-designed-muse)）。
 
-![Goals 标签页：目标拆成可执行的步骤]({{ '/assets/img/posts/muse-product-design/fig08-goals.svg' | relative_url }}){: .fig-light loading="lazy"}![Goals 标签页：目标拆成可执行的步骤]({{ '/assets/img/posts/muse-product-design/fig08-goals-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Goals 标签页：目标拆成可执行的步骤]({{ '/assets/img/posts/muse-product-design/fig08-goals-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![Goals 标签页：目标拆成可执行的步骤]({{ '/assets/img/posts/muse-product-design/fig08-goals-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 Muse 很擅长把目标拆开，给出能执行的计划。**Goals** 标签页记着这一切。你可以在那里直接操作，也可以在聊天里和它谈这些任务。图里的金额和步骤都是示意。
@@ -150,7 +150,7 @@ Muse 很擅长把目标拆开，给出能执行的计划。**Goals** 标签页�
 
 如果答案是一段字，它会很长。原文的例子是：让一个人帮你规划旅行，你不会想要一封 2,000 字的回复，你要的是一份行程单；追踪长期花销，你可能要一个实时的仪表盘，而不是每天一条消息（[原文](https://muse.ai/blog/how-we-designed-muse)）。
 
-![一段长文字和一张花销仪表盘 Artifact 的对比]({{ '/assets/img/posts/muse-product-design/fig09-artifacts.svg' | relative_url }}){: .fig-light loading="lazy"}![一段长文字和一张花销仪表盘 Artifact 的对比]({{ '/assets/img/posts/muse-product-design/fig09-artifacts-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![一段长文字和一张花销仪表盘 Artifact 的对比]({{ '/assets/img/posts/muse-product-design/fig09-artifacts-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![一段长文字和一张花销仪表盘 Artifact 的对比]({{ '/assets/img/posts/muse-product-design/fig09-artifacts-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 Muse 能做出丰富、可交互的产物，在聊天里发给你，也可以独立于聊天存在。它们叫 **Artifacts**。原文举的例子有花销追踪器、交互式学习指南、找睡眠规律的仪表盘。团队认为，人们会越来越想要量身定做的界面，而不是今天聊天给的一段字。
@@ -178,7 +178,7 @@ Muse 能做出丰富、可交互的产物，在聊天里发给你，也可以独
 
 Muse 的默认是：正常浏览网页放行，遇到难以撤回的事停下来问你（[原文](https://muse.ai/blog/how-we-designed-muse)）：
 
-![浏览、比价、填表直接放行，付定金这种难撤回的动作弹出审批卡片]({{ '/assets/img/posts/muse-product-design/fig10-irreversible.svg' | relative_url }}){: .fig-light loading="lazy"}![浏览、比价、填表直接放行，付定金这种难撤回的动作弹出审批卡片]({{ '/assets/img/posts/muse-product-design/fig10-irreversible-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![浏览、比价、填表直接放行，付定金这种难撤回的动作弹出审批卡片]({{ '/assets/img/posts/muse-product-design/fig10-irreversible-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![浏览、比价、填表直接放行，付定金这种难撤回的动作弹出审批卡片]({{ '/assets/img/posts/muse-product-design/fig10-irreversible-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **只在关键动作上找你：** 原文举的例子是写邮件和买东西。这就是 human-in-the-loop。
@@ -193,7 +193,7 @@ Muse 的默认是：正常浏览网页放行，遇到难以撤回的事停下来
 
 七天下来，Muse 的设计可以读成一条链：Muse 多一样本事，小林就多一个麻烦，设计上就多一个解法。
 
-![一周回顾：每天的新本事、带来的麻烦和对应的设计]({{ '/assets/img/posts/muse-product-design/fig11-recap.svg' | relative_url }}){: .fig-light loading="lazy"}![一周回顾：每天的新本事、带来的麻烦和对应的设计]({{ '/assets/img/posts/muse-product-design/fig11-recap-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![一周回顾：每天的新本事、带来的麻烦和对应的设计]({{ '/assets/img/posts/muse-product-design/fig11-recap-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![一周回顾：每天的新本事、带来的麻烦和对应的设计]({{ '/assets/img/posts/muse-product-design/fig11-recap-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 注意右边一列几乎全是界面，没有一个是“把模型练得更聪明”。模型负责能干，界面负责让小林放心。
@@ -217,7 +217,7 @@ Muse 的默认是：正常浏览网页放行，遇到难以撤回的事停下来
 
 就在那堆邮件里，埋着儿子的体育选拔报名，12 小时后截止。她自己说，这件事她肯定会漏掉。
 
-![Veda 在作者登机前提醒选拔报名即将截止]({{ '/assets/img/posts/muse-product-design/fig12-tryout.svg' | relative_url }}){: .fig-light loading="lazy"}![Veda 在作者登机前提醒选拔报名即将截止]({{ '/assets/img/posts/muse-product-design/fig12-tryout-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Veda 在作者登机前提醒选拔报名即将截止]({{ '/assets/img/posts/muse-product-design/fig12-tryout-zh.svg' | relative_url }}){: .fig-light loading="lazy"}![Veda 在作者登机前提醒选拔报名即将截止]({{ '/assets/img/posts/muse-product-design/fig12-tryout-zh-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 Veda 在她登机前发来了消息。她打电话给丈夫，丈夫赶在截止前 4 小时把表交了。她写道，没有这次提醒，儿子就赶不上这次选拔。

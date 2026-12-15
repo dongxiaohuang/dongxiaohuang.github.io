@@ -153,7 +153,7 @@ This time, suppose Muse really is fooled and starts sending. It can't get past t
 
 How does the guard know this request is dangerous? Muse **stamps** every program:
 
-![A program that has read Xiaolin's data gets a "tainted" stamp, and Sentinel always asks Xiaolin before it sends anything out]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress.svg' | relative_url }}){: .fig-light loading="lazy"}![A program that has read Xiaolin's data gets a "tainted" stamp, and Sentinel always asks Xiaolin before it sends anything out]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![A program that has read the user's data gets a "tainted" stamp, and Sentinel always asks the user before it sends anything out]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress.svg' | relative_url }}){: .fig-light loading="lazy"}![A program that has read the user's data gets a "tainted" stamp, and Sentinel always asks the user before it sends anything out]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 A program starts out "clean". As soon as it reads Xiaolin's data, her email for example, it gets a "**tainted**" stamp. A clean program doing something low-risk goes straight through; a stamped program that wants to send something out always gets the guard asking Xiaolin first.
@@ -164,7 +164,7 @@ The stamp also protects Xiaolin's patience. If Muse needed her approval to check
 
 What if the scammer tells Muse not to upload, but to "forward" through Gmail instead? Same thing. To call any connector, Muse can only submit a request first, and the guard rules on it according to Xiaolin's settings:
 
-![To call a connector Muse submits a request; Sentinel allows, denies or asks Xiaolin]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision.svg' | relative_url }}){: .fig-light loading="lazy"}![To call a connector Muse submits a request; Sentinel allows, denies or asks Xiaolin]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![To call a connector Muse submits a request; Sentinel allows, denies or asks the user]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision.svg' | relative_url }}){: .fig-light loading="lazy"}![To call a connector Muse submits a request; Sentinel allows, denies or asks the user]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 There are only three outcomes: allow, deny, ask Xiaolin. When it asks, the guard translates the request into plain words: what Xiaolin asked for was "make an expense sheet", but the prompt says "forward 30 emails to x.io", and what's wrong is obvious at a glance (the wording of the request in the figure is illustrative).
@@ -269,7 +269,7 @@ On Saturday, Xiaolin asks Muse to pick an air purifier for her parents. Muse fin
 
 The way Muse browses isn't quite what you'd expect:
 
-![Muse's browser sub-agent: sees only the accessibility tree, can't see passwords, Xiaolin can take over, a row of checks]({{ '/assets/img/posts/muse-security-architecture/fig11-browser.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse's browser sub-agent: sees only the accessibility tree, can't see passwords, Xiaolin can take over, a row of checks]({{ '/assets/img/posts/muse-security-architecture/fig11-browser-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Muse's browser sub-agent: sees only the accessibility tree, can't see passwords, the user can take over, a row of checks]({{ '/assets/img/posts/muse-security-architecture/fig11-browser.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse's browser sub-agent: sees only the accessibility tree, can't see passwords, the user can take over, a row of checks]({{ '/assets/img/posts/muse-security-architecture/fig11-browser-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 - **A dedicated browser:** Each browsing task goes to a dedicated browser sub-agent, which is warned in advance about what on a page might be a trap.
@@ -288,7 +288,7 @@ It's the same price comparison site, and up pops a "10-minute flash sale": order
 
 The original post says shopping for people is one of Muse's most popular browser uses. Mistakes cost real money, so this is where it's most careful:
 
-![Checkout pages need Xiaolin's approval every time; new sites are paid with a one-time card number]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases.svg' | relative_url }}){: .fig-light loading="lazy"}![Checkout pages need Xiaolin's approval every time; new sites are paid with a one-time card number]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Checkout pages need the user's approval every time; new sites are paid with a one-time card number]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases.svg' | relative_url }}){: .fig-light loading="lazy"}![Checkout pages need the user's approval every time; new sites are paid with a one-time card number]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 On a site where Xiaolin's credit card is saved, as soon as the browser recognises a checkout page, it puts the exact amount, item and merchant in front of Xiaolin, and needs her approval **every time**.
@@ -349,7 +349,7 @@ The sources for this section come from the ones checked in _A Visual Guide to Pe
 
 With the scammer held off, Xiaolin has one more question: can Meta itself look at what's on her computer?
 
-![Secure VM and Confidential VM: who can see what's on Xiaolin's computer]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see.svg' | relative_url }}){: .fig-light loading="lazy"}![Secure VM and Confidential VM: who can see what's on Xiaolin's computer]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+![Secure VM and Confidential VM: who can see what's on the user's computer]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see.svg' | relative_url }}){: .fig-light loading="lazy"}![Secure VM and Confidential VM: who can see what's on the user's computer]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
 
 At launch the answer was: yes, but bound by internal policy. The original post states that the Secure VM "does not prevent Meta from accessing data when necessary to support, secure or operate the service". It's like a landlord holding a spare key and promising "I won't come in without a reason".
