@@ -24,17 +24,17 @@ _It's 2 p.m. The poster is due at five, and it still has the old logo. Instead o
 
 **Why: why rebuild it**
 
-- **The old way was slow:** earlier computer use took a screenshot, thought, clicked, then took another screenshot, pausing at every step. One OSWorld 2.1 task took 11 minutes.
-- **Speed needs brakes:** with a driver 17× faster, taking over, safety checks and privacy all had to be redesigned to keep up.
+- **The old way was slow:** earlier computer use took a screenshot, thought, clicked, then took another screenshot, pausing at every step. One OSWorld 2.1 task took **11 minutes**.
+- **Speed needs brakes:** with a driver **17× faster**, taking over, safety checks and privacy all had to be redesigned to keep up.
 
 **How: what Skydive does**
 
-- **Eyes stay open:** a live video of the whole desktop and your voice stream continuously into the same model, GPT‑6.1 Terra. A task takes about 2 minutes; action speed is 17× faster, or 26× on the Fastest tier for Pro 500.
-- **Acts while listening, and points:** it starts the first step before you finish talking, and draws an overlay on your screen to circle where to click.
-- **You keep the wheel:** user input wins; the stop button, Esc twice within 1 second, or the shortcut again all stop it; action speed has three levels.
-- **Auto-brake:** two tiers of real-time safety checks intervene before a reply or action goes through; sending messages and permanent deletes pause for your review.
-- **No recording:** screen images, video and microphone audio are never saved or used for training; text records may be kept only if a safety check flags a concern.
-- **Limits and fuel:** it still waits on slow websites; it shares your ChatGPT and Codex allowance, and the Fastest tier burns it over 9× faster. macOS only for now.
+- **Eyes stay open:** a live video of the whole desktop and your voice stream continuously into the same model, **GPT‑6.1 Terra**. **A task takes about 2 minutes**; action speed is 17× faster, or 26× on the Fastest tier for Pro 500.
+- **Acts while listening, and points:** **it starts the first step before you finish talking**, and draws an overlay on your screen to **circle where to click**.
+- **You keep the wheel:** **user input wins**; the stop button, Esc twice within 1 second, or the shortcut again all stop it; action speed has three levels.
+- **Auto-brake:** two tiers of real-time safety checks **intervene before a reply or action goes through**; sending messages and permanent deletes pause for your review.
+- **No recording:** screen images, video and microphone audio are **never saved or used for training**; text records may be kept only if a safety check flags a concern.
+- **Limits and fuel:** it still waits on slow websites; it shares your ChatGPT and Codex allowance, and the Fastest tier **burns it over 9× faster**. **macOS only for now**.
 
 </details>
 

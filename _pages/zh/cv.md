@@ -6,6 +6,8 @@ description: 黄东晓（Dongxiao Huang），腾讯 IEG Global Senior Staff Rese
 nav: false
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="cv">
 
 <p class="cv-lead">在腾讯 AI Accelerator 团队做 Unreal Engine + AI，给游戏研发提效。之前负责 DataBrain，腾讯全球游戏发行团队使用的数据与 AI agent 平台。在腾讯做了六年游戏数据和 AI。帝国理工学院 Computing Science 硕士。</p>

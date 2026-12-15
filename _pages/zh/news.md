@@ -5,6 +5,8 @@ permalink: /zh/news/
 nav: false
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="news">
   <div class="table-responsive">
     <table class="table table-sm table-borderless">

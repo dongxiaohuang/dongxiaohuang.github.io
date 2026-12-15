@@ -29,7 +29,7 @@ The test project `IllustratedMCP` has **Unreal MCP** and **All Toolsets** enable
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-counts"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-counts"
   style="height:160px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-counts.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -42,7 +42,7 @@ _Measured on December 1, 2026. From left to right: the number of top-level inter
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-lifecycle"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-lifecycle"
   style="height:602px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-lifecycle.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -62,7 +62,7 @@ Below is an offline Inspector built from the recorded test data. Click **Connect
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-discovery&tool=describe_toolset"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-discovery&tool=describe_toolset"
   style="height:596px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-discovery.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin allow-downloads"
   loading="lazy"
@@ -75,7 +75,7 @@ The categories follow the task catalog from [Ludus](https://ludusengine.com/), c
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-capability"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-capability"
   style="height:836px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-capability.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -90,7 +90,7 @@ The snapshot measured on the local UE 5.8.1 contains **52 toolsets holding 830 t
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-catalog"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-catalog"
   style="height:587px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-catalog.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -109,7 +109,7 @@ Below is the actual record from December 2, 2026, in a scratch empty level: 27 s
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=22d5ea7ec7#only-example"
+  src="{{ '/assets/figures/unreal-engine-mcp.en.html' | relative_url }}?v=9aae7b3fc4#only-example"
   style="height:524px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-example.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"

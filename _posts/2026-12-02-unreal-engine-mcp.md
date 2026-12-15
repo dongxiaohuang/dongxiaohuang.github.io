@@ -29,7 +29,7 @@ card_tags: ["Unreal Engine", "MCP", "Agent"]
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-counts"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-counts"
   style="height:160px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-counts.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -42,7 +42,7 @@ _2026 年 12 月 1 日实测。从左到右是顶层接口数、工具集数和�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-lifecycle"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-lifecycle"
   style="height:602px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-lifecycle.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -62,7 +62,7 @@ Unreal 的业务工具由 Toolset Registry（工具集注册表）注册，编�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-discovery&tool=describe_toolset"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-discovery&tool=describe_toolset"
   style="height:596px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-discovery.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin allow-downloads"
   loading="lazy"
@@ -75,7 +75,7 @@ Unreal 的业务工具由 Toolset Registry（工具集注册表）注册，编�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-capability"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-capability"
   style="height:836px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-capability.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -90,7 +90,7 @@ _能力分类是对 2026 年 12 月 1 日工具快照的人工归纳。**Support
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-catalog"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-catalog"
   style="height:587px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-catalog.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -109,7 +109,7 @@ _分类直接来自 Unreal MCP。打开目录即可浏览，实测响应和调�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=593fcf3ae0#only-example"
+  src="{{ '/assets/figures/unreal-engine-mcp.html' | relative_url }}?v=968c82307b#only-example"
   style="height:524px;background-image:url('{{ '/assets/img/posts/unreal-engine-mcp/fig-example.png' | relative_url }}')"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"

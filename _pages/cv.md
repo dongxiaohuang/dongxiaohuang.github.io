@@ -7,6 +7,8 @@ nav_order: 5
 description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global.
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="cv">
 
 <p class="cv-lead">Working on Unreal Engine and AI to make game development faster, in Tencent's AI Accelerator team. Before that I led DataBrain, the data and AI agent platform for Tencent's global game publishing teams. Six years at Tencent on games data and AI. MSc Computing Science, Imperial College London.</p>

@@ -31,7 +31,7 @@ card_tags: ["AI Infra", "LLM 推理", "前缀缓存"]
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxwaste"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxwaste"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -60,7 +60,7 @@ _三轮请求。点上方的开关切换“没有 / 有前缀缓存”，看右�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxcausal"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxcausal"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -81,7 +81,7 @@ $$h_i = H\big(h_{i-1},\ \text{tokens of block } i\big),\qquad h_0 = \varnothing$
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxblocks"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxblocks"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -125,7 +125,7 @@ root ──[You are helpful .]──○──[Fix this]──○──[bug]
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxradix"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxradix"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -156,7 +156,7 @@ vLLM 不用树：每一块有一个哈希，查的是哈希表。A、B、C 前�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxtree"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxtree"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -180,7 +180,7 @@ _100 个用户共用一份 1 万 token 的系统提示，只存一份主干（�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxflow"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxflow"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -199,7 +199,7 @@ _以一个 10,050 token 的提示为例（块大小 16）：625 块命中，只�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-prefix"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-prefix"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -244,7 +244,7 @@ _每个方块是一块内容。点下排的方块表示“这一块变了”。�
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxcost"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxcost"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -350,7 +350,7 @@ Anthropic 的缓存前缀顺序固定为 **tools → system → messages**，“
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=0206345207#only-pxbreak"
+  src="{{ '/assets/figures/prefix-caching.html' | relative_url }}?v=cf2cfff392#only-pxbreak"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"

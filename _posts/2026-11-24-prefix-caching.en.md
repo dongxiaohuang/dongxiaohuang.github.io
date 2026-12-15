@@ -31,7 +31,7 @@ Let us look from the outside first. In an Agent session, the user asks one thing
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxwaste"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxwaste"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -60,7 +60,7 @@ Why does the cache accept a match only at the **start**, and not “a matching s
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxcausal"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxcausal"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -81,7 +81,7 @@ $$h_i = H\big(h_{i-1},\ \text{tokens of block } i\big),\qquad h_0 = \varnothing$
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxblocks"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxblocks"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -125,7 +125,7 @@ root ──[You are helpful .]──○──[Fix this]──○──[bug]
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxradix"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxradix"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -156,7 +156,7 @@ The real difference is in two places: **match precision** (the tree matches per 
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxtree"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxtree"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -180,7 +180,7 @@ Put the pieces above together. An engine handles one cached request in roughly t
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxflow"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxflow"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -199,7 +199,7 @@ Because of the hash chain, a cache hit is “the longest common prefix from the 
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-prefix"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-prefix"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -244,7 +244,7 @@ The cache-hit part no longer goes through Prefill, so it saves two things at onc
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxcost"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxcost"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
@@ -350,7 +350,7 @@ This example is several separate snippets from the official page that I joined t
 
 <iframe
   class="figure-frame"
-  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=e8c2e635fa#only-pxbreak"
+  src="{{ '/assets/figures/prefix-caching.en.html' | relative_url }}?v=47c29edb11#only-pxbreak"
   style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"

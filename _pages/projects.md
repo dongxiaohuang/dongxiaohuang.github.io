@@ -9,6 +9,8 @@ display_categories: [work, teaching, talks]
 horizontal: false
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <!-- pages/projects.md -->
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}

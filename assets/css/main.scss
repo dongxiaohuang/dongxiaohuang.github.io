@@ -57,8 +57,12 @@
     color: var(--global-text-color);
   }
 
+  // Pages drop their title block (see .hide-page-header), so the active tab says where you are. The underline
+  // hugs the text in both the desktop row and the stacked mobile menu.
   .navbar-nav .nav-item.active > .nav-link {
     font-weight: 600;
+    text-decoration: underline 2px var(--global-theme-color);
+    text-underline-offset: 7px;
   }
 
   .navbar-nav {
@@ -184,14 +188,35 @@ body:has(.essay-frame) footer {
   display: none;
 }
 
+// List-style pages (page, cv and archive layouts: .post-description) and About (.desc) open with a short title, so the
+// layout's mt-5 (48px) gap under the navbar reads as empty space. Posts (.post-meta) keep it.
+// mt-5 is a layered !important rule that an unlayered one can't override; the negative margin collapses into it (48 - 28 = 20px).
+.container[role="main"] > .post:has(> .post-header > :is(.post-description, .desc)) {
+  margin-top: -1.75rem;
+}
+
+// Nav-tab pages (Blog, Research, Projects, CV, News) mark themselves with <div class="hide-page-header" hidden>:
+// the navbar already says where you are, so the layout's title block stays only for screen readers.
+.post:has(> article .hide-page-header) > .post-header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .essay-list {
   border-top: 1px solid var(--global-divider-color);
 
   .essay-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1.5rem;
-    padding: 1.25rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid var(--global-divider-color);
     color: inherit;
     text-decoration: none;
@@ -206,14 +231,25 @@ body:has(.essay-frame) footer {
   }
 
   .essay-cover {
+    // A 1.618:1 frame about a quarter of the row, a little taller than a card's text with a two-line excerpt.
     flex: none;
-    width: 200px;
+    width: 14rem;
     aspect-ratio: 1.618 / 1;
     object-fit: contain;
-    padding: 0.4rem;
+    object-position: center;
+    // Covers are cropped to their content (bin/render_covers.js), so this padding is the card's margin on
+    // every side; without it a cover wider than the card runs into the left and right edges.
+    padding: 0.5rem;
     border: 1px solid var(--global-divider-color);
     border-radius: 8px;
     background: #fff;
+  }
+
+  // Covers with a cover-dark.png (see _plugins/cover_variants.rb) swap with the theme like .post-fig figures;
+  // the dark one is transparent, so it sits on the page background.
+  .essay-cover-dark {
+    display: none;
+    background: transparent;
   }
 
   @media (max-width: 576px) {
@@ -225,9 +261,16 @@ body:has(.essay-frame) footer {
     .essay-cover {
       width: 100%;
     }
+
+    .essay-date {
+      margin-top: 0;
+    }
   }
 
   .essay-date {
+    // Pulls the half-leading and the space above the capitals out of the first line, so the date's cap height
+    // lines up with the cover frame's top edge.
+    margin-top: -0.39em;
     font-size: 0.82rem;
     color: var(--global-text-color-light);
     font-variant-numeric: tabular-nums;
@@ -424,6 +467,28 @@ html[data-theme="dark"] .post .post-fig {
     }
 
     .fig-dark {
+      display: block;
+    }
+  }
+}
+
+html[data-theme="dark"] .essay-list {
+  .essay-cover-light {
+    display: none;
+  }
+
+  .essay-cover-dark {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .essay-list {
+    .essay-cover-light {
+      display: none;
+    }
+
+    .essay-cover-dark {
       display: block;
     }
   }
@@ -1246,7 +1311,8 @@ body:has(#essay-search) .post-header .post-description {
   color: var(--global-text-color-light, #666);
 }
 
-// Per-article view count on /blog/ (notes.md): small muted line under the tags.
+// Per-article view count after the date on the blog lists. Under 100 (.is-low) only the eye shows; the number
+// fades in while the eye is hovered, or after a tap on it (.is-open, toggled in the list pages' script).
 .essay-views {
   font-size: 0.82rem;
   color: var(--global-text-color-light, #666);
@@ -1254,6 +1320,29 @@ body:has(#essay-search) .post-header .post-description {
 
 .essay-views i {
   margin-right: 0.15rem;
+}
+
+.essay-views.is-low i {
+  padding: 0.3rem;
+  margin: -0.3rem 0 -0.3rem -0.3rem;
+  cursor: default;
+}
+
+.essay-views.is-low .essay-views-count {
+  margin-left: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.essay-views.is-open .essay-views-count {
+  opacity: 1;
+}
+
+// Touch browsers keep :hover on a tapped element, which would stop a second tap from hiding the number.
+@media (hover: hover) {
+  .essay-views.is-low i:hover ~ .essay-views-count {
+    opacity: 1;
+  }
 }
 
 .essay-tag-chip {

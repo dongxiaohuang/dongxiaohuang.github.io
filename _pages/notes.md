@@ -7,6 +7,8 @@ nav: true
 nav_order: 4
 ---
 
+<div class="hide-page-header" hidden></div>
+
 {% assign essays = "" | split: "" %}
 {% for e in site.data.published_essays.essays %}
 {% if e.live %}
@@ -41,7 +43,8 @@ nav_order: 4
     {% if parts[1] == "p" %}
       {% assign p = posts[i] %}
       <a class="essay-item" href="{{ p.url | relative_url }}" data-path="{{ p.url | relative_url }}">
-        {% if p.cover %}<img class="essay-cover" src="{{ p.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if p.cover %}<img class="essay-cover{% if p.cover_dark %} essay-cover-light{% endif %}" src="{{ p.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if p.cover_dark %}<img class="essay-cover essay-cover-dark" src="{{ p.cover_dark | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
           <span class="essay-date">{{ p.date | date: "%b %-d, %Y" }}<span class="essay-views" hidden> · <i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span></span>
           <span class="essay-title">{{ p.title | split: ":" | first }}</span>
@@ -57,7 +60,8 @@ nav_order: 4
       {% assign e_url = e.zh_permalink | relative_url %}
       {% if en %}{% assign e_url = e.en_permalink | relative_url %}{% endif %}
       <a class="essay-item" href="{{ e_url }}" data-path="{{ e_url }}">
-        {% if e.cover %}<img class="essay-cover" src="{{ e.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if e.cover %}<img class="essay-cover{% if e.cover_dark %} essay-cover-light{% endif %}" src="{{ e.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if e.cover_dark %}<img class="essay-cover essay-cover-dark" src="{{ e.cover_dark | relative_url }}" alt="" loading="lazy">{% endif %}
         <span class="essay-text">
           <span class="essay-date">{{ e.date | date: "%b %-d, %Y" }}<span class="essay-views" hidden> · <i class="fa-regular fa-eye"></i> <span class="essay-views-count"></span></span></span>
           {% if en %}
@@ -139,7 +143,8 @@ nav_order: 4
     window.addEventListener('load', clampTags);
     clampTags();
   }
-  // Per-article view counts from GoatCounter (JSON endpoint; 404 = no views yet).
+  // Per-article view counts from GoatCounter (JSON endpoint; 404 = no views yet). Under 100 only the eye shows
+  // (.is-low in main.scss); hovering it reveals the number, and a tap toggles it without following the card link.
   document.querySelectorAll('.essay-item').forEach(function (item) {
     var path = item.getAttribute('data-path');
     var slot = item.querySelector('.essay-views');
@@ -152,8 +157,18 @@ nav_order: 4
         return r.json();
       })
       .then(function (d) {
-        num.textContent = (d.count || '0') + ' views';
+        var count = d.count || '0';
+        num.textContent = count + (count === '1' ? ' view' : ' views');
+        var low = parseInt(count.replace(/\D/g, ''), 10) < 100;
+        slot.classList.toggle('is-low', low);
         slot.hidden = false;
+        if (low) {
+          slot.querySelector('i').addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            slot.classList.toggle('is-open');
+          });
+        }
       })
       .catch(function () { /* leave hidden on network error */ });
   });

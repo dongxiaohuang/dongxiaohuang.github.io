@@ -10,6 +10,8 @@ categories_zh:
   - [talks, 分享]
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="projects">
 {% for c in page.categories_zh %}
   <a id="{{ c[0] }}" href=".#{{ c[0] }}">

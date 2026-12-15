@@ -7,6 +7,8 @@ nav: true
 nav_order: 2
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="publications">
 
 <h2 class="pub-section" id="papers">Papers</h2>

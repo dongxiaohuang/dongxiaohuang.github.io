@@ -6,6 +6,8 @@ description: 知识增强的语言模型、游戏知识图谱和推荐方面的�
 nav: false
 ---
 
+<div class="hide-page-header" hidden></div>
+
 <div class="publications">
 
 <h2 class="pub-section" id="papers">论文</h2>

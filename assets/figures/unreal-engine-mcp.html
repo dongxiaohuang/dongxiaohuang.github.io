@@ -2805,6 +2805,8 @@ window.renderFinal=()=>{window.FROZEN=true;document.body.classList.add('static')
     parent.postMessage({figH: Math.ceil(f.getBoundingClientRect().height) + 16, fig: id}, "*");
   };
   setTimeout(()=>{f&&f._f&&f._f.play&&f._f.play();setTimeout(fit,150)},250);
-  addEventListener('resize',fit)})();
+  addEventListener('resize',fit);
+  // Animation steps can change the height after fit(); keep the embedding frame in step.
+  if(f)new ResizeObserver(()=>parent.postMessage({figH:Math.ceil(f.getBoundingClientRect().height)+16,fig:id},"*")).observe(f)})();
 
 </script></body></html>
