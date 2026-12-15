@@ -1503,6 +1503,11 @@
         display: flex;
         justify-content: center;
       }
+      /* The SVGs carry a fixed width/height; on narrow screens keep the height in proportion instead of letterboxing. */
+      .bt-svg svg {
+        max-width: 100%;
+        height: auto;
+      }
       .bt-px {
         display: flex;
         align-items: center;
@@ -2452,6 +2457,8 @@ You are not holding a connection. The provider runs it when capacity is free.`,
           setTimeout(fit, 150);
         }, 250);
         addEventListener("resize", fit);
+        // Animation steps can change the height after fit(); keep the embedding frame in step.
+        if (f) new ResizeObserver(() => parent.postMessage({ figH: Math.ceil(f.getBoundingClientRect().height) + 16, fig: id }, "*")).observe(f);
       })();
     </script>
   </body>

@@ -4788,6 +4788,9 @@ C: You are helpful . Fix this typo</code></pre>
         setTimeout(() => {
           f && f._f && f._f.play && f._f.play();
         }, 250);
+        // Report the figure's height to the embedding post (assets/js/figure-frames.js) whenever it changes:
+        // first layout, web fonts, the dark palette, animation steps and resizes.
+        if (f) new ResizeObserver(() => parent.postMessage({ figH: Math.ceil(f.getBoundingClientRect().height) + 16, fig: id }, "*")).observe(f);
       })();
     </script>
   </body>
