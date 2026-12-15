@@ -92,7 +92,8 @@
     "V4 Pro (peak)": "V4 Pro（高峰）",
     Value: "值",
     Values: "值",
-    "Weights × Value": "权重 × 值",
+    // On a phone, two lines like the English label there, which leaves room for the ×0.13 multiplier beside it.
+    "Weights × Value": "权重 ×\n值",
     "attention output": "注意力输出",
     "big matrix multiplies · compute-bound": "大矩阵乘法 · 受限于算力",
     "blocks · Miss": "块 · 未命中",
@@ -304,7 +305,8 @@
     "◀ read from cache": "◀ 从缓存读",
     "✓ Implicit": "✓ 隐式",
     "✓ request 2 looks up here (implicit lookup: end of an earlier message)": "✓ 请求 2 会查这里（隐式查找：更早消息的末尾）",
-    "✓ the content before it is identical (the requests share their first 15,000 tokens)": "✓ 它之前的内容完全相同（两个请求前 15,000 个 token 一致）",
+    "✓ the content before it is identical (the requests share their first 15,000 tokens)":
+      "✓ 它之前的内容完全相同（两个请求前 15,000 个 token 一致）",
 
     // vllm
     "(GPU runs the model, samples) →": "（GPU 跑模型、采样）→",
@@ -409,7 +411,8 @@
       "第 4 步：A 走完 3 步，空出第 1 行，E 入座。写长文的 B 才做了一半，继续占着第 2 行。",
     "Step 4: Continuous puts waiting E into A’s freed row. Static still has an empty seat — it is waiting for slow B to finish the whole batch.":
       "第 4 步：连续批处理让等待中的 E 坐进 A 空出的行。静态仍空着一个位子，它在等慢吞吞的 B 结束整批。",
-    'Step 5. F ("Say OK") arrives while the batch is full, so F waits. C is on its last step.': "第 5 步：F（回一声好）到达时 batch 已满，F 等待。C 在走最后一步。",
+    'Step 5. F ("Say OK") arrives while the batch is full, so F waits. C is on its last step.':
+      "第 5 步：F（回一声好）到达时 batch 已满，F 等待。C 在走最后一步。",
     "Step 5: C finished too; Continuous admits F into that row. Static’s idle “bubbles” keep growing while B still runs.":
       "第 5 步：C 也完成了；连续批处理让 F 坐进那一行。B 还在跑，静态的空闲“气泡”越来越多。",
     "Step 6. C is done and frees a row. F sits down. B keeps running.": "第 6 步：C 完成，空出一行，F 入座。B 继续跑。",
@@ -522,7 +525,11 @@
       /^Request 1 wrote (?:breakpoints|a breakpoint) at (.+?), inside the part both requests share \(up to ([\d,]+)\)\. The content there is identical, but request 2 has no breakpoint at (?:those positions|that position), so it never looks (?:them|it) up\. A cache entry is only read at positions the request itself asks about\.( Drag a ▼ in request 2 onto the same position\.)?$/,
       function (_, at, upTo, drag) {
         return (
-          "请求 1 在 " + at.replace(/ and /g, "、") + " 写了断点，位于两个请求共享的部分里（到 " + upTo + " 为止）。那里的内容完全相同，但请求 2 在这个位置没有断点，所以从不去查。缓存只在请求自己查的位置上被读取。" +
+          "请求 1 在 " +
+          at.replace(/ and /g, "、") +
+          " 写了断点，位于两个请求共享的部分里（到 " +
+          upTo +
+          " 为止）。那里的内容完全相同，但请求 2 在这个位置没有断点，所以从不去查。缓存只在请求自己查的位置上被读取。" +
           (drag ? "把请求 2 的一个 ▼ 拖到同一位置试试。" : "")
         );
       },
@@ -531,8 +538,14 @@
       /^The two requests only share their first ([\d,]+) tokens \(up to ([\d,]+)\), and no breakpoint written by request 1 falls inside that shared part, so request 2 misses\. Edit request 1 instead and request 2 stays in sync\.$/,
       "两个请求只有前 $1 个 token 相同（到 $2 为止），请求 1 写下的断点没有一个落在这段共享部分里，所以请求 2 未命中。改请求 1 的话，请求 2 会跟着同步。",
     ],
-    [/^✓ the content before it is identical \(the requests share their first ([\d,]+) tokens\)$/, "✓ 它之前的内容完全相同（两个请求前 $1 个 token 一致）"],
-    [/^✗ it lies beyond where the requests diverge \(they share only the first ([\d,]+) tokens\)$/, "✗ 它在两个请求分叉之后（只有前 $1 个 token 相同）"],
+    [
+      /^✓ the content before it is identical \(the requests share their first ([\d,]+) tokens\)$/,
+      "✓ 它之前的内容完全相同（两个请求前 $1 个 token 一致）",
+    ],
+    [
+      /^✗ it lies beyond where the requests diverge \(they share only the first ([\d,]+) tokens\)$/,
+      "✗ 它在两个请求分叉之后（只有前 $1 个 token 相同）",
+    ],
     [
       /^✓ request 2 looks up here \((.+)\)$/,
       function (_, why) {
@@ -571,7 +584,11 @@
     [
       /^(.+?) · (read by request 2|written, but request 2 never looks here|beyond the shared prefix)$/,
       function (_, head, tail) {
-        var zhTail = { "read by request 2": "请求 2 读取", "written, but request 2 never looks here": "已写入，但请求 2 从不查这里", "beyond the shared prefix": "超出共享前缀" }[tail];
+        var zhTail = {
+          "read by request 2": "请求 2 读取",
+          "written, but request 2 never looks here": "已写入，但请求 2 从不查这里",
+          "beyond the shared prefix": "超出共享前缀",
+        }[tail];
         return (translate(head) || head) + " · " + zhTail;
       },
     ],
@@ -604,7 +621,11 @@
 
   function translateText(node) {
     var zh = translate(node.nodeValue);
-    if (zh !== null && zh !== node.nodeValue) node.nodeValue = zh;
+    if (zh === null || zh === node.nodeValue) return;
+    node.nodeValue = zh;
+    if (zh.indexOf("\n") < 0 || !node.parentNode) return;
+    if (innerWidth >= 600) node.nodeValue = zh.replace(/\n/g, " ");
+    else node.parentNode.style.whiteSpace = "pre-line";
   }
 
   function translateAttrs(el) {
