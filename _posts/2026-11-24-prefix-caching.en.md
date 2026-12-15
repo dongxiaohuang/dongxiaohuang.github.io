@@ -17,7 +17,7 @@ summary: "Every agent turn starts the same way. How the model knows it has read 
 card_tags: ["AI Infra", "LLM inference", "Prefix caching"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=2bea5c42e7"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=5421e20675"></script>
 
 Open an Agent request log and you find something odd: **the start of every turn is almost identical** — the same system prompt, the same tool definitions, and the conversation history accumulated along the way. Every time, the model dutifully reads them from the beginning (Prefill), and the bill charges them as “new input” every time.
 

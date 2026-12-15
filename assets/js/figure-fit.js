@@ -10,6 +10,11 @@
   var fig = m && document.getElementById("fig-" + m[1]);
   if (!fig) return;
 
+  // Same message the figure pages send; a zoom change alone does not reach their ResizeObserver.
+  function report() {
+    parent.postMessage({ figH: Math.ceil(fig.getBoundingClientRect().height) + 16, fig: m[1] }, "*");
+  }
+
   function visible(el) {
     if (el.checkVisibility) return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     var cs = getComputedStyle(el);
@@ -87,6 +92,7 @@
     }
     mine = fig.style.zoom;
     floor = zoom;
+    report();
   }
 
   function moving() {
@@ -116,8 +122,10 @@
   // the page merely restored its own value; otherwise the height would change, fire another resize, and loop.
   new MutationObserver(function () {
     if (fig.style.zoom === mine) return;
-    if (mine !== null && parseFloat(fig.style.zoom) === base && innerWidth === width) fig.style.zoom = mine;
-    else later();
+    if (mine !== null && parseFloat(fig.style.zoom) === base && innerWidth === width) {
+      fig.style.zoom = mine;
+      report();
+    } else later();
   }).observe(fig, { attributes: true, attributeFilter: ["style"] });
   fig.addEventListener("transitionend", later);
   fig.addEventListener("animationend", later);
