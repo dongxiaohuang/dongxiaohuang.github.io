@@ -17,7 +17,7 @@ summary: "Hands-on with the MCP server in UE 5.8.1: the handshake, three entry p
 card_tags: ["Unreal Engine", "MCP", "Agent"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=8baa8e62c8"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=daed09b56e"></script>
 
 **What UE MCP is.** Unreal MCP is a Model Context Protocol (MCP) server that runs inside the Unreal Editor process. It exposes editor operations as tools that a client can query and call.
 

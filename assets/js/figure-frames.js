@@ -15,6 +15,39 @@ window.addEventListener("message", function (event) {
   });
 });
 
+// The figure pages also follow the site theme: figure-theme.js is injected into each one and reads
+// data-theme from its own <html>, which is kept equal to this page's (theme.js resolves "system" into it).
+// It inherits this script's ?v=, so the posts' cache-buster must cover both files.
+var figureThemeSrc = (document.currentScript && document.currentScript.src.replace(/figure-frames\.js/, "figure-theme.js")) || "";
+
+function siteTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function themeFrame(frame) {
+  var doc;
+  try {
+    doc = frame.contentDocument;
+  } catch (e) {
+    return;
+  }
+  if (!doc || !doc.head || doc.location.href === "about:blank") return;
+  doc.documentElement.setAttribute("data-theme", siteTheme());
+  if (!doc.getElementById("figure-theme") && figureThemeSrc) {
+    var script = doc.createElement("script");
+    script.id = "figure-theme";
+    script.src = figureThemeSrc;
+    script.onload = function () {
+      frame.classList.add("is-themed");
+    };
+    doc.head.append(script);
+  }
+}
+
+new MutationObserver(function () {
+  document.querySelectorAll("iframe.figure-frame").forEach(themeFrame);
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("iframe.figure-frame").forEach(function (frame) {
     function blend() {
@@ -29,6 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
       style.id = "figure-frame-blend";
       style.textContent = "html, body, body.only { background: transparent !important; }";
       doc.head.append(style);
+      themeFrame(frame);
     }
     frame.addEventListener("load", blend);
     if (frame.contentDocument && frame.contentDocument.readyState === "complete") blend();

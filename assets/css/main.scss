@@ -279,9 +279,16 @@ body:has(.essay-frame) footer {
   }
 }
 
-// The figures are drawn dark-on-paper, so in dark mode they keep their own paper colour.
+// In dark mode figure-theme.js repaints the figure page. The light static capture is hidden, and the frame
+// stays transparent until the dark palette is in, so a light page never flashes.
 html[data-theme="dark"] .figure-frame {
-  background-color: #fbfaf6;
+  background-image: none !important;
+  color-scheme: dark;
+  transition: opacity 0.15s;
+
+  &:not(.is-themed) {
+    opacity: 0;
+  }
 }
 
 // The theme sets headings to weight 300; blog posts (the only pages with article.post-content) use bold.
