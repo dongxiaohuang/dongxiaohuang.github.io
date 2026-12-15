@@ -17,7 +17,8 @@ window.addEventListener("message", function (event) {
 
 // The figure pages also follow the site theme: figure-theme.js is injected into each one and reads
 // data-theme from its own <html>, which is kept equal to this page's (theme.js resolves "system" into it).
-// It inherits this script's ?v=, so the posts' cache-buster must cover both files.
+// It inherits this script's ?v=, as do figure-zh.js and figure-fit.js below, so the posts' cache-buster must
+// cover all four files.
 var figureThemeSrc = (document.currentScript && document.currentScript.src.replace(/figure-frames\.js/, "figure-theme.js")) || "";
 
 function siteTheme() {
@@ -48,6 +49,32 @@ new MutationObserver(function () {
   document.querySelectorAll("iframe.figure-frame").forEach(themeFrame);
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+// In /zh/ posts figure-zh.js swaps the figures' English labels for Chinese. The frame stays transparent until it
+// has run (or for at most 4 s), so the English labels never flash. It shares this script's ?v= as well.
+var zhPage = /(^|\/)zh\//.test(location.pathname);
+var figureZhSrc = figureThemeSrc.replace(/figure-theme\.js/, "figure-zh.js");
+// figure-fit.js then shrinks a figure that is wider than its frame (phones). It runs after the translation,
+// since the Chinese labels have their own widths.
+var figureFitSrc = figureThemeSrc.replace(/figure-theme\.js/, "figure-fit.js");
+
+function addScript(doc, id, src, done) {
+  if (!src || doc.getElementById(id)) return;
+  var script = doc.createElement("script");
+  script.id = id;
+  script.src = src;
+  script.onload = script.onerror = done;
+  doc.head.append(script);
+}
+
+function translateFrame(frame, doc) {
+  function fit() {
+    frame.classList.remove("is-translating");
+    addScript(doc, "figure-fit", figureFitSrc);
+  }
+  if (zhPage && figureZhSrc) addScript(doc, "figure-zh", figureZhSrc, fit);
+  else fit();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("iframe.figure-frame").forEach(function (frame) {
     function blend() {
@@ -63,6 +90,13 @@ document.addEventListener("DOMContentLoaded", function () {
       style.textContent = "html, body, body.only { background: transparent !important; }";
       doc.head.append(style);
       themeFrame(frame);
+      translateFrame(frame, doc);
+    }
+    if (zhPage) {
+      frame.classList.add("is-translating");
+      setTimeout(function () {
+        frame.classList.remove("is-translating");
+      }, 4000);
     }
     frame.addEventListener("load", blend);
     if (frame.contentDocument && frame.contentDocument.readyState === "complete") blend();

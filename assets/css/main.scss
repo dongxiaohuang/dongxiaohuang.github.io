@@ -320,6 +320,10 @@ body:has(.essay-frame) footer {
   &.is-loaded {
     background-image: none !important;
   }
+
+  &.is-translating {
+    opacity: 0;
+  }
 }
 
 // In dark mode figure-theme.js repaints the figure page. The light static capture is hidden, and the frame
