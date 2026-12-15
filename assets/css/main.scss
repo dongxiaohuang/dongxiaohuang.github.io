@@ -284,6 +284,144 @@ html[data-theme="dark"] .figure-frame {
   background-color: #fbfaf6;
 }
 
+// The theme sets headings to weight 300; blog posts (the only pages with article.post-content) use bold.
+.post:has(> article.post-content) {
+  .post-title,
+  .post-content h2,
+  .post-content h3,
+  .post-content h4 {
+    font-weight: 600;
+  }
+}
+
+// Opt-in figure sizing for posts: `{: .post-fig}` after an image paragraph, `{: .post-fig-caption}`
+// after its caption, `class="post-video"` on an embed. Posts without these classes keep full-width images.
+.post {
+  .post-fig,
+  .post-video {
+    display: block;
+    width: 78%;
+    margin: 1.75rem auto;
+  }
+
+  .post-fig {
+    text-align: center;
+
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  // Drawn figures ship as a light and a dark SVG; theme.js resolves the system setting into data-theme.
+  .post-fig .fig-dark {
+    display: none;
+  }
+
+  .post-fig-row {
+    display: flex;
+    gap: 0.75rem;
+    width: 78%;
+    margin: 1.75rem auto;
+
+    figure {
+      flex: 1 1 0;
+      min-width: 0;
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .post-video {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  .post-fig:has(+ .post-fig-caption),
+  .post-video:has(+ .post-fig-caption) {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-fig-caption {
+    width: 78%;
+    margin: 0 auto 1.75rem;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  details.callout-compact {
+    width: 78%;
+    margin: -0.75rem auto 1.75rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+
+    ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    details.callout-compact,
+    .post-fig,
+    .post-fig-row,
+    .post-video,
+    .post-fig-caption {
+      width: 100%;
+    }
+
+    .post-fig-row {
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+  }
+}
+
+html[data-theme="dark"] .post .post-fig {
+  .fig-light {
+    display: none;
+  }
+
+  .fig-dark {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .post .post-fig {
+    .fig-light {
+      display: none;
+    }
+
+    .fig-dark {
+      display: block;
+    }
+  }
+}
+
 // Dash table of contents (assets/js/toc-dashes.js): a fixed column of short dashes on wide screens
 // that opens a card of headings beside it, and a collapsible list at the top of the post otherwise.
 .toc-dashes-target {

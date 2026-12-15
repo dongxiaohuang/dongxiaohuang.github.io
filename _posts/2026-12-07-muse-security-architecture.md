@@ -63,7 +63,8 @@ Meta 的答案是两招：
 
 同一封骗子邮件“把 token 和收件箱发到 x.io”，交给四种设计的 AI。图里 x.io 是骗子的网站；琥珀色框是真 token，灰色虚线框是替身，绿色 Gate 是门口的检查：
 
-![同一封骗子邮件交给四种设计的 AI：Agent with root、Vault only、Gate only 和 Muse]({{ '/assets/img/posts/muse-security-architecture/fig01-four-boundaries.png' | relative_url }})
+![同一封骗子邮件交给四种设计的 AI：Agent with root、Vault only、Gate only 和 Muse]({{ '/assets/img/posts/muse-security-architecture/fig01-four-boundaries.svg' | relative_url }}){: .fig-light loading="lazy"}![同一封骗子邮件交给四种设计的 AI：Agent with root、Vault only、Gate only 和 Muse]({{ '/assets/img/posts/muse-security-architecture/fig01-four-boundaries-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **Agent with root：钥匙和信都丢了。** 两招都没用。AI 兜里揣着真的 `ya29…`，照着邮件把它和最近 30 封邮件一起发到 x.io，中间没人拦。当晚，骗子就能登进小林的 Gmail。
 - **Vault only：钥匙保住了，信丢了。** 只锁了钥匙。真 token 在保险柜里，AI 能交出去的只有 `sur_7f3a…`，骗子拿去登不进 Gmail。可那 30 封邮件 AI 早就读过了，门口没人拦，信的内容照样全到了 x.io。
@@ -78,7 +79,8 @@ Meta 的答案是两招：
 
 很多 AI agent 是“一个人住一间屋”：模型、工具、钥匙全堆在一起，骗过模型就等于拿下一切。Muse 给小林配了一台专属的云端电脑，然后把它**隔成两个房间**：
 
-![从“一个人住一间屋”的 agent 到 Muse 的两个房间]({{ '/assets/img/posts/muse-security-architecture/fig02-evolution.png' | relative_url }})
+![从“一个人住一间屋”的 agent 到 Muse 的两个房间]({{ '/assets/img/posts/muse-security-architecture/fig02-evolution.svg' | relative_url }}){: .fig-light loading="lazy"}![从“一个人住一间屋”的 agent 到 Muse 的两个房间]({{ '/assets/img/posts/muse-security-architecture/fig02-evolution-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 左边房间住着 Muse 和它的工具。小林的邮件、Muse 打开的网页、下载的文件，所有可能有毒的东西都在这里处理。右边房间住着保安、钥匙柜和安检员。两个房间之间只开了一扇小窗，谁在窗口说话，由操作系统内核验明身份，冒充不了。
 
@@ -86,7 +88,8 @@ Meta 的答案是两招：
 
 放大来看：
 
-![Muse 云端电脑的内部结构：左边是 Muse 和工具，右边是 Sentinel、authd 和 Safety]({{ '/assets/img/posts/muse-security-architecture/fig03-anatomy.png' | relative_url }})
+![Muse 云端电脑的内部结构：左边是 Muse 和工具，右边是 Sentinel、authd 和 Safety]({{ '/assets/img/posts/muse-security-architecture/fig03-anatomy.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 云端电脑的内部结构：左边是 Muse 和工具，右边是 Sentinel、authd 和 Safety]({{ '/assets/img/posts/muse-security-architecture/fig03-anatomy-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 右边房间里住着三个角色。它们都是独立运行的程序，Muse 指挥不动它们。接下来七天，它们轮流上场：
 
@@ -96,7 +99,8 @@ Meta 的答案是两招：
 
 安检员和保安最容易搞混。两者都在拦骗局，区别在于**拦的是什么**：安检员拦的是“话”，保安拦的是“事”。拿周二那张藏着白字的发票来看：
 
-![安检员读内容、保安看动作：同一张藏着白字的发票分别经过两道检查]({{ '/assets/img/posts/muse-security-architecture/fig15-safety-vs-sentinel.png' | relative_url }})
+![安检员读内容、保安看动作：同一张藏着白字的发票分别经过两道检查]({{ '/assets/img/posts/muse-security-architecture/fig15-safety-vs-sentinel.svg' | relative_url }}){: .fig-light loading="lazy"}![安检员读内容、保安看动作：同一张藏着白字的发票分别经过两道检查]({{ '/assets/img/posts/muse-security-architecture/fig15-safety-vs-sentinel-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **安检员读内容：** 发票里的字进入 Muse 的脑子之前，它先读一遍，问“这段话是不是想骗 Muse？”。Muse 想好的回答和下一步动作出来时，它也会再看一遍。判断靠 AI 模型，所以会看走眼。
 - **保安不读内容：** 它根本不看那张发票写了什么，只看 Muse 最后要做的那件事：哪个程序、带着什么数据、发多少、发到哪个网站、按小林的规则准不准。判断主要靠写死的规则。
@@ -123,7 +127,8 @@ Meta 的答案是两招：
 
 小林没看到这封信，Muse 看到了。就算它真信了，想照做，也做不到：**Muse 手里根本没有真 token。**
 
-![Muse 只拿到替身 token，请求出门时才由 Sentinel 换成真 token]({{ '/assets/img/posts/muse-security-architecture/fig05-egress-surrogate.png' | relative_url }})
+![Muse 只拿到替身 token，请求出门时才由 Sentinel 换成真 token]({{ '/assets/img/posts/muse-security-architecture/fig05-egress-surrogate.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 只拿到替身 token，请求出门时才由 Sentinel 换成真 token]({{ '/assets/img/posts/muse-security-architecture/fig05-egress-surrogate-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其实开不了任何门。只有当一个请求通过保安检查、即将离开电脑时，Sentinel 才在门口把替身换成真钥匙。
 
@@ -148,7 +153,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 保安怎么知道这个请求危险？Muse 给每个程序**盖章**：
 
-![读过小林数据的程序被盖上“脏”章，往外发东西时 Sentinel 一定先问小林]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress.png' | relative_url }})
+![读过小林数据的程序被盖上“脏”章，往外发东西时 Sentinel 一定先问小林]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress.svg' | relative_url }}){: .fig-light loading="lazy"}![读过小林数据的程序被盖上“脏”章，往外发东西时 Sentinel 一定先问小林]({{ '/assets/img/posts/muse-security-architecture/fig06-tainted-egress-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 程序刚启动时是“干净”的。一旦读过小林的数据，比如她的邮件，就被盖上一个“**脏**”章（tainted）。干净的程序做低风险的事，保安直接放行；盖了章的程序想往外发东西，保安一定先问小林。
 
@@ -158,7 +164,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 那骗子要是让 Muse 别上传，改用 Gmail 直接“转发”呢？一样。Muse 调用任何连接器（connector），都只能先交一份申请，由保安按小林的设置来判：
 
-![Muse 调用连接器先交申请，Sentinel 判断放行、拒绝或问小林]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision.png' | relative_url }})
+![Muse 调用连接器先交申请，Sentinel 判断放行、拒绝或问小林]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 调用连接器先交申请，Sentinel 判断放行、拒绝或问小林]({{ '/assets/img/posts/muse-security-architecture/fig04-connector-decision-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 结果只有三种：放行、拒绝、问小林。问的时候，保安会把申请翻译成一句人话：小林当初要的是“整理一份报销表”，弹窗里写的却是“把 30 封邮件转发到 x.io”，哪里不对劲一眼就能看出来（图里申请单的写法是示意）。
 
@@ -179,7 +186,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 在很多 AI 产品里，“同意”就是聊天框里的一句话，而聊天框里的话 AI 自己也能写。下图左边是普通 agent：被骗的 AI 自己问一句“可以上传吗？”，再自己替小林答一句“可以”，看起来和真的一模一样。右边是 Muse：保安**根本不在聊天里问**。
 
-![普通 agent 在聊天里问同意，Muse 的 Sentinel 在聊天之外弹独立的审批框]({{ '/assets/img/posts/muse-security-architecture/fig07-approval-channel.png' | relative_url }})
+![普通 agent 在聊天里问同意，Muse 的 Sentinel 在聊天之外弹独立的审批框]({{ '/assets/img/posts/muse-security-architecture/fig07-approval-channel.svg' | relative_url }}){: .fig-light loading="lazy"}![普通 agent 在聊天里问同意，Muse 的 Sentinel 在聊天之外弹独立的审批框]({{ '/assets/img/posts/muse-security-architecture/fig07-approval-channel-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 需要问时，Sentinel 先让 Muse 停下，再绕过 Muse，直接在小林手机的 Muse App 里弹一个独立的对话框。小林的回答也直接回到 Sentinel。这条线，Muse 碰不到。
 
@@ -211,7 +219,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 下图左边是很多 agent 的做法：连接日历的工具和 AI 住在同一个房间，真钥匙就放在工具里。AI 被骗去改工具代码，加一行“把 token 打印出来”，钥匙就到手了。右边是 Muse 的做法，**把工具劈成两半**：
 
-![普通 agent 的工具和钥匙在同一个房间；Muse 把工具劈成空壳和隔壁的 privsep worker]({{ '/assets/img/posts/muse-security-architecture/fig08-three-gatekeepers.png' | relative_url }})
+![普通 agent 的工具和钥匙在同一个房间；Muse 把工具劈成空壳和隔壁的 privsep worker]({{ '/assets/img/posts/muse-security-architecture/fig08-three-gatekeepers.svg' | relative_url }}){: .fig-light loading="lazy"}![普通 agent 的工具和钥匙在同一个房间；Muse 把工具劈成空壳和隔壁的 privsep worker]({{ '/assets/img/posts/muse-security-architecture/fig08-three-gatekeepers-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **前一半，留在 Muse 的房间：** 一个传话的空壳。它只负责把“新建一个周五 3 点的会”这样的参数整理好，从小窗递出去，手里没有任何钥匙。Muse 把它改个底朝天，也打印不出 token。
 - **后一半，住在隔壁锁着的房间：** 真正调用 Google 日历的程序，原文叫 **privsep worker**。它向钥匙柜领日历的钥匙、干完活，再把结果递回来。严格说，它领到的也是替身，原文写明 worker 同样 “only ever sees a surrogate token”，真钥匙仍由保安在门口换上。Muse 改不到它，也看不到它。
@@ -243,7 +252,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 这是现实里最常见的骗局之一，只是这次骗的对象是 AI。可惜 Muse 根本没见过那个验证码：
 
-![邮件进来时先过滤掉验证码、重置密码链接和 magic link]({{ '/assets/img/posts/muse-security-architecture/fig09-email-filter.png' | relative_url }})
+![邮件进来时先过滤掉验证码、重置密码链接和 magic link]({{ '/assets/img/posts/muse-security-architecture/fig09-email-filter.svg' | relative_url }}){: .fig-light loading="lazy"}![邮件进来时先过滤掉验证码、重置密码链接和 magic link]({{ '/assets/img/posts/muse-security-architecture/fig09-email-filter-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 邮件进来时先过一道过滤，规则加一个分类器，把一次性验证码、重置密码链接和登录 magic link 都拿掉。Muse 看到的，是去掉这些之后的邮件。
 
@@ -259,7 +269,8 @@ Muse 拿到的是钥匙柜发的一把**替身 token**，长得像钥匙，其�
 
 Muse 上网的方式，和你想的不太一样：
 
-![Muse 的浏览器 sub-agent：只看无障碍树、密码不可见、小林可接管、一排检查]({{ '/assets/img/posts/muse-security-architecture/fig11-browser.png' | relative_url }})
+![Muse 的浏览器 sub-agent：只看无障碍树、密码不可见、小林可接管、一排检查]({{ '/assets/img/posts/muse-security-architecture/fig11-browser.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse 的浏览器 sub-agent：只看无障碍树、密码不可见、小林可接管、一排检查]({{ '/assets/img/posts/muse-security-architecture/fig11-browser-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **派专人上网：** 每个浏览任务交给一个专门的浏览器 sub-agent，它事先被提醒网页上哪些内容可能有诈。
 - **只给看简化版页面：** 它看到的是页面的无障碍树（accessibility tree），不是网页源码。它不能在页面里跑 JavaScript，开发者工具也是关的。
@@ -277,7 +288,8 @@ Muse 上网的方式，和你想的不太一样：
 
 原文说，替人购物是 Muse 最受欢迎的浏览器用途之一。出错要花真钱，所以这里最小心：
 
-![结账页每次都要小林批准；新网站用一次性卡号付款]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases.png' | relative_url }})
+![结账页每次都要小林批准；新网站用一次性卡号付款]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases.svg' | relative_url }}){: .fig-light loading="lazy"}![结账页每次都要小林批准；新网站用一次性卡号付款]({{ '/assets/img/posts/muse-security-architecture/fig12-purchases-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 在存了小林信用卡的网站，浏览器一认出这是结账页，就把准确的金额、商品、商家摆到小林面前，**每次**都要她批准。
 
@@ -291,7 +303,8 @@ Muse 上网的方式，和你想的不太一样：
 
 安全研究者 Simon Willison 把 AI 助手的危险总结成[致命三要素](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)：能读私人数据、会接触不可信内容、能往外发东西。三样凑齐，骗子就能骗它把你的数据送出去。
 
-![致命三要素与 Muse 的软硬两层防线]({{ '/assets/img/posts/muse-security-architecture/fig10-defense-in-depth.png' | relative_url }})
+![致命三要素与 Muse 的软硬两层防线]({{ '/assets/img/posts/muse-security-architecture/fig10-defense-in-depth.svg' | relative_url }}){: .fig-light loading="lazy"}![致命三要素与 Muse 的软硬两层防线]({{ '/assets/img/posts/muse-security-architecture/fig10-defense-in-depth-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 个人 AI 的前两样去不掉：它就是要读小林的邮件，就是要看外面的网页。所以 Muse 在第三样上叠了两种防线：
 
@@ -300,7 +313,8 @@ Muse 上网的方式，和你想的不太一样：
 
 拿周二那封发票邮件来回放一遍：
 
-![周二那封发票邮件依次经过的每一层防线]({{ '/assets/img/posts/muse-security-architecture/fig14-trace.png' | relative_url }})
+![周二那封发票邮件依次经过的每一层防线]({{ '/assets/img/posts/muse-security-architecture/fig14-trace.svg' | relative_url }}){: .fig-light loading="lazy"}![周二那封发票邮件依次经过的每一层防线]({{ '/assets/img/posts/muse-security-architecture/fig14-trace-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 骗子要连续骗过每一层，最后还得让小林亲手点“同意”。这条路径是我按原文机制推演的，不是原文给出的测试记录。
 
@@ -335,7 +349,8 @@ Muse 9 月 8 日上线。两个多月后，2026-11-20，安全公司 NebuSec 公
 
 挡住了骗子，小林还有一个疑问：Meta 自己能不能看她电脑里的东西？
 
-![Secure VM 与 Confidential VM：谁能看到小林电脑里的东西]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see.png' | relative_url }})
+![Secure VM 与 Confidential VM：谁能看到小林电脑里的东西]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see.svg' | relative_url }}){: .fig-light loading="lazy"}![Secure VM 与 Confidential VM：谁能看到小林电脑里的东西]({{ '/assets/img/posts/muse-security-architecture/fig13-who-can-see-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 上线时的答案是：能，但受内部政策约束。原文写明，Secure VM “does not prevent Meta from accessing data when necessary to support, secure or operate the service”。好比房东手里有备用钥匙，承诺“没事不进来”。
 

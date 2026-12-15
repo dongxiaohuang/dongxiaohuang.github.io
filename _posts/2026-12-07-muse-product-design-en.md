@@ -39,7 +39,8 @@ But an assistant that can really get things done, and that speaks up on its own,
 
 Give the same sentence, "keep an eye on things for me this week", to four kinds of AI, with one typical example in each square. In the top row, it moves only when Xiaolin speaks; in the bottom row, it moves on its own. The left column only talks; the right column acts:
 
-![Four kinds of AI assistant reacting to the same request: chatbot, turn-by-turn agent, proactive briefing and Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants.png' | relative_url }})
+![Four kinds of AI assistant reacting to the same request: chatbot, turn-by-turn agent, proactive briefing and Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants.svg' | relative_url }}){: .fig-light loading="lazy"}![Four kinds of AI assistant reacting to the same request: chatbot, turn-by-turn agent, proactive briefing and Muse]({{ '/assets/img/posts/muse-product-design/fig01-four-assistants-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **Chatbot (e.g. ChatGPT): one reply, then it waits.** It gives you five time-management tips, and you still have to do the work.
 - **Turn-by-turn agent (e.g. Manus): one task, then it waits.** It can act, but if you don't send the next message, it stops there.
@@ -52,7 +53,8 @@ The example in each square is my own classification, based on how each product i
 
 Anyone who has had a personal assistant knows that a good assistant has their own desk and computer, and all you need is a phone: to hand over tasks, check progress and sign off. Muse is split the same way:
 
-![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy.png' | relative_url }})
+![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy.svg' | relative_url }}){: .fig-light loading="lazy"}![On the left, Muse's own computer with a file system, terminal and browser; on the right, the screens on Xiaolin's phone]({{ '/assets/img/posts/muse-product-design/fig02-anatomy-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **On the left is Muse's own computer:** it has a file system and a terminal, so it can write code and build tools for the task at hand; and a full browser, so it can search, browse websites, fill in forms, and complete bookings and purchases ([source](https://muse.ai/blog/how-we-designed-muse)). It can produce documents, PDFs and web pages.
 - **It is always working:** once you set a goal or a task, it keeps going and follows up, both on schedule and when something relevant happens. All of this runs alongside whatever you mention in passing in the conversation.
@@ -68,7 +70,8 @@ Most AI apps give you exactly this: an empty box, which assumes you already know
 
 So Muse is designed to keep thinking about "what can I do for you". It generates ideas from your goals, your habits and what it has learned in conversation:
 
-![Muse generates ideas from goals, habits and conversation]({{ '/assets/img/posts/muse-product-design/fig03-ideas.png' | relative_url }})
+![Muse generates ideas from goals, habits and conversation]({{ '/assets/img/posts/muse-product-design/fig03-ideas.svg' | relative_url }}){: .fig-light loading="lazy"}![Muse generates ideas from goals, habits and conversation]({{ '/assets/img/posts/muse-product-design/fig03-ideas-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 The ideas show up in three ways: small tips in the first few days; suggestions in the **Ideas** tab; and, once it knows your goals, new ideas or changes to existing plans that it proposes on its own, based on what it observes and what you talk about.
 
@@ -80,7 +83,8 @@ On Tuesday morning, before walking into a meeting, Xiaolin sends three messages 
 
 Many chat AIs work one question at a time: you can only say the next thing after it answers the last one, so you have to stay at the chat box. Muse doesn't work that way:
 
-![Three requests in one long conversation, handled in parallel in the background, plus a side chat about moving house]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation.png' | relative_url }})
+![Three requests in one long conversation, handled in parallel in the background, plus a side chat about moving house]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation.svg' | relative_url }}){: .fig-light loading="lazy"}![Three requests in one long conversation, handled in parallel in the background, plus a side chat about moving house]({{ '/assets/img/posts/muse-product-design/fig04-one-conversation-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Muse has **one long conversation**, like chatting with a real person. You can interrupt it, or drop several things at once without waiting for it to finish replying. It works on multiple tasks in the background at the same time, and keeps going when the app is closed. Its memory carries across conversations and holds a lot of context ([source](https://muse.ai/blog/how-we-designed-muse)).
 
@@ -94,7 +98,8 @@ On Wednesday afternoon, Xiaolin's phone lights up. Muse says: client A's payment
 
 An AI that messages you on its own can easily turn into spam. The original post is blunt about it: since Muse can message you without being prompted, the bar for sending a message has to be high, and every message has to be genuinely helpful and worth the interruption ([source](https://muse.ai/blog/how-we-designed-muse)).
 
-![Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive.png' | relative_url }})
+![Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive.svg' | relative_url }}){: .fig-light loading="lazy"}![Of five things finished in the background, only one is worth notifying Xiaolin about; the rest go to the activity log]({{ '/assets/img/posts/muse-product-design/fig05-proactive-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 When background work is done, Muse first judges whether the result is worth showing you, and notifies you only when there is something genuinely new or a decision you need to make. The other four things from that day, Xiaolin would only see in the activity log.
 
@@ -102,7 +107,8 @@ The original post reckons the default level is right for most people. You can al
 
 Speaking up first also forced a small decision. When the message arrives, Xiaolin replies three times in a row: "OK", "and book Saturday's dinner while you're at it", "what about the contract?"
 
-![A flat transcript compared with chat bubbles]({{ '/assets/img/posts/muse-product-design/fig06-bubbles.png' | relative_url }})
+![A flat transcript compared with chat bubbles]({{ '/assets/img/posts/muse-product-design/fig06-bubbles.svg' | relative_url }}){: .fig-light loading="lazy"}![A flat transcript compared with chat bubbles]({{ '/assets/img/posts/muse-product-design/fig06-bubbles-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Once messages no longer go back and forth in turns, and users love to send several in a row (the author jokes, "like me"), a flat, unbroken transcript becomes unreadable. So Muse uses **chat bubbles**: they mark where one thought ends and the next begins.
 
@@ -114,7 +120,8 @@ Xiaolin is in meetings all Thursday. Muse is busy in the background all day, and
 
 The original post puts it this way: "You can't trust what you can't see." Being able to do several things in the background at once is great, but it also made the team worry: what exactly is it doing? So they added more and more transparency to the interface ([source](https://muse.ai/blog/how-we-designed-muse)):
 
-![Avatar status, activity log, permissions and an editable Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency.png' | relative_url }})
+![Avatar status, activity log, permissions and an editable Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency.svg' | relative_url }}){: .fig-light loading="lazy"}![Avatar status, activity log, permissions and an editable Memory]({{ '/assets/img/posts/muse-product-design/fig07-transparency-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **A line of text under the avatar:** shows a snippet of what it is working on right now.
 - **Tap the avatar:** see the full activity log, and the permissions you have approved.
@@ -130,7 +137,8 @@ On Friday, Xiaolin says: "Help me save ¥30,000 by March." This isn't something 
 
 The original post says the team themselves started giving the agent several long-running tasks, mostly tied to goals they wanted to reach. A single activity tab was no longer enough; they needed to see at a glance everything Muse was following up on, and how it planned to get there ([source](https://muse.ai/blog/how-we-designed-muse)).
 
-![The Goals tab: a goal broken into actionable steps]({{ '/assets/img/posts/muse-product-design/fig08-goals.png' | relative_url }})
+![The Goals tab: a goal broken into actionable steps]({{ '/assets/img/posts/muse-product-design/fig08-goals.svg' | relative_url }}){: .fig-light loading="lazy"}![The Goals tab: a goal broken into actionable steps]({{ '/assets/img/posts/muse-product-design/fig08-goals-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Muse is good at breaking a goal down into a plan it can carry out. The **Goals** tab keeps track of all of it. You can work with it there directly, or talk about these tasks in the chat. The amounts and steps in the figure are illustrative.
 
@@ -142,7 +150,8 @@ On Saturday, Xiaolin asks: "Where did all my money go this month?"
 
 If the answer were a block of text, it would be long. The original post's example: if you ask someone to plan a trip, you don't want a 2,000-word reply, you want an itinerary; to track spending over time, you might want a live dashboard rather than a message every day ([source](https://muse.ai/blog/how-we-designed-muse)).
 
-![A long block of text compared with a spending dashboard artifact]({{ '/assets/img/posts/muse-product-design/fig09-artifacts.png' | relative_url }})
+![A long block of text compared with a spending dashboard artifact]({{ '/assets/img/posts/muse-product-design/fig09-artifacts.svg' | relative_url }}){: .fig-light loading="lazy"}![A long block of text compared with a spending dashboard artifact]({{ '/assets/img/posts/muse-product-design/fig09-artifacts-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Muse can make rich, interactive outputs that it sends you in the chat, and that can also exist on their own outside the chat. They're called **Artifacts**. The examples in the original post include a spending tracker, an interactive study guide, and a dashboard for finding sleep patterns. The team thinks people will increasingly want interfaces made for them, rather than the block of text a chat gives you today.
 
@@ -169,7 +178,8 @@ There are two bad ways to handle this. Ask at every step, and Xiaolin will soon 
 
 Muse's default is to let ordinary web browsing through, and to stop and ask you when it reaches anything hard to undo ([source](https://muse.ai/blog/how-we-designed-muse)):
 
-![Browsing, comparing prices and filling in forms go straight through; a hard-to-undo action like paying a deposit brings up an approval card]({{ '/assets/img/posts/muse-product-design/fig10-irreversible.png' | relative_url }})
+![Browsing, comparing prices and filling in forms go straight through; a hard-to-undo action like paying a deposit brings up an approval card]({{ '/assets/img/posts/muse-product-design/fig10-irreversible.svg' | relative_url }}){: .fig-light loading="lazy"}![Browsing, comparing prices and filling in forms go straight through; a hard-to-undo action like paying a deposit brings up an approval card]({{ '/assets/img/posts/muse-product-design/fig10-irreversible-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 - **It comes to you only for key actions:** the original post's examples are writing emails and buying things. This is human-in-the-loop.
 - **Deterministic UI, not chat:** the original post says Muse can handle a lot in conversation, but in a few places conversation isn't enough, and the UI has to be deterministic with no room for negotiation: structured approval cards with a clear "accept / decline", and secure storage for your account passwords.
@@ -183,7 +193,8 @@ An assistant can compare prices and fill in forms for you, but before charging y
 
 After seven days, Muse's design reads as a chain: each time Muse gains an ability, Xiaolin gets a new problem, and the design gets a new answer.
 
-![The week in review: each day's new ability, the problem it brought, and the design that answers it]({{ '/assets/img/posts/muse-product-design/fig11-recap.png' | relative_url }})
+![The week in review: each day's new ability, the problem it brought, and the design that answers it]({{ '/assets/img/posts/muse-product-design/fig11-recap.svg' | relative_url }}){: .fig-light loading="lazy"}![The week in review: each day's new ability, the problem it brought, and the design that answers it]({{ '/assets/img/posts/muse-product-design/fig11-recap-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Notice that the right-hand column is almost entirely interface; none of it is "train the model to be smarter". The model makes it capable; the interface makes Xiaolin comfortable.
 
@@ -206,7 +217,8 @@ In the week before launch, she had her own Muse (Veda) handle her children's bac
 
 Buried in that pile of emails was the sign-up for her son's sports tryout, closing in 12 hours. She says herself that she would definitely have missed it.
 
-![Veda reminds the author, before she boards a plane, that tryout sign-up is about to close]({{ '/assets/img/posts/muse-product-design/fig12-tryout.png' | relative_url }})
+![Veda reminds the author, before she boards a plane, that tryout sign-up is about to close]({{ '/assets/img/posts/muse-product-design/fig12-tryout.svg' | relative_url }}){: .fig-light loading="lazy"}![Veda reminds the author, before she boards a plane, that tryout sign-up is about to close]({{ '/assets/img/posts/muse-product-design/fig12-tryout-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
+{: .post-fig}
 
 Veda messaged her before she boarded her flight. She called her husband, who submitted the form 4 hours before the deadline. She writes that without that reminder, her son would have missed the tryout.
 
