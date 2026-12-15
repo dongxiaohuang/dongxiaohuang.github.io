@@ -17,7 +17,7 @@ summary: "Agent 每一轮的开头都一样，模型凭什么说“这段我读�
 card_tags: ["AI Infra", "LLM 推理", "前缀缓存"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=2535455927"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=23ed2e0019"></script>
 
 打开 Agent 的请求日志，你会发现一件奇怪的事：**每一轮请求的开头几乎一模一样**——同一份系统提示词、同一份工具定义、一路累积下来的对话历史。模型每次都老老实实把它们从头读一遍（Prefill），账单也每次都按“新输入”收钱。
 

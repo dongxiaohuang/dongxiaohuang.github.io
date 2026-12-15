@@ -17,7 +17,7 @@ summary: "实测 UE 5.8.1 的 MCP 服务：握手、三个入口、830 个工具
 card_tags: ["Unreal Engine", "MCP", "Agent"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=2535455927"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=23ed2e0019"></script>
 
 **什么是 UE MCP。** Unreal MCP 是运行在 Unreal Editor 进程内的 Model Context Protocol（MCP，模型上下文协议）服务。它把编辑器操作暴露成工具，让客户端可以查询和调用。
 

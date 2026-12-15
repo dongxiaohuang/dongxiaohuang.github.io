@@ -7,9 +7,17 @@ window.addEventListener("message", function (event) {
   if (!data || !(data.figH || data.figScroll)) return;
   document.querySelectorAll("iframe.figure-frame").forEach(function (frame) {
     if (frame.contentWindow !== event.source) return;
+    // Only the last height of a frame's burst is applied: on a resize vllm.html and batch-api.html report their own
+    // zoom's height and figure-fit.js its corrected one right after, and the first must not be drawn.
     if (data.figH) {
-      frame.style.height = data.figH + "px";
-      frame.classList.add("is-loaded");
+      var first = !frame._figH;
+      frame._figH = data.figH;
+      if (first)
+        requestAnimationFrame(function () {
+          frame.style.height = frame._figH + "px";
+          frame._figH = 0;
+          frame.classList.add("is-loaded");
+        });
     }
     if (data.figScroll) frame.scrollIntoView({ behavior: "smooth" });
   });
