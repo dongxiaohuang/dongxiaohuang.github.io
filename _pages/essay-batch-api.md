@@ -1,4 +1,7 @@
 ---
+lang: zh
+alternate: /en/batch-api/
+sitemap: false
 layout: default
 title: "图解 Batch API"
 permalink: /zh/batch-api/

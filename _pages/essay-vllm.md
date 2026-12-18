@@ -1,4 +1,7 @@
 ---
+lang: zh
+alternate: /en/vllm/
+sitemap: false
 layout: default
 title: "图解 vLLM"
 permalink: /zh/vllm/

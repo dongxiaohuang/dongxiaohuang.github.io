@@ -1,0 +1,42 @@
+# Dongxiao Huang
+
+> Dongxiao Huang （黄东晓） is a Senior Staff Researcher at Tencent IEG Global in London, working on Unreal Engine and AI for game development in the AI Accelerator team. He previously led DataBrain, the AI agent platform for game publishing. MSc Computing Science with Distinction, Imperial College London. He writes illustrated, bilingual (English/Chinese) explainers on LLM inference and personal AI agents.
+
+## Key pages
+
+- [Home](https://dongxiaohuang.com/): About Dongxiao Huang (English)
+- [中文主页](https://dongxiaohuang.com/zh/): 关于黄东晓（中文）
+- [CV](https://dongxiaohuang.com/cv/): Career, education, awards
+- [Research](https://dongxiaohuang.com/publications/): Papers and patents
+- [Blog](https://dongxiaohuang.com/blog/): Illustrated essays (English)
+- [博客](https://dongxiaohuang.com/zh/blog/): 图解文章（中文）
+
+## Illustrated essays: LLM inference
+
+- [The Illustrated KV Cache](https://dongxiaohuang.com/en/kv-cache/): Why output tokens cost more than input, and why a cache hit is cheap, starting from the K and V in self-attention.
+- [图解 KV Cache](https://dongxiaohuang.com/zh/kv-cache/): 输出为什么比输入贵，缓存命中为什么便宜，从自注意力里的 K 和 V 讲起。
+- [The Illustrated Prefix Caching](https://dongxiaohuang.com/en/prefix-caching/): How the model knows it has read a shared beginning already, and which habits break the cache.
+- [图解 Prefix Caching（前缀缓存）](https://dongxiaohuang.com/zh/prefix-caching/): Agent 每一轮的开头都一样，模型凭什么说“这段我读过了”。
+- [The Illustrated vLLM](https://dongxiaohuang.com/en/vllm/): What fills GPU memory, and how PagedAttention manages the KV cache like an OS manages RAM.
+- [图解 vLLM](https://dongxiaohuang.com/zh/vllm/): 显存被什么占满，PagedAttention 怎样像操作系统管内存一样管 KV Cache。
+- [The Illustrated Batch API](https://dongxiaohuang.com/en/batch-api/): Why batch is half price: you let the provider pick the time.
+- [图解 Batch API](https://dongxiaohuang.com/zh/batch-api/): 批处理为什么是半价：你让服务商挑时间算。
+
+## Illustrated essays: AI agents and game development
+
+- [The Illustrated Unreal Engine MCP](https://dongxiaohuang.com/en/unreal-engine-mcp/): Hands-on with the MCP server in UE 5.8.1: handshake, entry points, 830 tools.
+- [图解 Unreal Engine MCP](https://dongxiaohuang.com/zh/unreal-engine-mcp/): 实测 UE 5.8.1 的 MCP 服务：握手、三个入口、830 个工具。
+- [A Visual Guide to Muse Product Design](https://dongxiaohuang.com/en/muse-product-design/): Meta's personal agent Muse through one user's first week.
+- [图解 Muse 产品设计](https://dongxiaohuang.com/zh/muse-product-design/): 用小林的一周拆解 Meta 的 personal agent Muse。
+- [A Visual Guide to Muse Security Architecture](https://dongxiaohuang.com/en/muse-security-architecture/): Surrogate tokens, the Sentinel guard, and agent security boundaries.
+- [图解 Muse 安全架构](https://dongxiaohuang.com/zh/muse-security-architecture/): 替身 token、门口的保安 Sentinel 和 Agent 安全边界。
+- [A Visual Guide to Skydive](https://dongxiaohuang.com/en/skydive/): OpenAI's Skydive computer-use agent, taken apart over one afternoon.
+- [图解 Skydive](https://dongxiaohuang.com/zh/skydive/): 拆解 OpenAI 的 Skydive：让 AI 睁着眼操作电脑。
+
+## Profiles
+
+- [GitHub](https://github.com/dongxiaohuang)
+- [LinkedIn](https://www.linkedin.com/in/dongxiao-huang-b2b835151)
+- [Google Scholar](https://scholar.google.com/citations?user=psALtkgAAAAJ)
+- [ORCID](https://orcid.org/0009-0002-8673-6504)
+- [知乎](https://www.zhihu.com/people/sergio-89/posts)

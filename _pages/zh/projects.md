@@ -1,4 +1,6 @@
 ---
+lang: zh
+alternate: /projects/
 layout: page
 title: 项目
 permalink: /zh/projects/

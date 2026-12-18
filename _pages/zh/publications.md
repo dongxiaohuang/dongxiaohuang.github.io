@@ -1,4 +1,6 @@
 ---
+lang: zh
+alternate: /publications/
 layout: page
 permalink: /zh/publications/
 title: 研究

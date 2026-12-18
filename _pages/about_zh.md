@@ -1,4 +1,7 @@
 ---
+lang: zh
+alternate: /
+description: "黄东晓（Dongxiao Huang），腾讯 IEG Global（伦敦）Senior Staff Researcher，在做 Unreal Engine + AI 的游戏研发提效。之前负责游戏发行 AI agent 平台 DataBrain。帝国理工学院计算科学硕士。"
 layout: about
 title: 中文
 permalink: /zh/

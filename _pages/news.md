@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/news/
 layout: page
 title: news
 permalink: /news/

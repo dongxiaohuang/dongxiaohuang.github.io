@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/blog/
 layout: page
 title: Blog
 permalink: /blog/

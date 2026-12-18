@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/
 layout: about
 title: About
 permalink: /

@@ -1,4 +1,7 @@
 ---
+lang: zh
+alternate: /en/kv-cache/
+sitemap: false
 layout: default
 title: "图解 KV Cache"
 permalink: /zh/kv-cache/

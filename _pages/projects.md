@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/projects/
 layout: page
 title: Projects
 permalink: /projects/

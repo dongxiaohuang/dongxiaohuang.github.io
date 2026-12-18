@@ -1,4 +1,6 @@
 ---
+lang: zh
+alternate: /blog/
 layout: page
 title: 博客
 permalink: /zh/blog/

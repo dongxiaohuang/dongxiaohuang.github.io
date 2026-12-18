@@ -1,4 +1,7 @@
 ---
+lang: en
+alternate: /zh/prefix-caching/
+sitemap: false
 layout: default
 title: "The Illustrated Prefix Caching"
 permalink: /en/prefix-caching/

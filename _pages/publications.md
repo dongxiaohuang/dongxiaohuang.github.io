@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/publications/
 layout: page
 permalink: /publications/
 title: Research
