@@ -1,4 +1,7 @@
 ---
+lang: en
+alternate: /zh/batch-api/
+sitemap: false
 layout: default
 title: "The Illustrated Batch API"
 permalink: /en/batch-api/
