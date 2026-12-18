@@ -1,4 +1,7 @@
 ---
+lang: zh
+alternate: /en/prefix-caching/
+sitemap: false
 layout: default
 title: "图解 Prefix Caching（前缀缓存）"
 permalink: /zh/prefix-caching/
