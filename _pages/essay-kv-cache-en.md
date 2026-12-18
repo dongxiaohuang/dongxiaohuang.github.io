@@ -1,4 +1,7 @@
 ---
+lang: en
+alternate: /zh/kv-cache/
+sitemap: false
 layout: default
 title: "The Illustrated KV Cache"
 permalink: /en/kv-cache/
