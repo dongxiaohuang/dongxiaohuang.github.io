@@ -3,6 +3,8 @@
 //   cover.png       1200px wide, light figure cropped to its content plus a small margin, on white (blog list, light)
 //   cover-dark.png  same crop of the dark figure, on transparent (blog list, dark)
 //   og.png          1200x630, light figure on white (og:image / twitter:image; crawlers don't render SVG)
+// A cover with a `zh` entry also gets cover-zh.png, cover-zh-dark.png and og-zh.png from its Chinese figure,
+// which the /zh/ post and the Chinese blog list use.
 // Covers keep the figure's own aspect ratio so it fills the list card; og.png keeps the fixed social size.
 // _plugins/cover_variants.rb picks up cover-dark.png and og.png automatically.
 //
@@ -27,15 +29,34 @@ const ROOT = path.resolve(__dirname, "..");
 // themed by figure-theme.js; dropBottom trims trailing caption lines (CSS px).
 // page: a standalone cover page under assets/figures/, captured around the children of `el` (its background
 // is part of the design, so the crop is by layout box rather than by drawn pixels) and themed by figure-theme.js.
+// zh: fields that replace the above for the Chinese variant; `translate` runs figure-zh.js on an essay figure.
 const COVERS = [
-  { name: "skydive", dir: "assets/img/posts/skydive", svg: "fig02-anatomy-en" },
-  { name: "muse-product-design", dir: "assets/img/posts/muse-product-design", svg: "fig01-four-assistants" },
-  { name: "muse-security-architecture", dir: "assets/img/posts/muse-security-architecture", svg: "fig01-four-boundaries" },
-  { name: "kv-cache", dir: "assets/img/essays/kv-cache", figure: "kv-cache.en", fig: "bill" },
-  { name: "vllm", dir: "assets/img/essays/vllm", figure: "vllm.en", fig: "vlarrive", dropBottom: 90 },
-  { name: "prefix-caching", dir: "assets/img/essays/prefix-caching", figure: "prefix-caching.en", fig: "pxwaste" },
-  { name: "batch-api", dir: "assets/img/essays/batch-api", figure: "batch-api.en", fig: "price" },
-  { name: "unreal-engine-mcp", dir: "assets/img/posts/unreal-engine-mcp", page: "unreal-engine-mcp-cover", el: "#fig-cover", background: "#fbfaf6" },
+  { name: "skydive", dir: "assets/img/posts/skydive", svg: "fig02-anatomy-en", zh: { svg: "fig02-anatomy-zh" } },
+  { name: "muse-product-design", dir: "assets/img/posts/muse-product-design", svg: "fig01-four-assistants", zh: { svg: "fig01-four-assistants-zh" } },
+  {
+    name: "muse-security-architecture",
+    dir: "assets/img/posts/muse-security-architecture",
+    svg: "fig01-four-boundaries",
+    zh: { svg: "fig01-four-boundaries-zh" },
+  },
+  { name: "kv-cache", dir: "assets/img/essays/kv-cache", figure: "kv-cache.en", fig: "bill", zh: { figure: "kv-cache", translate: true } },
+  { name: "vllm", dir: "assets/img/essays/vllm", figure: "vllm.en", fig: "vlarrive", dropBottom: 90, zh: { figure: "vllm", translate: true } },
+  {
+    name: "prefix-caching",
+    dir: "assets/img/essays/prefix-caching",
+    figure: "prefix-caching.en",
+    fig: "pxwaste",
+    zh: { figure: "prefix-caching", translate: true },
+  },
+  { name: "batch-api", dir: "assets/img/essays/batch-api", figure: "batch-api.en", fig: "price", zh: { figure: "batch-api", translate: true } },
+  {
+    name: "unreal-engine-mcp",
+    dir: "assets/img/posts/unreal-engine-mcp",
+    page: "unreal-engine-mcp-cover",
+    el: "#fig-cover",
+    background: "#fbfaf6",
+    zh: { page: "unreal-engine-mcp-cover.zh" },
+  },
 ];
 
 async function pageShot(page, cover, theme, crop) {
@@ -74,6 +95,10 @@ async function pageShot(page, cover, theme, crop) {
 async function figureShot(page, cover, theme) {
   await page.goto(`${BASE}/assets/figures/${cover.figure}.html#only-${cover.fig}`, { waitUntil: "load" });
   await page.waitForTimeout(400);
+  if (cover.translate) {
+    await page.addScriptTag({ url: `${BASE}/assets/js/figure-zh.js` });
+    await page.waitForTimeout(200);
+  }
   await page.evaluate(() => window.renderFinal && window.renderFinal());
   await page.addStyleTag({ content: "html, body, body.only { background: transparent !important; }" });
   if (theme === "dark") {
@@ -184,10 +209,12 @@ async function fit(browser, src, { background, pad }) {
 (async () => {
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });
 
-  for (const cover of COVERS) {
+  const variants = COVERS.flatMap((cover) => [{ ...cover, suffix: "" }, ...(cover.zh ? [{ ...cover, ...cover.zh, suffix: "-zh" }] : [])]);
+  for (const cover of variants) {
     if (ONLY.length && !ONLY.includes(cover.name)) continue;
     const dir = path.join(ROOT, cover.dir);
-    const write = (file, buf) => {
+    const write = (name, buf) => {
+      const file = name.replace(/(-dark)?\.png$/, `${cover.suffix}$&`);
       fs.writeFileSync(path.join(dir, file), buf);
       console.log(path.join(cover.dir, file));
     };

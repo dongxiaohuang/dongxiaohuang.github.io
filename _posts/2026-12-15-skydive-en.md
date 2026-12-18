@@ -2,7 +2,7 @@
 layout: post
 title: "A Visual Guide to Skydive"
 date: 2026-12-15 10:00:00 +0000
-description: "It's 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, Xiaolin hands the computer over to the AI. This time, Xiaolin rides shotgun."
+description: "It's 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, the user hands the computer over to the AI. This time, the user rides shotgun."
 tags: [agent, computer-use, personal-agent]
 categories: illustrations
 lang: en
@@ -17,7 +17,7 @@ summary: "One afternoon racing a poster deadline, used to take apart OpenAI's Sk
 card_tags: ["Skydive", "Computer Use", "OpenAI"]
 ---
 
-_It's 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, Xiaolin hands the computer over to the AI. This time, Xiaolin rides shotgun._
+_It's 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, the user hands the computer over to the AI. This time, the user rides shotgun._
 
 <details class="callout" markdown="1" open>
 <summary><strong>TLDR</strong></summary>
@@ -54,7 +54,7 @@ _Official film: Meet Skydive (2:20). Source: [OpenAI](https://openai.com/index/m
 
 </details>
 
-Xiaolin is a freelance designer. At 2 pm on a Monday, her client Lumen writes: the logo has changed, and they need the new poster by 5 pm today.
+Say the user is a freelance designer. At 2 pm on a Monday, her client Lumen writes: the logo has changed, and they need the new poster by 5 pm today.
 
 She has two other jobs on her desk. Swapping the logo, exporting, emailing, uploading to the client's portal: no step is hard, but every one of them has to be clicked through.
 
@@ -75,7 +75,7 @@ How long does the same computer task take three different "drivers"? OpenAI meas
 - **ChatGPT's existing computer use: 11 minutes.**
 - **Skydive: about 2 minutes.** Same model (GPT‑6.1 Terra), similar accuracy, over 5× faster ([source](https://openai.com/index/meet-skydive/#a-new-era-of-computing)).
 
-The model didn't change; all of the speed-up lives outside it. We'll follow Xiaolin through one afternoon to see where that speed comes from, and which brakes were added because of it.
+The model didn't change; all of the speed-up lives outside it. We'll follow the user through one afternoon to see where that speed comes from, and which brakes were added because of it.
 
 ## Who's in the car: driver, instructor, auto-brake {#anatomy}
 
@@ -85,7 +85,7 @@ First, meet the people in the car. Skydive lives in the ChatGPT desktop app for 
 {: .post-fig}
 
 - **The driver:** the GPT‑6.1 Terra model. It gets a continuous live video of the screen plus your voice, and decides the next move.
-- **The instructor:** Xiaolin. She gives instructions by voice or text, and can hit her own brake or grab the wheel at any moment.
+- **The instructor:** the user. She gives instructions by voice or text, and can hit her own brake or grab the wheel at any moment.
 - **The auto-brake:** real-time safety checks. Every word the driver is about to say and every action it is about to take passes through them first.
 - **Output on the screen:** besides mouse and keyboard actions, Skydive can draw an overlay on top of your screen to write text, draw, and circle things.
 
@@ -93,7 +93,7 @@ These three roles show up in every scene of the afternoon.
 
 ## 14:00: It starts before she finishes talking {#mid-sentence}
 
-At 2 pm sharp, Xiaolin clicks the new icon in the bottom-left corner of ChatGPT, right of her profile. After this first time it's even easier: the same icon in the Dock, or a keyboard shortcut.
+At 2 pm sharp, the user clicks the new icon in the bottom-left corner of ChatGPT, right of her profile. After this first time it's even easier: the same icon in the Dock, or a keyboard shortcut.
 
 <div class="post-fig-row">
   <figure>
@@ -133,7 +133,7 @@ Like a good driver: you've barely said "airport, take the expressway" and the tu
 
 ## 14:05: Why it's fast: its eyes stay open {#why-fast}
 
-In under a minute, the poster has the new logo. Xiaolin is surprised: every AI computer-use tool she's tried before paused at every step.
+In under a minute, the poster has the new logo. The user is surprised: every AI computer-use tool she's tried before paused at every step.
 
 That pause comes from the old design itself. Earlier computer use ran in a loop: the model asks for a screenshot, receives it, takes an action, then asks for a new screenshot to see what happened ([source](https://openai.com/index/meet-skydive/#how-we-built-this)):
 
@@ -180,7 +180,7 @@ The screenshot-loop driver closes its eyes after every glance. The live-video dr
 
 ## 14:20: "Teach me layer masks" {#overlay}
 
-With the logo done, Xiaolin wants to finally learn layer masks, a feature she has never quite figured out.
+With the logo done, the user wants to finally learn layer masks, a feature she has never quite figured out.
 
 A voice-only assistant can only _tell_: open the Layers panel, then find Add Mask… no, the icon at the bottom, next to… and you hunt around the screen while you listen.
 
@@ -195,7 +195,7 @@ The photo editor in the figure is illustrative. A driving instructor doesn't say
 
 ## 14:30: She wants to place the logo herself {#take-the-wheel}
 
-Xiaolin isn't happy with where the logo sits and wants to drag it herself. She puts her hand on the mouse and nudges it right.
+The user isn't happy with where the logo sits and wants to drag it herself. She puts her hand on the mouse and nudges it right.
 
 The worst case here is two pairs of hands on one wheel. Skydive's rule is simple:
 
@@ -210,7 +210,7 @@ That's the instructor's brake pedal in a driving-school car: however good the dr
 
 ## 14:45: It pauses a few seconds before emailing the client {#safety}
 
-Xiaolin says: "Send the new poster to the client." Skydive exports the PNG, opens Mail, and attaches the file. When it gets to "Send", it stops.
+The user says: "Send the new poster to the client." Skydive exports the PNG, opens Mail, and attaches the file. When it gets to "Send", it stops.
 
 A driver 17× faster than before, checked by safety systems running at the old pace, effectively has no brakes. So OpenAI redesigned the safety systems to keep up ([source](https://openai.com/index/meet-skydive/#a-faster-safety-stack-built-for-skydive)):
 
@@ -255,7 +255,7 @@ The announcement only says the safety systems were redesigned. The [Skydive appe
 
 ## 14:50: The poster is confidential. Is it being recorded? {#privacy}
 
-The email is out, and Xiaolin suddenly remembers: this poster is under NDA. Skydive has been "watching" her screen the whole time. Where did those frames go?
+The email is out, and the user suddenly remembers: this poster is under NDA. Skydive has been "watching" her screen the whole time. Where did those frames go?
 
 ![Screen images, video and microphone audio are never saved or used for training; text records may be kept only if a safety check flags a concern]({{ '/assets/img/posts/skydive/fig09-privacy-en.svg' | relative_url }}){: .fig-light loading="lazy"}![Screen images, video and microphone audio are never saved or used for training; text records may be kept only if a safety check flags a concern]({{ '/assets/img/posts/skydive/fig09-privacy-en-dark.svg' | relative_url }}){: .fig-dark loading="lazy"}
 {: .post-fig}
@@ -281,7 +281,7 @@ At a red light, the race driver stops just like the learner.
 
 ## The fuel tank: how long per week {#fuel}
 
-By a quarter past three, the job is done. Xiaolin wonders: at this rate, will her allowance last?
+By a quarter past three, the job is done. The user wonders: at this rate, will her allowance last?
 
 While Skydive is taking an action or listening, it draws from your existing ChatGPT and Codex usage limits. OpenAI lists how long you could use it if your whole allowance went to Skydive ([source](https://openai.com/index/meet-skydive/#how-skydive-works)):
 
@@ -304,7 +304,7 @@ Look at the two Pro 500 bars: the same allowance lasts 25 hours on Default but o
 
 Lay the afternoon end to end: speed is one layer, and every other layer exists because of it.
 
-| Time  | What Xiaolin ran into                 | Who handles it       | How                                                                    | Source section             |
+| Time  | What the user ran into                | Who handles it       | How                                                                    | Source section             |
 | ----- | ------------------------------------- | -------------------- | ---------------------------------------------------------------------- | -------------------------- |
 | 14:00 | Wants it to start before she finishes | The driver           | Listens while acting; often starts step 1 early                        | How Skydive works          |
 | 14:05 | The old loop paused every step        | The rebuilt pipeline | **Live video + audio tokens instead of a screenshot loop**             | How we built this          |
@@ -330,7 +330,7 @@ _Steve Way and Danny Kurtzman on Skydive (4 min). Source: [OpenAI](https://opena
 
 ## Conclusion {#closing}
 
-That afternoon, Xiaolin touched the controls only twice: once to move the logo, once to glance at the card before sending. Everything else, Skydive finished while she was still talking.
+That afternoon, the user touched the controls only twice: once to move the logo, once to glance at the card before sending. Everything else, Skydive finished while she was still talking.
 
 The whole design fits in one line: **let the AI drive with its eyes open, and keep the brake and the wheel within your reach.**
 
