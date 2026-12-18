@@ -1,4 +1,6 @@
 ---
+lang: en
+alternate: /zh/cv/
 layout: page
 permalink: /cv/
 title: CV
