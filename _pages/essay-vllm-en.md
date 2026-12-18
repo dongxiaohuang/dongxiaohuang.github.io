@@ -1,4 +1,7 @@
 ---
+lang: en
+alternate: /zh/vllm/
+sitemap: false
 layout: default
 title: "The Illustrated vLLM"
 permalink: /en/vllm/
