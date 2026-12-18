@@ -91,6 +91,14 @@ en_body_sha: pending
 
 文首放互链，中文稿写 `[English](/en/kv-cache/)`，英文稿写 `[中文](/zh/kv-cache/)`。permalink 用登记表里的，不要手写错 id。
 
+## 标题锚点与语言切换定位
+
+站点语言切换（EN / 中文）会保留阅读位置：`assets/js/lang-switch.js` 记录当前所在标题段落的序号和段内进度，译文页恢复到同一段同一位置；标题数量不一致时退化为整页滚动比例。新文章要保持这个效果：
+
+- 中英两稿标题数量、层级、顺序必须一一对应，不要只在一边加/删标题。
+- 每个 `##` / `###` 标题带显式锚点 `{#slug}`，两稿用同一个英文 slug（取英文标题的小写连字符形式），例如中文 `## 价格页上，输出比输入贵好几倍 {#on-the-pricing-page-output-costs-several-times-more-than-input}` 与英文同名锚点。这样带 `#slug` 的深链切换语言后也落到对应段落。
+- frontmatter 的 `alternate` 必须互指对方 permalink，语言切换靠它配对。
+
 ## 转换
 
 `dataviewjs` 块：
