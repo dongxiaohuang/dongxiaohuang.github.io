@@ -1,4 +1,6 @@
 ---
+lang: zh
+alternate: /cv/
 layout: page
 title: 简历
 permalink: /zh/cv/
