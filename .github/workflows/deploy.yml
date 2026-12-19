@@ -101,6 +101,9 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      # Prebuilt _site must skip GitHub Pages' Jekyll pass (same as bin/deploy).
+      - name: Add .nojekyll 📄
+        run: touch _site/.nojekyll
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
