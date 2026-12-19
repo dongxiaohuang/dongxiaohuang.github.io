@@ -90,7 +90,7 @@ essays:
       - Batch API
 
   - id: decision-model
-    live: false
+    live: true
     cover: assets/img/essays/decision-model/cover.png
     tags: ["AI Infra", "智能体", "Decision Model"]
     summary_zh: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"
