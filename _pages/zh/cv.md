@@ -12,7 +12,7 @@ nav: false
 
 <div class="cv">
 
-<p class="cv-lead">在腾讯 AI Accelerator 团队做 Unreal Engine + AI，给游戏研发提效。之前负责 DataBrain，腾讯全球游戏发行团队使用的数据与 AI agent 平台。在腾讯做了六年游戏数据和 AI。帝国理工学院 Computing Science 硕士。</p>
+<p class="cv-lead">在腾讯 AI Accelerator 团队做 Unreal Engine + AI，让游戏研发更快一些。之前负责 DataBrain，腾讯全球游戏发行团队使用的数据与 AI agent 平台。在腾讯做了六年游戏数据和 AI。帝国理工学院 Computing Science 硕士。</p>
 <p class="cv-contact"><a href="mailto:me@dongxiaohuang.com">me@dongxiaohuang.com</a><span class="sep">·</span>英国伦敦<span class="sep">·</span><a href="https://github.com/dongxiaohuang">GitHub</a><span class="sep">·</span><a href="https://www.linkedin.com/in/dongxiao-huang-b2b835151">LinkedIn</a></p>
 
 <h2 class="cv-section">工作经历</h2>
@@ -22,9 +22,9 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">Senior Staff Researcher</div>
       <div class="cv-org">腾讯 IEG Global</div>
-      <p>2026.08 起在 AI Accelerator 团队，尝试 Unreal Engine + AI，给游戏研发提效。</p>
+      <p>2026.08 起在 AI Accelerator 团队，尝试 Unreal Engine + AI，让游戏研发更快一些。</p>
       <p>2023 – 2026 继续负责 <a href="https://databrain-global.intlgame.com/">DataBrain</a>，全球发行团队每天使用的游戏数据平台，重心转向在其上构建 AI agent；负责 agent、情报与舆情算法。</p>
-      <p>打造知识库产品 <a href="https://gamewiki.intlgame.com/">GameWiki</a>，把组织经验转化为随问随答的 AI 专家。</p>
+      <p>做了游戏知识库 <a href="https://gamewiki.intlgame.com/">GameWiki</a>：问组织里的资料，直接拿答案。</p>
       <p>在腾讯内部担任 AI agent 开发导师。</p>
       <p class="cv-note">以 Senior Researcher 调往伦敦，2024.03 晋升 Staff Researcher，2025.08 晋升 Senior Staff Researcher。</p>
     </div>
@@ -34,7 +34,7 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">Senior Researcher（NLP）</div>
       <div class="cv-org">腾讯互动娱乐事业群</div>
-      <p>从 0 搭建海外游戏数据平台 <a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">DataBrain</a>，负责其中的 NLP 工作，这是我一直负责到 2026 年的 DataBrain 的第一阶段。参与腾讯内部预训练语言模型研发，是主要代码贡献者之一。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
+      <p>从 0 搭建海外游戏数据平台 <a href="{{ '/zh/projects/overseas-games-data/' | relative_url }}">DataBrain</a>，负责其中的 NLP。这条线我一直做到 2026 年。参与腾讯内部预训练语言模型研发，是主要代码贡献者之一。和清华大学合作的研究发表于 ECAI 2023、SEKE 2023、CCKS 2021 和期刊 <em>Electronics</em>。</p>
       <p class="cv-note">以 Researcher 入职，2022.03 晋升 Senior Researcher。</p>
     </div>
   </div>
@@ -63,7 +63,7 @@ nav: false
     <div class="cv-body">
       <div class="cv-title">Computing Science 硕士</div>
       <div class="cv-org">帝国理工学院</div>
-      <p class="cv-note">Distinction 毕业，帝国理工硕士最高等级。</p>
+      <p class="cv-note">Distinction 毕业。</p>
     </div>
   </div>
   <div class="cv-item">
@@ -103,14 +103,13 @@ nav: false
     <div class="cv-when">2025.06</div>
     <div class="cv-body">
       <div class="cv-title">2024 年度腾讯公司级优秀导师</div>
-      <p class="cv-note">腾讯每年对带新人导师的评优。</p>
     </div>
   </div>
   <div class="cv-item">
     <div class="cv-when">2024</div>
     <div class="cv-body">
       <div class="cv-title">腾讯卓越研发奖</div>
-      <p class="cv-note">团队奖：海外业务对 AI 应用的落地实践项目团队。</p>
+      <p class="cv-note">团队奖：海外业务 AI 应用项目团队。</p>
     </div>
   </div>
   <div class="cv-item">
@@ -124,7 +123,7 @@ nav: false
     <div class="cv-when">2024</div>
     <div class="cv-body">
       <div class="cv-title">腾讯微创新奖</div>
-      <p class="cv-note">团队奖：Level Infinite AI Translation，更懂游戏的 AI 翻译引擎。</p>
+      <p class="cv-note">团队奖：Level Infinite AI Translation，面向游戏的 AI 翻译。</p>
     </div>
   </div>
   <div class="cv-item">
@@ -152,14 +151,14 @@ nav: false
     <div class="cv-when">2023</div>
     <div class="cv-body">
       <div class="cv-title">腾讯可持续社会价值奖</div>
-      <p class="cv-note">团队奖：企鹅支教，科技向善助力教育普惠项目团队。</p>
+      <p class="cv-note">团队奖：企鹅支教项目团队。</p>
     </div>
   </div>
   <div class="cv-item">
     <div class="cv-when">2021</div>
     <div class="cv-body">
       <div class="cv-title">腾讯开源协同奖</div>
-      <p class="cv-note">表彰对 TencentNLP Oteam 的杰出贡献。</p>
+      <p class="cv-note">参与 TencentNLP Oteam。</p>
     </div>
   </div>
 </div>
@@ -176,7 +175,7 @@ nav: false
   <div class="cv-item">
     <div class="cv-when">2026.08<span>司内直播</span></div>
     <div class="cv-body">
-      <div class="cv-title">DataBrain Agent x WorkBuddy 专家能力：把游戏数据专家装进口袋</div>
+      <div class="cv-title">DataBrain Agent x WorkBuddy</div>
       <p class="cv-note">腾讯学堂，以 DataBrain 海外数据专家身份参与。</p>
     </div>
   </div>
@@ -197,7 +196,7 @@ nav: false
   <div class="cv-item">
     <div class="cv-when">2023.08<span>腾讯技术工程</span></div>
     <div class="cv-body">
-      <div class="cv-title"><a href="{{ '/zh/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter：革新数据分析的 AI 工具</a></div>
+      <div class="cv-title"><a href="{{ '/zh/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter</a></div>
       <p class="cv-note">视频号「腾讯程序员」和知乎同步直播，约 5600 人观看。</p>
     </div>
   </div>

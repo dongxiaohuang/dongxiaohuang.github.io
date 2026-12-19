@@ -48,7 +48,7 @@ DataBrain started in Shenzhen: I joined Tencent’s Interactive Entertainment Gr
   <a class="work-item" href="https://gamewiki.intlgame.com/">
     <div class="work-main">
       <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/gamewiki-mono.png' | relative_url }}" alt="" width="20" height="20">GameWiki</span>
-      <span class="work-desc">A games knowledge-base product that turns an organisation’s know-how into an AI expert you can ask at any time.</span>
+      <span class="work-desc">A games knowledge base: ask the organisation’s docs and get answers.</span>
     </div>
     <span class="work-meta">Tencent IEG Global</span>
   </a>

@@ -1,12 +1,12 @@
 ---
 lang: zh
 alternate: /
-description: "黄东晓（Dongxiao Huang），腾讯 IEG Global（伦敦）Senior Staff Researcher，在做 Unreal Engine + AI 的游戏研发提效。之前负责游戏发行 AI agent 平台 DataBrain。帝国理工学院计算科学硕士。"
+description: "黄东晓（Dongxiao Huang），腾讯 IEG Global（伦敦）Senior Staff Researcher，在做 Unreal Engine + AI，让游戏研发更快一些。之前负责游戏发行 AI agent 平台 DataBrain。帝国理工学院计算科学硕士。"
 layout: about
 title: 中文
 permalink: /zh/
 nav: false
-subtitle: 腾讯 IEG Global（伦敦）Senior Staff Researcher，在做 Unreal Engine + AI 的游戏研发提效。之前负责游戏发行 AI agent 平台 DataBrain。
+subtitle: 腾讯 IEG Global（伦敦）Senior Staff Researcher，在做 Unreal Engine + AI，让游戏研发更快一些。之前负责游戏发行 AI agent 平台 DataBrain。
 
 profile:
   align: right
@@ -27,7 +27,7 @@ latest_posts:
   enabled: false
 ---
 
-我是腾讯 IEG Global（伦敦）的 Senior Staff Researcher。2026 年 8 月起在 AI Accelerator 团队，尝试把 AI 用到 Unreal Engine 里，给游戏研发提效。
+我是腾讯 IEG Global（伦敦）的 Senior Staff Researcher。2026 年 8 月起在 AI Accelerator 团队，尝试把 AI 用到 Unreal Engine 里，让游戏研发更快一些。
 
 在这之前我负责 [DataBrain](https://databrain-global.intlgame.com/)，腾讯全球游戏发行团队每天用来查游戏数据的平台，负责其中的 agent、情报与舆情算法。我在 DataBrain 上构建的 AI agent 让大家用自然语言提问，直接拿到图表、数据来源和自动生成的看板。我也在腾讯内部担任 AI agent 开发导师。
 
@@ -46,7 +46,7 @@ DataBrain 起步于深圳：2020 年我加入腾讯互动娱乐事业群，用�
   <a class="work-item" href="https://gamewiki.intlgame.com/">
     <div class="work-main">
       <span class="work-title"><img class="work-logo" src="{{ '/assets/img/logos/gamewiki-mono.png' | relative_url }}" alt="" width="20" height="20">GameWiki</span>
-      <span class="work-desc">游戏知识库产品，把组织经验转化为随问随答的 AI 专家。</span>
+      <span class="work-desc">游戏知识库：问组织里的资料，直接拿答案。</span>
     </div>
     <span class="work-meta">腾讯 IEG Global</span>
   </a>
