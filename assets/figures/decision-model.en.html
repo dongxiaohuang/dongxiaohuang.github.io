@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Illustrated Decision Model</title><style>*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#222;font-size:18px;line-height:1.5;background:#fff}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 80px}
+header.site{padding:28px 0 18px;border-bottom:1px solid #e6e6e6}
+header .t{font-size:30px;font-weight:300;color:#333}header .s{font-size:16px;color:#666}
+h1{font-size:28px;font-weight:700;margin:64px 0 22px;color:#222}
+h2{font-size:24px;font-weight:700;margin:58px 0 18px;color:#222}
+p{margin:0 0 17px}
+.meta{font-size:14px;color:#666;margin:7px 0}
+.upd{margin:30px 0 30px;padding-left:14px;border-left:4px solid #ddd;font-size:16px;color:#444}
+a{color:#4183c4;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+code{font-family:"Bitstream Vera Sans Mono",Courier,monospace;color:#c7254e;background:#f9f2f4;padding:2px 4px;border-radius:4px;font-size:.88em}
+ul,ol{margin:0 0 17px;padding-left:26px}li{margin:6px 0}
+table{border-collapse:collapse;margin:22px auto;font-size:15px}th,td{border:1px solid #ddd;padding:7px 12px;text-align:left}th{background:#f7f7f7}
+.fig{margin:30px auto 4px;padding:14px 0 4px;text-align:center;position:relative}
+.fig.shot img{max-width:100%;border:1px solid #e3e3e3;border-radius:6px}
+.cap{font-size:14px;color:#999;text-align:center;margin:8px auto 30px;max-width:780px;line-height:1.45}
+.ctrl{font-size:13px;color:#aaa;margin-top:10px}.ctrl a{color:#6b7580}
+/* shared figure parts */
+.flex{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.mid{align-items:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lab,.lab2{font-size:13px;color:#888;margin:6px 0}
+.vec{display:inline-flex;border:1px solid #666;vertical-align:middle}
+.vec i{display:block;border-right:1px solid #666}.vec i:last-child{border-right:0}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:38px;padding:0 10px;border:2px solid #6a6a6a;border-radius:8px;margin:3px;font-size:17px;background:#fff;transition:background .3s}
+.tok{font-weight:700;font-size:18px;margin-top:4px}.tok.x{color:#6cc04a}
+.lx{color:#6cc04a}.big{font-size:20px}
+.tag.price{font-size:13px;background:#f4f4f4;border-radius:10px;padding:2px 10px;color:#555}
+.blackbox{background:#3a3a46;color:#fff;border-radius:14px;padding:22px 26px;font-size:17px;line-height:1.3}.blackbox.small{padding:12px 16px;font-size:14px}.blackbox small{color:#bbb}
+.ar{display:block;margin:0 auto}
+.bx{border:2.5px solid #4a4a58;border-radius:12px;padding:9px 20px;font-size:14px;color:#444;font-weight:600;line-height:1.3;min-width:150px}
+.bx small{font-weight:400;color:#888}.bx.sa{background:#fcefdf}.bx.ff{background:#e6eefb}.bx.wide{width:100%}
+.dec{border:2.5px solid #eba7c6;border-radius:16px;padding:16px 16px 8px;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff}
+.dtag{position:absolute;top:-10px;left:14px;background:#fff;padding:0 6px;font-size:11px;letter-spacing:.6px;color:#e393b8}
+.dec.stack{gap:8px}.mini{border:2px solid #eba7c6;border-radius:10px;padding:6px 18px;font-size:13px;color:#777;background:#fdf1f6}
+/* paths */
+.paths{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:560px;margin:0 auto}
+.prow{display:flex;gap:16px;justify-content:center;width:100%}.prow>div{flex:1;display:flex;flex-direction:column;align-items:center}
+.pc{align-items:center}
+/* qkv + attention grids */
+.qgrid,.agrid{display:grid;grid-template-columns:130px repeat(3,150px) 90px;gap:10px 8px;align-items:center;justify-content:center;margin:0 auto;text-align:center}
+.rl{color:#666;font-size:15px;font-weight:600;text-align:right;padding-right:10px}
+.cc{display:flex;align-items:center;justify-content:center;gap:4px;min-height:34px;font-size:14px}
+.cc.ghost{color:#bbb;font-size:12px}.num{font-weight:700;font-size:16px;color:#555}.sm{font-size:12px;color:#888}
+.wm{display:grid;grid-template-columns:repeat(3,13px);gap:0;border:1px solid #bbb}.wm i{display:block;width:13px;height:13px;border:1px solid}
+.wcell{display:flex;align-items:center;gap:6px;justify-content:flex-start}
+.wb{height:6px;background:#dcbef2;border-radius:3px;margin-left:4px}
+.hid{opacity:0;visibility:hidden}
+.agrid>*{transition:opacity .6s}
+.anote{margin-top:16px;font-size:14px;color:#c0602a;font-weight:600;border:2px dashed #f0a04b;border-radius:10px;display:inline-block;padding:6px 14px;transition:opacity .6s}
+.agrid.hl .rl{}
+/* decoding */
+.drows{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.drow{display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .7s;flex-wrap:nowrap}
+.dlab{width:84px;font-size:14px;font-weight:700;color:#555;text-align:right;line-height:1.25}.dlab small{font-weight:400;color:#999}
+.dtoks{display:flex;gap:2px;min-width:340px;justify-content:flex-start}
+.dtok{display:flex;flex-direction:column;align-items:center;padding:4px 3px;border-radius:8px;border:2px solid transparent}
+.dtok .kv{display:flex;gap:3px;margin-top:2px}
+.dtok.cached{opacity:.55;border:2px dashed #bbb;background:#fafafa}.dtok:not(.cached){border-color:#f5d28a;background:#fffaf0}
+.ctag{font-size:11px;color:#999;margin-top:2px}.dtok:not(.cached) .ctag{color:#d08a1a}
+.mini2{padding:16px 12px 10px;font-size:13px;color:#777;min-width:96px;background:#fdf1f6}.mini2 .dtag{position:absolute}
+.cnt{font-size:13px;color:#888;min-width:140px;text-align:left}.cnt b{font-size:18px;color:#c0602a}
+.pulse .dtok:not(.cached){animation:pl 1s ease}@keyframes pl{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.drow{transition:opacity .7s}.tot{margin-top:18px;font-size:16px;font-weight:600;color:#555;transition:opacity .6s}.tot b{font-size:24px;color:#c0602a}
+/* timeline */
+.tl{max-width:760px;margin:0 auto;text-align:left}
+.lane{display:flex;align-items:center;gap:14px;margin:12px 0;transition:opacity .5s}
+.ln{width:70px;font-weight:700;color:#555;text-align:right;font-size:15px}
+.bar{border:2px solid #4a4a58;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.3;text-align:center;transition:opacity .5s}.bar small{color:#777;font-size:12px}
+.bar.pf{background:#e6eefb;width:300px}.bar.dc{background:#fcefdf;width:150px}
+.seq{display:flex;gap:10px}.axis{text-align:right;color:#aaa;font-size:13px;border-top:2px solid #ccc;margin-top:14px;padding-top:4px}
+/* memory */
+.mem{max-width:720px;margin:0 auto}.memlab{font-size:13px;color:#888;margin-bottom:4px;text-align:left}
+.membar{display:flex;height:48px;border:2.5px solid #4a4a58;border-radius:10px;overflow:hidden;background:#fafafa}
+.seg{display:flex;align-items:center;justify-content:center;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .2s}.seg.w{background:#e6e6ee}.seg.kv{background:linear-gradient(90deg,#fcc990 50%,#a9cbf3 50%);color:#333}.seg.kv.over{background:#f7b9b9}
+.meminfo{margin:10px 0;font-size:15px;color:#555;min-height:22px}
+.sls{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}.sl{font-size:14px;color:#555}.sl input{vertical-align:middle;margin-left:8px;width:170px}
+/* compress */
+.crow{display:flex;align-items:flex-end;gap:14px;margin:18px auto;max-width:900px;text-align:left;transition:opacity .5s}
+.cl{width:150px;font-size:14px;line-height:1.3;flex:none}.cl small{color:#888}
+.blocks{display:flex;gap:2px;align-items:flex-end;flex-wrap:nowrap}
+.kvb{display:flex;flex-direction:column;border:1px solid #666;border-radius:2px;overflow:hidden}.kvb i{flex:1;display:block}
+/* prefix */
+.prow2{display:flex;justify-content:center;flex-wrap:wrap;margin:2px 0}.pinfo{margin:14px 0 4px;font-size:15px;color:#555}.pinfo b{font-size:20px;color:#c0602a}
+/* bars */
+.mb{max-width:720px;margin:16px auto;text-align:left}.brow{display:flex;align-items:center;margin:4px 0;font-size:13px}.bl{width:118px;color:#777;flex:none}
+.brow i{display:block;height:18px;border:1px solid #888;border-radius:3px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}.brow em{font-style:normal;margin-left:8px;color:#555}
+@media(max-width:760px){.qgrid,.agrid{grid-template-columns:90px repeat(3,100px) 60px;font-size:12px}.drow{flex-wrap:wrap}}
+
+/* unified price chart */
+.pgrid{display:grid;grid-template-columns:214px 80px 80px 80px 1fr 1.15fr;gap:7px 10px;align-items:center;max-width:900px;margin:0 auto;text-align:left;font-size:14px}
+.ph{font-size:12px;color:#777;font-weight:600;line-height:1.25}.ph.wide{padding-left:2px}
+.dot{display:inline-block;width:10px;height:10px;border:1px solid #6a6a6a;margin-right:5px;vertical-align:-1px}
+.pn{color:#333;font-weight:600}.pn small{display:block;color:#999;font-size:11px;font-weight:400;line-height:1.1}
+.pcell{border:1px solid #6a6a6a;border-radius:6px;padding:3px 0;text-align:center;font-size:13px;color:#333}
+.pbar{display:flex;align-items:center;gap:8px}.pbar i{display:block;height:16px;border:1px solid #6a6a6a;border-radius:3px;width:0}.pbar b{font-size:13px;color:#555}
+.sep{margin-top:6px}
+.pn{display:flex;align-items:center;gap:9px}.vi{width:26px;height:26px;border-radius:6px;flex:none}
+.static .ctrl{display:none}
+.pgrid{padding:0 6px}
+
+.vcell{position:relative;display:inline-flex;vertical-align:middle}
+.vl{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:7px;font-size:14px;white-space:nowrap}
+.erow{display:flex;justify-content:center;gap:90px}.ecol{display:flex;flex-direction:column;align-items:center;gap:8px;width:120px}
+.static .fig{padding:28px 44px 28px}
+
+.nowrap{flex-wrap:nowrap}
+#fig-bill .chip{min-width:0;padding:0 8px;font-size:15px;height:34px}
+#fig-bill .blackbox{padding:18px 18px;font-size:16px;min-width:150px}
+#fig-decode0 .chip,#fig-decode1 .chip{min-width:0;padding:0 7px;height:32px;font-size:15px;margin:2px}
+.dtoks{min-width:350px}.dlab{width:104px}.cnt{min-width:110px}
+.bar.dc{width:205px}
+.cl{width:215px}
+
+/* prefill figure */
+.pfig{display:grid;grid-template-columns:370px 104px 300px;gap:0 8px;align-items:center;max-width:820px;margin:0 auto;text-align:center}
+.pfl{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pfbadge{align-self:flex-start;font-size:12px;letter-spacing:1px;font-weight:700;color:#fff;background:#6cc04a;border-radius:10px;padding:2px 12px;transition:background .3s}.pfbadge.d{background:#e8789f}
+.pfout{display:flex;gap:6px;min-height:44px;align-items:center}
+.pfdec{padding:20px 18px 12px;font-size:13px;color:#555;width:100%;transition:all .4s}.pfdec small{color:#999}.pfdec.hot{background:#fff6fa;box-shadow:0 0 0 4px #f7c9dc}
+.pfin{display:flex;gap:6px;justify-content:center;min-height:66px}
+.pfcol{display:flex;flex-direction:column;align-items:center;gap:2px;transition:opacity .4s}.pfcol.hot .chip{box-shadow:0 0 0 3px #f5d28a}
+.hide{opacity:0;visibility:hidden}
+.pfin .pfcol.hide{display:none}.pfout .chip{transition:opacity .4s}
+.pfmid{font-size:13px;color:#c0602a;font-weight:600;min-height:20px}
+.pfr{display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:left}
+.pfcache{border:2.5px solid #4a4a58;border-radius:12px;padding:10px;background:#fff}.pfcache .t{font-size:11px;color:#888;letter-spacing:.8px;margin-bottom:6px}
+.slots{display:flex;gap:5px}.slot{border:1.5px dashed #ccc;border-radius:8px;padding:4px;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#bbb;transition:all .4s}
+.slot .kvv{opacity:0;display:flex;gap:3px;transition:opacity .4s}.slot.full{border:1.5px solid #6a6a6a;color:#555;background:#fafafa}.slot.full .kvv{opacity:1}
+.slot.hot{box-shadow:0 0 0 3px #f5d28a}.slot.read{box-shadow:0 0 0 3px #a9cbf3}
+.pfmask{border:1.5px solid #ddd;border-radius:10px;padding:8px 10px;font-size:11px;color:#888;line-height:1.35;transition:opacity .4s;height:208px;overflow:hidden}
+.pfmask table{border-collapse:separate;border-spacing:3px;margin-top:5px}.pfmask td{width:34px;height:22px;text-align:center;font-size:11px;border-radius:4px}
+.pfmask td.l{width:auto;color:#555;background:none;text-align:right;padding-right:4px;font-size:11px}.pfmask td.y{background:#a9cbf3;color:#335}.pfmask td.n{background:#eee;color:#bbb}
+.pfcap{grid-column:1/4;margin-top:16px;font-size:14px;color:#555;height:44px}
+
+.kvg{display:inline-flex;flex-direction:column;align-items:center}.kvg small{font-size:10px;font-weight:700;line-height:1.1;margin-top:1px}
+.lg{display:inline-flex;align-items:center;gap:4px;margin-left:12px;font-size:11px;color:#666;letter-spacing:0;text-transform:none}
+.lg i{display:inline-block;width:10px;height:10px;border:1px solid #6a6a6a}
+.legend{margin:10px 0 0;font-size:12px;color:#666;text-align:center}
+.pfcache .t{display:flex;align-items:center}
+.slot .kvv{gap:4px}
+
+.ctrl a.pb{display:inline-block;min-width:84px;text-align:center}
+.pfig{min-height:330px}
+
+/* z -> next word figure */
+.lrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap}
+.lcol{display:flex;flex-direction:column;align-items:center;gap:6px}.lcap{font-size:11px;color:#888;line-height:1.25;max-width:150px}
+.lyr{padding:18px 14px 10px;gap:2px}.lyr .bx{min-width:150px;font-size:12px;padding:7px 12px}
+.lmh{min-width:120px;font-size:12px;padding:8px 12px}
+.lturn{color:#bbb;font-size:20px;margin:6px 0}
+.ltbl{display:grid;grid-template-columns:48px 36px 64px 150px;gap:3px 6px;align-items:center;text-align:left;font-size:12px}
+.lh{font-size:10px;color:#999;font-weight:600}.lw{text-align:right;color:#333}.ll{color:#888;text-align:right}.la{color:#c0602a;font-size:11px;font-weight:600}
+.lb{display:flex;align-items:center;gap:6px}.lb i{display:block;height:12px;border:1px solid #888;border-radius:2px}.lb em{font-style:normal;color:#555;font-size:11px}
+
+/* animated q/k/v figure */
+.qgrid2{display:grid;grid-template-columns:96px repeat(3,128px) 92px 170px;gap:10px 14px;align-items:center;justify-content:center;margin:0 auto;text-align:center}
+.qgrid2>*{transition:opacity .5s}
+.qnote{font-size:12px;font-weight:600;text-align:left;color:#555}
+.qnote[data-role=q]{color:#b0505a}.qnote[data-role=k],.qnote[data-role=v]{color:#2f8f4e}
+.qgrid2.final .cc[data-role=q],.qgrid2.final .rl[data-role=q]{opacity:.35}
+.qgrid2.final .cc[data-role=k],.qgrid2.final .cc[data-role=v]{outline:2px dashed #7fbf8f;outline-offset:2px;border-radius:4px}
+.qcap{margin-top:16px;font-size:14px;color:#555;height:44px}
+
+math{font-size:1.08em}math[display=block]{margin:12px 0}
+
+table td:nth-child(2),table th:nth-child(2){white-space:nowrap}
+
+.callout{margin:24px 0;padding:14px 18px 6px;background:#fff7ec;border-left:5px solid #f0a04b;border-radius:6px;font-size:16px}
+.callout .ct{font-weight:700;color:#c0602a;margin-bottom:6px}.callout p{margin:0 0 8px}.callout ul{margin:0 0 10px}
+
+/* decode figures: one shared column grid so every column lines up across rows */
+#fig-decode0 .drow,#fig-decode1 .drow{display:grid;grid-template-columns:96px 390px 30px 96px 30px 72px 88px;column-gap:3px;justify-content:center;align-items:center}
+#fig-decode0 .dtoks,#fig-decode1 .dtoks{display:grid;grid-template-columns:repeat(5,78px);gap:0;min-width:0;justify-content:start}
+#fig-decode0 .dtok,#fig-decode1 .dtok{width:78px;box-sizing:border-box;padding:4px 2px}
+#fig-decode0 .dlab,#fig-decode1 .dlab{width:auto;padding-right:8px;text-align:right}
+#fig-decode0 .mini2,#fig-decode1 .mini2{min-width:0;width:96px;box-sizing:border-box;padding:16px 4px 10px}
+#fig-decode0 .cnt,#fig-decode1 .cnt{min-width:0;width:88px}
+#fig-decode0 .span,#fig-decode1 .span{display:block}
+.dout{display:flex;justify-content:center}
+.static .fig{padding:28px 32px 28px}
+
+/* small DECODER tag so it no longer hides the top border of the box */
+.mini2 .dtag{font-size:10px;letter-spacing:.4px;left:12px;top:-8px;padding:0 4px;line-height:14px}
+.mini2{padding-top:18px}
+
+/* per-token price figure */
+.bill{display:flex;align-items:flex-start;justify-content:center;gap:12px}
+.bgrp{display:flex;flex-direction:column;align-items:center}
+.blab{font-size:12px;color:#888;margin-bottom:8px;height:16px}
+.brow2{display:flex;align-items:flex-start;gap:6px}
+.btc{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bbar{width:40px;align-self:center;border:1px solid #6a6a6a;border-radius:4px;display:flex;align-items:flex-start;justify-content:center;font-size:11px;font-weight:700;color:#444;padding-top:1px;box-sizing:border-box}
+.bcap{margin-top:12px;font-size:12px;color:#555;background:#f4f4f4;border-radius:10px;padding:2px 10px}
+.bmid{display:flex;align-items:center;gap:6px;margin-top:20px;align-self:flex-start}
+.bmid .blackbox{padding:14px 16px;font-size:14px;min-width:150px;margin-top:0}
+.bmid .ar{margin-top:0}
+#fig-bill .chip{min-width:0;padding:0 8px;font-size:15px;height:34px}
+
+.pxcap{margin:12px auto 0;min-height:44px;max-width:700px;font-size:15px;color:#555;line-height:1.45}
+.jev-frame{width:720px;max-width:100%;margin:0 auto;color:#202124;font-size:14px}
+.jev-frame svg text{font-family:inherit}
+.jev-title{font-size:16px;font-weight:600;line-height:1.25;margin:2px auto 16px;color:#202124}
+/* stat figures */
+.jev-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.jev-stat{padding:4px 18px 6px;border-left:1px solid #e8eaed;text-align:left}.jev-stat:first-child{border-left:0;padding-left:0}
+.jev-num{font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:1.1;color:#202124;font-variant-numeric:tabular-nums}
+.jev-lab{font-size:13px;color:#5f6368;line-height:1.4;margin-top:6px;min-height:36px}
+.jev-src{font-size:11.5px;color:#80868b;margin-top:8px;letter-spacing:.2px}
+/* controls */
+.jev-slider{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;font-size:13px;color:#5f6368}
+.jev-slider input{width:min(240px,42vw);accent-color:#1a73e8}
+.jev-value{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums;color:#202124;font-weight:600}
+.fig .pxcap{min-height:45px;color:#5f6368}
+.fig .ctrl a{color:#80868b}
+.jev-source{max-width:100%;height:auto}
+.static .fig[data-fig]{padding-inline:14px}
+/* playground */
+.jev-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;margin-bottom:12px}
+.jev-panel{display:flex;flex-direction:column;gap:8px;text-align:left}
+.jev-ph{font-size:11.5px;font-weight:600;letter-spacing:1px;color:#80868b}
+.jev-ta{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:14px;color:#202124;background:#fff;border:1.2px solid #bdc1c6;border-radius:8px;padding:8px}
+.jev-ta:focus{outline:none;border-color:#1a73e8}
+.jev-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jev-presets button{font:inherit;font-size:12px;line-height:1.3;color:#5f6368;background:#fff;border:1px solid #dadce0;border-radius:8px;padding:6px 8px;cursor:pointer;text-align:left}
+.jev-presets button:hover{border-color:#1a73e8;color:#1a73e8}
+.jev-tau{justify-content:flex-start;margin-top:2px;white-space:nowrap}
+.jev-grp{font-size:13px;font-weight:600;color:#202124;margin:6px 0 6px}.jev-grp:first-child{margin-top:0}
+.jev-stackw{position:relative;padding-top:2px}
+.jev-stack{display:flex;gap:2px;height:14px}.jev-stack i{display:block;border-radius:3px;min-width:3px}
+.jev-mark{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed #202124}
+.jev-mark u{position:absolute;top:-13px;left:-4px;text-decoration:none;font-size:11.5px;font-weight:600;color:#202124}
+.jev-cap{font-size:12px;color:#5f6368;margin-top:5px}
+.jev-act{border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;border:1.5px solid;color:#202124}
+.jev-auto{background:#e8f0fe;border-color:#1a73e8}.jev-review{background:#f1f3f4;border-color:#bdc1c6}
+.jev-note{font-size:11.5px;color:#80868b;text-align:right;margin-top:6px}
+.jev-frame svg text{font-family:Inter,"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif}
+.jev-title{display:none}
+.dm-codes{display:flex;flex-direction:column;gap:14px;width:720px;max-width:100%;margin:0 auto;text-align:left}
+.dm-ch{font-size:14px;font-weight:700;color:#000;margin-bottom:4px}
+.dm-code pre{margin:0;padding:12px 14px;background:#f3eee2;border:3px solid #000;font:12px/1.55 "Bitstream Vera Sans Mono",Menlo,monospace;color:#000;white-space:pre-wrap;word-break:break-all}
+.dm-d{background:#f0cc78;color:#000;font-weight:700;padding:0 2px}
+.dm-u{color:#666}
+.dm-note{font-size:12.5px;font-style:italic;color:#666;margin-top:10px;text-align:left;width:720px;max-width:100%;margin-left:auto;margin-right:auto}
+.dm-tab{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:12.5px}
+.dm-tab th,.dm-tab td{border:2px solid #000;padding:5px 8px;text-align:left;background:#fff;vertical-align:top;word-break:break-all}
+.dm-tab th{background:#f0cc78}
+.dm-tab code{background:none;color:#000;padding:0;font-size:11.5px}
+.dm-tab td:first-child{white-space:nowrap;word-break:normal}.dm-tab th{word-break:normal;white-space:nowrap}
+.dm-tab td:nth-child(3),.dm-tab td:nth-child(4),.dm-tab th{white-space:nowrap;word-break:normal}.dm-tab td:nth-child(2){word-break:break-all}.dm-tab td:nth-child(2) code{font-size:11px}
+.dm-tab{table-layout:auto;font-size:12px}.dm-tab th,.dm-tab td{padding:4px 6px}.dm-tab td:nth-child(2) code{font-size:10.5px}.dm-tab td:nth-child(3) code{font-size:10.5px}
+.dm-tab{table-layout:fixed;width:100%}.dm-tab th:nth-child(1){width:23%}.dm-tab th:nth-child(2){width:41%}.dm-tab th:nth-child(3){width:25%}.dm-tab th:nth-child(4){width:11%}
+.dm-tab td:nth-child(1){white-space:normal}.dm-tab td:nth-child(3){white-space:normal;word-break:break-all}
+.dm-tab code{white-space:normal;overflow-wrap:anywhere;word-break:break-all}.dm-tab td{overflow-wrap:anywhere}
+</style>
+<body><div class="wrap">
+<div class="fig" data-fig="where" id="fig-where"></div>
+<div class="fig" data-fig="req" id="fig-req"></div>
+<div class="fig" data-fig="price" id="fig-price"></div>
+<div class="fig" data-fig="latency" id="fig-latency"></div>
+<div class="fig" data-fig="score" id="fig-score"></div>
+<div class="fig" data-fig="usage" id="fig-usage"></div>
+<div class="fig" data-fig="modal" id="fig-modal"></div>
+<div class="fig" data-fig="passes" id="fig-passes"></div>
+<div class="fig" data-fig="readout" id="fig-readout"></div>
+<div class="fig" data-fig="vocab" id="fig-vocab"></div>
+<div class="fig" data-fig="pack" id="fig-pack"></div>
+<div class="fig" data-fig="mask" id="fig-mask"></div>
+<div class="fig" data-fig="cost" id="fig-cost"></div>
+</div><script>/* illustrated-explainer core: helpers + boot. Put your FIGS.<id> = (root)=>{...} functions between the two parts. */
+/* Figures in the visual language of "The Illustrated Transformer":
+   green = embedding x, purple = Query, orange = Key, blue = Value, pink = output z.
+   self-attention = peach box, feed-forward = light-blue box, decoder = pink outline. */
+const ROLE={x:'#b5e0a1',q:'#dcbef2',k:'#fcc990',v:'#a9cbf3',z:'#f6b2c8'};
+const TXT={x:'#6cc04a',q:'#b06fdc',k:'#f0a04b',v:'#5b9be0',z:'#e8789f'};
+const FIGS={};
+function el(tag,cls,html,st){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(st)Object.assign(e.style,st);return e}
+function vec(role,n=4,seed=1,sz=22){const v=el('span','vec');for(let i=0;i<n;i++){const c=el('i');c.style.background=ROLE[role];c.style.width=c.style.height=sz+'px';
+  c.style.boxShadow=`inset 0 0 0 60px rgba(255,255,255,${(0.42*Math.abs(Math.sin(seed*7.1+i*3.3))).toFixed(2)})`;v.appendChild(c)}return v}
+function chip(t,role,extra){const c=el('span','chip',t);c.style.background=ROLE[role]||'#fff';c.style.borderColor=role?'#6a6a6a':'#bbb';if(extra)Object.assign(c.style,extra);return c}
+const AV=(len=26)=>`<svg class="ar" width="12" height="${len}" viewBox="0 0 12 ${len}"><line x1="6" y1="${len}" x2="6" y2="7" stroke="#555" stroke-width="2"/><path d="M1 9 L6 0 L11 9 Z" fill="#555"/></svg>`;
+const AH=(len=34)=>`<svg class="ar" width="${len}" height="12" viewBox="0 0 ${len} 12"><line x1="0" y1="6" x2="${len-7}" y2="6" stroke="#555" stroke-width="2"/><path d="M${len-9} 1 L${len} 6 L${len-9} 11 Z" fill="#555"/></svg>`;
+const sub=(s)=>`<sub>${s}</sub>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const wrapOut=c=>{const d=el('div','dout');d.append(c);return d};
+function kvg(role,seed){const g=el('span','kvg');g.append(vec(role,2,seed,11),el('small','',role.toUpperCase()));g.lastChild.style.color=TXT[role];return g}
+function pauseBtn(r,ctrl){const a=el('a','pb','⏸ Pause');r._pa=a;a.onclick=()=>setPaused(r,!r._paused);ctrl.append(' · ',a)}
+function setPaused(r,v){r._paused=v;if(r._pa)r._pa.textContent=v?'▶ Resume':'⏸ Pause'}
+const unpause=r=>setPaused(r,false);
+async function psleep(r,ms){let t=0;while(t<ms){await sleep(50);if(!r._paused)t+=50}}
+
+
+/* stepper(r, N, render, caps, ms, fin): Replay / Pause / Prev / Next + fixed-height caption.
+   render(step) draws step 0..N-1; caps[step] is the caption. Resting state = step `fin` (default: last = final frame).
+   RULE: render(0) must already draw real content (first row / first diagram), never an empty scene:
+   play() shows step 0 immediately, so an empty step 0 is a blank first frame (scripts/check_first_frame.py catches it). */
+function stepper(r,N,render,caps,ms=1800,fin=N-1){
+  const cap=el('div','pxcap');const ctrl=el('div','ctrl');
+  const b1=el('a','','▶ Replay'),b2=el('a','','Next step'),b0=el('a','','Prev step');
+  ctrl.append(b1);pauseBtn(r,ctrl);ctrl.append(' · ',b0,' · ',b2);r.append(cap,ctrl);
+  let s=0,run=0;
+  const show=n=>{s=Math.max(0,Math.min(N-1,n));render(s);cap.textContent=caps[s]};
+  const play=async()=>{const id=++run;unpause(r);show(0);for(let i=1;i<N;i++){await psleep(r,ms);if(id!==run)return;show(i)}};
+  b1.onclick=play;b2.onclick=()=>{run++;show(s+1)};b0.onclick=()=>{run++;show(s-1)};
+  show(fin);r._f={play,final:()=>{run++;show(fin)}};
+}
+
+// Jev figures v5. Rules: position and size carry meaning (bars, axes, lanes, spans), never boxes-with-text only.
+// ONE accent (blue) = Jev / the subject; everything else neutral gray; red only for a wrong answer.
+// Nodes are white with a hairline; the accent never appears as an outline on non-subject elements.
+const ACC='#1a73e8', ACC_T='#e8f0fe', ACC_M='#8ab4f8', ACC_L='#c6dafc', RED='#d93025';
+const INK='#202124', SUB='#5f6368', MUTED='#80868b', HAIR='#dadce0', TRACK='#f1f3f4', GRAY_S='#bdc1c6';
+const SEG=[ACC,ACC_M,ACC_L];
+
+function jFrame(root, title) {
+  const outer = el('div','jev-frame');
+  outer.append(el('h3','jev-title',title));
+  root.append(outer);
+  return outer;
+}
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let jvN=0; // one arrow marker per svg: a shared id breaks when the defining figure is hidden (#only mode)
+const svgWrap = (h, inner) => { const id='jvA'+(++jvN); return `<svg class="jv" viewBox="-4 -4 728 ${h+8}" width="100%" style="display:block;overflow:visible">`+
+  `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${MUTED}"/></marker></defs>${inner.replaceAll('url(#jvA)','url(#'+id+')')}</svg>`; };
+const text = (x,y,t,o={}) => `<text x="${x}" y="${y}" text-anchor="${o.a||'start'}" font-size="${o.s||12.5}" font-weight="${o.w||400}" fill="${o.c||SUB}" ${o.ls?'letter-spacing="0.8"':''}>${esc(t)}</text>`;
+const lab = (x,y,t,a='start') => text(x,y,t,{s:11.5,c:MUTED,w:600,ls:1,a});
+const line = (d, o={}) => `<path d="${d}" fill="none" stroke="${o.c||MUTED}" stroke-width="${o.w||1.4}" ${o.dash?'stroke-dasharray="4 4"':''} ${o.noarrow?'':'marker-end="url(#jvA)"'}/>`;
+// node: kind jev = accent tint + accent outline; plain = white + hairline; gray = light gray fill. Text left- or centre-aligned.
+function node(x,y,w,h,kind,title,sub=[],left=false) {
+  const f={jev:[ACC_T,ACC],plain:['#fff',GRAY_S],gray:[TRACK,GRAY_S]}[kind];
+  const tx=left?x+14:x+w/2, a=left?'start':'middle', n=sub.length;
+  const ty=left?y+24:y+h/2-(n?8.5*n:0)+5;
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f[0]}" stroke="${f[1]}" stroke-width="${kind==='jev'?1.5:1.2}"/>`+text(tx,ty,title,{a,s:14,w:600,c:INK});
+  sub.forEach((t,i)=>{ s+=text(tx,ty+19+i*17,t,{a,s:12.5}); });
+  return s;
+}
+// probability stack: segments sorted desc, widths proportional, 2px gaps; first segment is the accent.
+function stack(x,y,w,segs,h=14) {
+  const d=[...segs].sort((a,b)=>b[1]-a[1]); let cx=x, s=''; const gap=2, usable=w-gap*(d.length-1);
+  d.forEach(([k,v],i)=>{ const sw=Math.max(3,usable*v); s+=`<g><title>${esc(k)}: ${v.toFixed(2)}</title><rect x="${cx}" y="${y}" width="${sw}" height="${h}" rx="3" fill="${SEG[Math.min(i,2)]}"/></g>`; cx+=sw+gap; });
+  return {svg:s, caption:d.map(([k,v])=>k+' '+v.toFixed(2).replace(/^0/,'')).join(' · ')};
+}
+const jStatic = r => { r._f={play(){},final(){}}; };
+const vis = (svg, cls, on) => svg.querySelectorAll('.'+cls).forEach(e=>e.style.opacity=on?1:0);
+
+// "Visual guide" style (after Maarten Grootendorst): thick black outlines, flat pastel fills, bold sans, red numbers, black component pills, arrows.
+const K='#000', CREAM='#f3eee2', GREEN='#eef7ee', LAV='#dfe1f3', INDIGO='#5b66c2', REDN='#c0392b', YEL='#f0cc78', IT='#666';
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||15}" font-weight="${o.w||700}" font-style="${o.i?'italic':'normal'}" fill="${o.c||K}">${esc(t)}</text>`;
+const BOX=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${K}" stroke-width="${o.sw||3}" ${o.dash?'stroke-dasharray="5 4"':''}/>`;
+const PILL=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="22" fill="${K}"/>`+T(x+w/2,y+16,t,{s:13,c:'#fff'});
+let mgN=0;
+const svgM=(h,inner)=>{const id='mgA'+(++mgN);return `<svg viewBox="-4 -4 728 ${h+8}" width="100%" style="display:block;overflow:visible"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${K}"/></marker></defs>${inner.replaceAll('url(#A)','url(#'+id+')')}</svg>`};
+const ARW=(d)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#A)"/>`;
+
+// where: the decision model is one component inside your program; vendors are swappable.
+FIGS.where = r => {
+  const p = jFrame(r,'Where the decision model sits');
+  let s=BOX(0,128,110,48,CREAM)+T(55,148,'Ticket',{s:16})+T(55,166,'one sentence',{s:12,i:1,c:IT,w:400})+ARW('M112,152 L160,152');
+  s+=T(160,26,'Your program',{a:'start',s:18})+BOX(160,34,400,266,GREEN);
+  s+=BOX(184,56,232,58,YEL)+T(300,80,'Decision model',{s:17})+T(300,100,'answers + probabilities',{s:12.5,i:1,c:IT,w:400});
+  s+=PILL(200,114,64,'Choice')+PILL(268,114,64,'Noul')+PILL(336,114,64,'Score');
+  s+=ARW('M300,142 L300,176');
+  s+=BOX(224,180,152,46,'#fff')+T(300,209,'p ≥ τ ?',{s:17});
+  s+=ARW('M378,203 L420,203')+T(399,196,'yes',{s:12,w:400,i:1,c:IT});
+  s+=BOX(424,180,120,46,CREAM)+T(484,208,'Queue',{s:16});
+  s+=ARW('M300,228 L300,262 L338,262')+T(312,250,'no',{a:'start',s:12,w:400,i:1,c:IT});
+  s+=BOX(342,242,200,40,LAV)+T(442,268,'LLM or human',{s:16,c:INDIGO});
+  s+=T(650,26,'swap one in',{s:14,i:1,c:IT,w:400});
+  ['Jev 1.14','Microsoft','OpenAI','Gemini 2'].forEach((t,i)=>{ s+=BOX(590,44+i*60,120,40,CREAM,{dash:1})+T(650,70+i*60,t,{s:15}); });
+  s+=ARW('M588,84 L420,84');
+  p.insertAdjacentHTML('beforeend', svgM(304,s)); jStatic(r);
+};
+
+const D=(s)=>`<mark class="dm-d">${esc(s)}</mark>`;
+const SHARED=(k)=>`{ "model": "&lt;model&gt;",
+  ${D(k)}: "I was charged twice this month. Order A1023.",
+  "questions": { "queue": {
+      "type": "choice",
+      "instructions": "Which queue should this ticket go to?",
+      "criteria": {
+        "billing": "Payments, invoices, and refunds.",
+        "tech_support": "Problems using the product.",
+        "account": "Login, profile, and settings." } } } }`;
+const OAI=`<span class="dm-u">POST </span>${D('https://api.openai.com/v1/decisions')}
+{ "model": ${D('"gpt-6-luna"')},
+  ${D('"input"')}: "I was charged twice this month. Order A1023.",
+  "questions": ${D('[')} { ${D('"name"')}: "queue",
+      "type": "choice",
+      "instructions": "Which queue should this ticket go to?",
+      ${D('"choices"')}: [
+        {"value": "billing", "description": "Payments, invoices, and refunds."},
+        {"value": "tech_support", "description": "Problems using the product."},
+        {"value": "account", "description": "Login, profile, and settings."} ] } ] }`;
+FIGS.req = r => {
+  const p = jFrame(r,'Four request bodies');
+  const w = el('div','dm-codes');
+  const t=el('table','dm-tab'); t.innerHTML='<tr><th>Vendor</th><th>Endpoint (POST)</th><th>model</th><th>field</th></tr>'+
+   [['TypeSafe Jev 1.14','https://api.typesafe.ai/v1/systemone','"jev-1.14.0"','state'],
+    ['Microsoft Decision-1.1','&lt;foundry-endpoint&gt;/providers/microsoft/v1/systemone','your deployment name','state'],
+    ['Google Gemini Decision 2','https://generativelanguage.googleapis.com/v1beta/decisions','"gemini-decision-2"','input']]
+   .map(r=>'<tr><td><b>'+r[0]+'</b></td><td><code>'+r[1]+'</code></td><td><code>'+r[2]+'</code></td><td><mark class="dm-d">'+r[3]+'</mark></td></tr>').join('');
+  const a=el('div','dm-code'); a.append(el('div','dm-ch','One body shape: TypeSafe, Microsoft, Google'),t,el('pre','',SHARED('"state" | "input"')));
+  const b=el('div','dm-code'); b.append(el('div','dm-ch','Different shape: OpenAI Decisions (gpt-6-luna)'),el('pre','',OAI));
+  w.append(a,b);
+  p.append(w, el('div','dm-note','Yellow = what changes. Shapes follow each vendor docs (checked 2026-12-01; Google re-checked 2026-12-16 for Decision 2); options and descriptions are our own, trimmed to one question. Auth headers omitted.'));
+  jStatic(r);
+};
+
+function mbars(rows,x0,w,max,fmt,y0,fill){
+  let s=''; rows.forEach(([k,v],i)=>{ const y=y0+i*50, bw=Math.max(4,w*v/max);
+    s+=T(x0,y+14,k,{a:'start',s:14.5})+BOX(x0,y+22,bw,18,fill,{sw:2.5})+T(x0+bw+10,y+37,fmt(v),{a:'start',s:15,c:REDN}); });
+  return s;
+}
+FIGS.price = r => {
+  const p = jFrame(r,'Input price');
+  let s=T(0,16,'Input price',{a:'start',s:17})+T(0,36,'USD per 1M tokens · output free',{a:'start',s:12.5,i:1,c:IT,w:400});
+  s+=mbars([['Jev 1.14',.042],['Microsoft Decision-1.1',.042],['OpenAI gpt-6-luna',.10],['Gemini Decision 1',.10],['Gemini Decision 2',.10]],0,520,.10,v=>'$'+(v<.1?v.toFixed(3):v.toFixed(2)),48,LAV);
+  p.insertAdjacentHTML('beforeend', svgM(286,s)); jStatic(r);
+};
+
+FIGS.latency = r => {
+  const p = jFrame(r,'Latency');
+  const X0=220, W=460, X=ms=>X0+W*ms/500; let s='';
+  [0,100,200,300,400,500].forEach(t=>{ s+=`<line x1="${X(t)}" y1="8" x2="${X(t)}" y2="296" stroke="#ddd" stroke-dasharray="3 4"/>`+T(X(t),314,String(t),{s:12.5,w:400,c:IT}); });
+  s+=T(X(250),334,'milliseconds',{s:13,i:1,c:IT,w:400});
+  s+=T(0,36,'Jev 1.14',{a:'start',s:16})+T(0,54,'vendor range · host p50',{a:'start',s:12.5,i:1,c:IT,w:400})+
+     BOX(X(70),22,X(500)-X(70),22,CREAM)+`<circle cx="${X(179)}" cy="33" r="8" fill="${REDN}" stroke="${K}" stroke-width="2.5"/>`+T(X(179),14,'179 p50',{s:13,c:REDN})+T(X(500)-6,64,'70–500',{a:'end',s:13,c:REDN});
+  s+=T(0,106,'Gemini Decision 1',{a:'start',s:16})+T(0,124,'end-to-end · model compute',{a:'start',s:12.5,i:1,c:IT,w:400})+
+     BOX(X(150),90,X(250)-X(150),22,CREAM)+T(X(250)+10,106,'150–250',{a:'start',s:13,c:REDN})+
+     BOX(X(50),118,X(100)-X(50),18,LAV,{sw:2.5})+T(X(100)+10,132,'50–100',{a:'start',s:13,c:REDN});
+  s+=T(0,166,'Gemini Decision 2',{a:'start',s:16})+T(0,184,'end-to-end · official blog',{a:'start',s:12.5,i:1,c:IT,w:400})+
+     BOX(X(120),150,X(170)-X(120),22,CREAM)+T(X(170)+10,166,'120–170',{a:'start',s:13,c:REDN});
+  s+=T(0,236,'Microsoft Decision-1',{a:'start',s:16})+T(0,254,'first model · vendor p50 vs. measured',{a:'start',s:12.5,i:1,c:IT,w:400})+
+     `<circle cx="${X(85)}" cy="232" r="8" fill="${LAV}" stroke="${K}" stroke-width="2.5"/>`+T(X(85),214,'85 vendor',{s:13,c:REDN})+
+     `<circle cx="${X(459)}" cy="232" r="8" fill="${REDN}" stroke="${K}" stroke-width="2.5"/>`+T(X(459),214,'459 measured',{s:13,c:REDN})+
+     T(X(85)+16,256,'1.1: “more than 2× faster”, no ms given',{a:'start',s:12.5,i:1,c:IT,w:400});
+  s+=T(0,286,'OpenAI gpt-6-luna',{a:'start',s:16})+T(X0,286,'no millisecond figure found',{a:'start',s:14,i:1,c:IT,w:400});
+  p.insertAdjacentHTML('beforeend', svgM(338,s)); jStatic(r);
+};
+
+FIGS.score = r => {
+  const p = jFrame(r,'Index scores');
+  const X0=220, W=460;
+  const panel=(title,sub,lo,hi,ticks,rows,y0)=>{
+    const X=v=>X0+W*(v-lo)/(hi-lo); const n=rows.length, ay=y0+36+n*34;
+    let s=T(0,y0+14,title,{a:'start',s:16.5})+T(0,y0+32,sub,{a:'start',s:12.5,i:1,c:IT,w:400});
+    ticks.forEach(t=>{ s+=`<line x1="${X(t)}" y1="${y0+20}" x2="${X(t)}" y2="${ay}" stroke="#ddd" stroke-dasharray="3 4"/>`+T(X(t),ay+17,String(t),{s:12.5,w:400,c:IT}); });
+    rows.forEach(([k,v,lab,approx],i)=>{ const y=y0+52+i*34;
+      s+=T(X0-24,y+5,k,{a:'end',s:14.5})+`<circle cx="${X(v)}" cy="${y}" r="9" fill="${approx?'#fff':LAV}" stroke="${K}" stroke-width="3" ${approx?'stroke-dasharray="4 3"':''}/>`+T(X(v)+18,y+5,lab||v.toFixed(1),{a:'start',s:14.5,c:REDN}); });
+    return [s,ay+22];
+  };
+  const [a,ya]=panel('Artificial Analysis Decision Index v2','2026-11-08 · dashed = “within 1 pt of #1”, approximate',70,76,[70,72,74,76],
+    [['Drex Max v1.1',73,'73'],['GLiDE v1.2',72,'≈72',1],['Mammoth 27B',72,'≈72',1]],0);
+  const [b,yb]=panel('LeanMCP JevBench','snapshot 2026-11-26 · overall of six categories',74,79,[74,75,76,77,78,79],
+    [['pplx-decider v1.1',78.0],['Mercury Decide',76.6],['Jev 1.13',76.5],['Microsoft Decision 1',75.6]],ya+14);
+  // ponytail: index version not stated in Google's blog, so it gets its own axis; D1 = 79 − 13 (derived, dashed)
+  const [c,yc]=panel('Artificial Analysis Decision Index (version not stated)','Google blog 2026-12-15 · vendor-reported · dashed = derived (79 − 13)',64,80,[64,68,72,76,80],
+    [['Gemini Decision 2',79,'79 · tied #1'],['Gemini Decision 1',66,'66',1]],yb+14);
+  p.insertAdjacentHTML('beforeend', svgM(yc,a+b+c)); jStatic(r);
+};
+
+FIGS.usage = r => {
+  const p = jFrame(r,'Requests on OpenRouter');
+  // OpenRouter rankings, usage data through 2026-12-15 (previous snapshot: 2026-11-30)
+  const R=[['Jev 1.13',1030,'+14%'],['Jev 1.14',911,'+13%'],['Decider V1.2',272,'+2%'],['Decider V1.3 (free)',225,'+53%'],['d1-ultra',83,'-8%'],['Gemini Decision 1',81.1,'+90%'],['Microsoft-Decision-1.1',75.2,'+170%'],['d1.2',50.4,'+4%'],['GPT-6 Luna Decisions',42.2,'+43%'],['d1.3-ultra',30.1,'+0%']];
+  const X0=210, W=330, RH=32; let s=T(X0,12,'requests',{a:'start',s:13,i:1,c:IT,w:400})+T(720,12,'change (as listed)',{a:'end',s:13,i:1,c:IT,w:400});
+  R.forEach(([k,v,c],i)=>{ const y=26+i*RH, bw=Math.max(4,W*v/R[0][1]);
+    s+=T(0,y+17,k,{a:'start',s:14.5})+BOX(X0,y+3,bw,20,i<2?LAV:CREAM,{sw:2.5})+T(X0+bw+10,y+19,(v>=1000?(v/1000).toFixed(2)+'B':(v>=100?Math.round(v):v)+'M'),{a:'start',s:14.5,c:REDN})+T(720,y+19,c,{a:'end',s:13,i:1,c:IT,w:400}); });
+  p.insertAdjacentHTML('beforeend', svgM(26+R.length*RH,s)); jStatic(r);
+};
+
+// capability matrix: filled = supported, yellow = experimental, gray = not supported / not stated.
+FIGS.modal = r => {
+  const p = jFrame(r,'Capability matrix');
+  const COLS=[['Text','in'],['JSON','in'],['Image','in'],['Audio','in'],['Video','in'],['PDF','in'],['Yes/no','q'],['Choice','q'],['Score','q']];
+  // 1 = supported, 0.5 = experimental, 0 = not supported / not stated
+  const ROWS=[
+   ['Jev 1.14',[1,1,.5,0,0,0,1,1,1],'multi','—'],
+   ['Microsoft Decision-1.1',[1,1,1,0,0,0,1,1,1],'—','~32K'],
+   ['OpenAI gpt-6-luna',[1,1,1,0,0,0,1,1,1],'400','—'],
+   ['Gemini Decision 1',[1,1,1,1,1,1,1,1,1],'1,000','262K'],
+   ['Gemini Decision 2',[1,1,1,1,1,1,1,1,1],'1,000','262K']];
+  const LX=0, X0=196, CW=46, RH=44, Y0=86; let s='';
+  // legend
+  [[LAV,'supported'],[YEL,'experimental'],['#e4e4e4','not supported / not stated']].forEach(([c,t],i)=>{ const x=[0,150,300][i]; s+=BOX(x,0,22,18,c,{sw:2})+T(x+30,14,t,{a:'start',s:13,w:400}); });
+  s+=T(X0+CW*3,60,'INPUT',{s:12,c:IT})+T(X0+CW*7.5,60,'QUESTION TYPE',{s:12,c:IT});
+  s+=`<line x1="${X0}" y1="66" x2="${X0+CW*6-4}" y2="66" stroke="${K}" stroke-width="2"/><line x1="${X0+CW*6}" y1="66" x2="${X0+CW*9-4}" y2="66" stroke="${K}" stroke-width="2"/>`;
+  s+=T(X0+CW*9+36,60,'LIMITS',{s:12,c:IT});
+  COLS.forEach(([c],i)=>{ s+=T(X0+i*CW+CW/2-2,82,c,{s:12.5}); });
+  s+=T(X0+CW*9+22,82,'Q/req',{s:12.5})+T(X0+CW*9+82,82,'context',{s:12.5});
+  ROWS.forEach(([n,v,q,ctx],r)=>{ const y=Y0+r*RH;
+    s+=T(LX,y+RH/2+3,n,{a:'start',s:14.5});
+    v.forEach((m,i)=>{ const x=X0+i*CW, fill=m===1?LAV:(m===.5?YEL:'#e4e4e4'), st=m===0?'#aaa':K;
+      s+=`<rect x="${x}" y="${y+4}" width="${CW-4}" height="${RH-10}" fill="${fill}" stroke="${st}" stroke-width="${m===0?1.5:3}" ${m===0?'stroke-dasharray="4 3"':''}/>`+
+         T(x+CW/2-2,y+RH/2+5,m===1?'✓':(m===.5?'exp':'–'),{s:m===.5?12:17,c:m===0?'#999':K}); });
+    s+=T(X0+CW*9+22,y+RH/2+5,q,{s:13.5,c:REDN})+T(X0+CW*9+82,y+RH/2+5,ctx,{s:13.5,c:REDN}); });
+  p.insertAdjacentHTML('beforeend', svgM(Y0+ROWS.length*RH,s)); jStatic(r);
+};
+
+// attention patterns for state S and two questions Q1, Q2 (rows read columns; filled = may attend)
+FIGS.mask = r => {
+  const p = jFrame(r,'Attention patterns');
+  const NAMES=['S','Q1','Q2'], CELL=56, PW=28+CELL*3;
+  const PANELS=[
+   ['Everything sees everything','Perplexity v1.2','answers shift with other questions',[[1,1,1],[1,1,1],[1,1,1]],false],
+   ['Isolated questions','Perplexity v1.3 (chosen)','questions only meet through S',[[1,1,1],[1,1,0],[1,0,1]],true],
+   ['Fully cacheable','S never sees questions','S can be cached across requests',[[1,0,0],[1,1,0],[1,0,1]],false]];
+  let s='';
+  PANELS.forEach(([t,sub,note,M,pick],pi)=>{ const x0=pi*(PW+48);
+    s+=T(x0+PW/2,12,t,{s:14.5})+T(x0+PW/2,30,sub,{s:12,i:1,c:pick?REDN:IT,w:pick?700:400});
+    NAMES.forEach((n,c)=>{ s+=T(x0+28+c*CELL+CELL/2,54,n,{s:12.5,w:400,c:IT}); });
+    M.forEach((row,rr)=>{ s+=T(x0+22,62+rr*CELL+CELL/2+4,NAMES[rr],{a:'end',s:13}); row.forEach((v,c)=>{
+      s+=`<rect x="${x0+28+c*CELL+2}" y="${62+rr*CELL+2}" width="${CELL-4}" height="${CELL-4}" fill="${v?(pick?YEL:LAV):'#e4e4e4'}" stroke="${v?K:'#aaa'}" stroke-width="${v?3:1.5}" ${v?'':'stroke-dasharray="4 3"'}/>`+T(x0+28+c*CELL+CELL/2,62+rr*CELL+CELL/2+6,v?'✓':'–',{s:v?18:16,c:v?K:'#999'}); }); });
+    s+=T(x0+PW/2,62+CELL*3+22,note,{s:12.5,i:1,c:IT,w:400}); });
+  s+=T(0,62+CELL*3+52,'row = the block that reads · column = the block it may read',{a:'start',s:12.5,i:1,c:IT,w:400});
+  p.insertAdjacentHTML('beforeend', svgM(62+CELL*3+60,s)); jStatic(r);
+};
+
+// ---- passes: LLM one pass per token vs decision model one pass
+FIGS.passes = r => {
+  const p = jFrame(r,'One pass vs N passes');
+  let s=T(0,16,'Language model: one forward pass per output token',{a:'start',s:16.5});
+  s+=BOX(0,30,130,54,CREAM)+T(65,54,'input',{s:15})+T(65,73,'prefill, in parallel',{s:12,i:1,c:IT,w:400});
+  [['pass 1','token 1'],['pass 2','token 2'],['pass 3','token 3'],['pass N','until stop']].forEach(([a,b],i)=>{ const x=170+i*138;
+    s+=ARW(`M${x-34},57 L${x-2},57`)+BOX(x,30,108,54,LAV)+T(x+54,54,a,{s:15})+T(x+54,73,'→ '+b,{s:12,i:1,c:IT,w:400}); });
+  s+=T(0,110,'every output token needs another full pass, in sequence → slow',{a:'start',s:13.5,c:REDN})+T(0,128,'and priced ≈ 5× an input token (TypeSafe comparison)',{a:'start',s:13.5,c:REDN});
+  s+=T(0,168,'Decision model: one forward pass, nothing is written',{a:'start',s:16.5});
+  s+=BOX(0,182,170,54,CREAM)+T(85,206,'input + questions',{s:15})+T(85,225,'options A / B / C',{s:12,i:1,c:IT,w:400});
+  s+=ARW('M172,209 L214,209')+BOX(216,182,170,54,LAV)+T(301,206,'1 forward pass',{s:15})+T(301,225,'read logits at markers',{s:12,i:1,c:IT,w:400});
+  s+=ARW('M388,209 L430,209')+BOX(432,182,288,54,YEL)+T(576,206,'A 0.13 · B 0.85 · C 0.03',{s:15})+T(576,225,'probabilities, not text',{s:12,i:1,c:IT,w:400});
+  s+=T(0,264,'output tokens = 0 → only the input is billed',{a:'start',s:13.5,c:REDN});
+  p.insertAdjacentHTML('beforeend', svgM(276,s)); jStatic(r);
+};
+
+// ---- readout: from one hidden state to typed probabilities
+FIGS.readout = r => {
+  const p = jFrame(r,'From one pass to probabilities');
+  let s=T(0,16,'1 · the request is one sequence; the answer is read at a marker',{a:'start',s:16});
+  s+=BOX(0,30,180,40,CREAM)+T(90,55,'state',{s:15})+BOX(190,30,230,40,CREAM)+T(305,55,'question + options A B C',{s:14.5})+PILL(430,39,96,'<marker>');
+  s+=ARW('M478,72 L478,100');
+  s+=BOX(400,102,160,40,LAV)+T(480,127,'hidden state',{s:14});
+  s+=ARW('M562,122 L596,122')+BOX(598,102,122,40,YEL)+T(659,120,'decision head',{s:13})+T(659,135,'rows A, B, C',{s:11.5,i:1,c:IT,w:400});
+  s+=T(0,176,'2 · logits become probabilities (softmax)',{a:'start',s:16});
+  const L=[['A  billing',2.1,.13],['B  returns',4.0,.85],['C  other',0.5,.03]];
+  L.forEach(([k,lg,pr],i)=>{ const y=192+i*34;
+    s+=T(0,y+16,k,{a:'start',s:14})+T(112,y+16,'logit '+lg.toFixed(1),{a:'start',s:13,i:1,c:IT,w:400})+
+       BOX(240,y+2,Math.max(4,300*pr),20,i===1?YEL:LAV,{sw:2.5})+T(240+Math.max(4,300*pr)+10,y+17,pr.toFixed(2),{a:'start',s:14.5,c:REDN}); });
+  s+=T(0,308,'softmax over the K options · confidence = (p_max − 1/K) / (1 − 1/K) = 0.77',{a:'start',s:13.5,c:REDN});
+  s+=T(0,346,'3 · the three question types use the same trick',{a:'start',s:16});
+  s+=T(0,368,'yes/no (noul)',{a:'start',s:14})+T(150,368,'one logit → sigmoid → P(yes)',{a:'start',s:13.5,w:400});
+  s+=T(0,392,'choice',{a:'start',s:14})+T(150,392,'softmax over the supplied options → the top one + probability of every option',{a:'start',s:13.5,w:400});
+  s+=T(0,416,'score',{a:'start',s:14})+T(150,416,'softmax over ordered levels → expected level, e.g. 0×0.1 + 1×0.7 + 2×0.2 = 1.1',{a:'start',s:13.5,w:400});
+  p.insertAdjacentHTML('beforeend', svgM(428,s)); jStatic(r);
+};
+
+// ---- pack: shared state once, question blocks, one answer per block
+FIGS.pack = r => {
+  const p = jFrame(r,'One request, packed');
+  let s=T(0,16,'One request = one sequence',{a:'start',s:16.5});
+  s+=BOX(0,30,330,76,CREAM)+T(165,62,'shared state (P tokens)',{s:15.5})+T(165,84,'encoded once · KV cache',{s:12.5,i:1,c:IT,w:400});
+  ['Q1','Q2','Q3'].forEach((q,i)=>{ const x=350+i*124; s+=BOX(x,30,112,76,LAV)+T(x+56,52,q,{s:15.5,c:INDIGO})+T(x+56,68,'+ options',{s:12,i:1,c:IT,w:400})+PILL(x+14,76,84,'<marker>'); });
+  ['Q1','Q2','Q3'].forEach((q,i)=>{ const x=350+i*124; s+=ARW(`M${x+56},134 L${x+56},160`)+BOX(x,162,112,44,YEL)+T(x+56,189,'answer '+(i+1),{s:14.5}); });
+  s+=T(350+186,126,'read at its own marker',{s:12.5,i:1,c:IT,w:400});
+  s+=T(165,128,'positions 0 … P−1',{s:12.5,i:1,c:IT,w:400});
+  s+=T(540,230,'each block starts at position P, as if alone',{s:12.5,i:1,c:REDN});
+  s+=T(0,260,'questions never feed each other: Q2 cannot use the answer to Q1',{a:'start',s:13.5,c:REDN})+T(0,278,'→ a question that depends on another answer needs a second request',{a:'start',s:13.5,c:REDN});
+  p.insertAdjacentHTML('beforeend', svgM(288,s)); jStatic(r);
+};
+
+// ---- cost: tokens processed, separate calls vs one packed call
+FIGS.cost = r => {
+  const p = jFrame(r,'Tokens read');
+  const P=600,Q=60, K=450/1980, X0=180; let s='';
+  s+=BOX(0,0,20,16,CREAM,{sw:2})+T(28,13,'shared state',{a:'start',s:13,w:400})+BOX(150,0,20,16,LAV,{sw:2})+T(178,13,'one question',{a:'start',s:13,w:400});
+  s+=T(0,66,'3 separate calls',{a:'start',s:15.5}); let x=X0;
+  for(let i=0;i<3;i++){ s+=BOX(x,44,P*K,36,CREAM,{sw:2.5})+BOX(x+P*K,44,Q*K,36,LAV,{sw:2.5}); x+=(P+Q)*K; }
+  s+=T(X0+(P+Q)*3*K+12,68,'1,980',{a:'start',s:16,c:REDN});
+  s+=T(0,126,'1 packed call',{a:'start',s:15.5});
+  s+=BOX(X0,104,P*K,36,CREAM,{sw:2.5}); for(let i=0;i<3;i++) s+=BOX(X0+P*K+i*Q*K,104,Q*K,36,LAV,{sw:2.5});
+  s+=T(X0+(P+3*Q)*K+12,128,'780',{a:'start',s:16,c:REDN});
+  s+=T(0,172,'≈ 2.5× fewer tokens, and the shared state is billed once',{a:'start',s:14,c:REDN});
+  s+=T(0,194,'illustrative: a 600-token ticket and three 60-token questions (the eesel example)',{a:'start',s:12.5,i:1,c:IT,w:400})+T(0,212,'Verdict measured 2.7–2.8× faster per case at batch size 8',{a:'start',s:12.5,i:1,c:IT,w:400});
+  p.insertAdjacentHTML('beforeend', svgM(222,s)); jStatic(r);
+};
+
+// ---- vocab: letter readout = slice of the language-model head (Inner Jev)
+FIGS.vocab = r => {
+  const p = jFrame(r,'Letter readout');
+  let s=T(0,16,'last prompt position → logit for every vocabulary token → keep only the letters',{a:'start',s:15.5});
+  s+=BOX(0,60,120,58,LAV)+T(60,86,'hidden state',{s:14.5})+T(60,106,'last prompt position',{s:11.5,i:1,c:IT,w:400});
+  s+=ARW('M122,89 L158,89');
+  const X0=164,N=60,BW=5, base=214, H=110;
+  s+=T(X0+N*BW/2,48,'language-model head: one logit per token (~100K)',{s:13.5,i:1,c:IT,w:400});
+  const hi={10:'A',27:'B',44:'C'};
+  for(let i=0;i<N;i++){ const h=14+Math.abs(Math.sin(i*2.1)*Math.cos(i*0.7))*70+((i in hi)?(i===27?30:12):0);
+    s+=`<rect x="${X0+i*BW}" y="${base-h}" width="${BW-1}" height="${h}" fill="${(i in hi)?YEL:'#cfcfcf'}" stroke="${(i in hi)?K:'none'}" stroke-width="1.5"/>`;
+    if(i in hi) s+=T(X0+i*BW+BW/2,base+16,hi[i],{s:13.5}); }
+  s+=T(X0+N*BW/2,base+38,'other tokens (“The”, “Sure”, …) are dropped',{s:12.5,i:1,c:IT,w:400});
+  s+=ARW('M470,148 L508,148')+T(489,138,'softmax',{s:12,i:1,c:IT,w:400});
+  [['A',.13],['B',.85],['C',.03]].forEach(([k,v],i)=>{ const y=104+i*40; s+=T(516,y+17,k,{a:'start',s:14.5})+BOX(540,y+2,Math.max(4,140*v),22,i===1?YEL:LAV,{sw:2.5})+T(540+Math.max(4,140*v)+8,y+18,v.toFixed(2),{a:'start',s:14,c:REDN}); });
+  s+=T(0,278,'rows A…P of the head are kept (≤ 16 options) · after LoRA: + a small learned correction on the same rows',{a:'start',s:13,c:REDN});
+  s+=T(0,298,'temperature scaling at the end (≥ 1): lowers confidence, never changes the answer',{a:'start',s:13,c:REDN});
+  p.insertAdjacentHTML('beforeend', svgM(308,s)); jStatic(r);
+};
+
+/* boot */
+document.querySelectorAll('.fig[data-fig]').forEach(r=>{const f=FIGS[r.dataset.fig];if(f)f(r)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._seen&&!window.FROZEN){e.target._seen=1;e.target._f&&e.target._f.play&&e.target._f.play()}}),{threshold:.45});
+document.querySelectorAll('.fig').forEach(r=>io.observe(r));
+window.renderFinal=()=>{window.FROZEN=true;document.body.classList.add('static');document.querySelectorAll('.fig').forEach(r=>r._f&&r._f.final&&r._f.final())};
+
+/* figure-only mode: ...html#only-<id> shows just that figure (used for per-figure embeds in notes).
+   Every embedded figure is zoomed so its CONTENT is the same width (FIGW px, capped by the pane), then reports its height to the note. */
+(function(){const m=location.hash.match(/^#only-(\w+)/);if(!m)return;const id=m[1];
+  document.body.classList.add('only');
+  document.querySelectorAll('.wrap > *').forEach(e=>{if(e.id!=='fig-'+id)e.style.display='none'});
+  const f=document.getElementById('fig-'+id);if(f){f.style.margin='0 auto';f.style.padding='8px 0'}
+  document.querySelector('.wrap').style.padding='0';
+  const FIGW=760,ZMIN=.6,ZMAX=1.8;
+  const fit=()=>{if(!f)return;f.style.zoom=1;
+    const fw=f.clientWidth;let l=1e9,r=-1e9;
+    f.querySelectorAll('*').forEach(e=>{if(e.closest('.cap,.vlcap,.ctrl'))return;
+      const b=e.getBoundingClientRect();if(!b.width||!b.height||b.width>=fw-2)return;l=Math.min(l,b.left);r=Math.max(r,b.right)});
+    let nat=r-l;if(f.scrollWidth>fw)nat=Math.max(nat,f.scrollWidth);if(!(nat>0))return;
+    const z=Math.max(ZMIN,Math.min(ZMAX,FIGW/nat,(innerWidth-24)/nat));
+    f.style.zoom=z;window.__fig={nat:Math.round(nat),zoom:+z.toFixed(2)};
+    parent.postMessage({figH:Math.ceil(f.getBoundingClientRect().height)+16,fig:id},'*')};
+  setTimeout(()=>{f&&f._f&&f._f.play&&f._f.play();setTimeout(fit,150)},250);
+  addEventListener('resize',fit)})();
+
+</script></body></html>

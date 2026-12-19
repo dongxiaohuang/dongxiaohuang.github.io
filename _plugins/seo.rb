@@ -59,7 +59,7 @@ module SeoFix
 
   # Illustrated-essay series, by canonical_id, for end-of-article links.
   SERIES = [
-    %w[kv-cache prefix-caching vllm batch-api],
+    %w[kv-cache prefix-caching vllm batch-api decision-model],
     %w[unreal-engine-mcp muse-product-design muse-security-architecture skydive]
   ].freeze
 

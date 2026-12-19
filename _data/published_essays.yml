@@ -88,3 +88,24 @@ essays:
       - illustrate of Batch API（批处理）
       - 图解 Batch API
       - Batch API
+
+  - id: decision-model
+    live: true
+    cover: assets/img/essays/decision-model/cover.png
+    tags: ["AI Infra", "智能体", "Decision Model"]
+    summary_zh: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"
+    tags_en: ["AI Infra", "Agent", "Decision Model"]
+    summary_en: "Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."
+    date: "2026-12-01"
+    source: AI Infra/Decision Model 选型.md
+    figure: AI Infra/Decision Model 图解.html
+    figure_asset: assets/figures/decision-model.html
+    zh_post: _posts/2026-12-01-decision-model.zh.md
+    en_post: _posts/2026-12-01-decision-model.en.md
+    zh_permalink: /zh/decision-model/
+    en_permalink: /en/decision-model/
+    title_zh: "图解 Decision Model：同一张工单怎么选"
+    title_en: "The Illustrated Decision Model: How to Pick One for the Same Ticket"
+    links:
+      - Decision Model 选型
+      - 图解 Decision Model

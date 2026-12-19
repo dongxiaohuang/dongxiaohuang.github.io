@@ -7,9 +7,17 @@ window.addEventListener("message", function (event) {
   if (!data || !(data.figH || data.figScroll)) return;
   document.querySelectorAll("iframe.figure-frame").forEach(function (frame) {
     if (frame.contentWindow !== event.source) return;
+    // Only the last height of a frame's burst is applied: a figure may report its own zoom height and
+    // figure-fit.js its corrected one right after, and the first must not be drawn.
     if (data.figH) {
-      frame.style.height = data.figH + "px";
-      frame.classList.add("is-loaded");
+      var first = !frame._figH;
+      frame._figH = data.figH;
+      if (first)
+        requestAnimationFrame(function () {
+          frame.style.height = frame._figH + "px";
+          frame._figH = 0;
+          frame.classList.add("is-loaded");
+        });
     }
     if (data.figScroll) frame.scrollIntoView({ behavior: "smooth" });
   });
@@ -17,8 +25,9 @@ window.addEventListener("message", function (event) {
 
 // The figure pages also follow the site theme: figure-theme.js is injected into each one and reads
 // data-theme from its own <html>, which is kept equal to this page's (theme.js resolves "system" into it).
-// It inherits this script's ?v=, so the posts' cache-buster must cover both files.
+// It inherits this script's ?v=, as does figure-fit.js below, so the posts' cache-buster must cover both.
 var figureThemeSrc = (document.currentScript && document.currentScript.src.replace(/figure-frames\.js/, "figure-theme.js")) || "";
+var figureFitSrc = figureThemeSrc.replace(/figure-theme\.js/, "figure-fit.js");
 
 function siteTheme() {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -44,6 +53,14 @@ function themeFrame(frame) {
   }
 }
 
+function fitFrame(frame, doc) {
+  if (!figureFitSrc || doc.getElementById("figure-fit")) return;
+  var script = doc.createElement("script");
+  script.id = "figure-fit";
+  script.src = figureFitSrc;
+  doc.head.append(script);
+}
+
 new MutationObserver(function () {
   document.querySelectorAll("iframe.figure-frame").forEach(themeFrame);
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -63,6 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
       style.textContent = "html, body, body.only { background: transparent !important; }";
       doc.head.append(style);
       themeFrame(frame);
+      fitFrame(frame, doc);
     }
     frame.addEventListener("load", blend);
     if (frame.contentDocument && frame.contentDocument.readyState === "complete") blend();

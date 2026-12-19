@@ -35,6 +35,7 @@ const COVERS = [
   { name: "vllm", dir: "assets/img/essays/vllm", figure: "vllm.en", fig: "vlarrive", dropBottom: 90 },
   { name: "prefix-caching", dir: "assets/img/essays/prefix-caching", figure: "prefix-caching.en", fig: "pxwaste" },
   { name: "batch-api", dir: "assets/img/essays/batch-api", figure: "batch-api.en", fig: "price" },
+  { name: "decision-model", dir: "assets/img/essays/decision-model", figure: "decision-model.en", fig: "where" },
   { name: "unreal-engine-mcp", dir: "assets/img/posts/unreal-engine-mcp", page: "unreal-engine-mcp-cover", el: "#fig-cover", background: "#fbfaf6" },
 ];
 
