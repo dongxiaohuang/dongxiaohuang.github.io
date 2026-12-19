@@ -47,7 +47,7 @@ cv:
         summary: >-
           Since August 2026, AI in Unreal Engine to make game development faster, in the AI Accelerator team.
           2023 to 2026, continued as lead of [DataBrain](https://databrain-global.intlgame.com/), the games data platform the global publishing teams use daily, with the focus moving to AI agents built on it; responsible for its agent, intelligence and public-opinion algorithms.
-          Built [GameWiki](https://gamewiki.intlgame.com/), a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.
+          Built [GameWiki](https://gamewiki.intlgame.com/), a games knowledge base you can ask about the organisation's docs.
           Mentor for AI agent development inside Tencent.
         highlights:
           - Moved to London as Senior Researcher, promoted to Staff Researcher in March 2024 and Senior Staff Researcher in August 2025.
@@ -58,7 +58,7 @@ cv:
         start_date: 2020-08
         end_date: 2023-10
         summary: >-
-          Built DataBrain, the overseas games data platform, from scratch and led its NLP work: the first stage of the platform I led until 2026.
+          Built DataBrain, the overseas games data platform, from scratch and led its NLP work. I stayed on that line until 2026.
           A main code contributor to Tencent's in-house pre-trained language models.
         highlights:
           - Joined as Researcher, promoted to Senior Researcher in March 2022.
@@ -98,11 +98,10 @@ cv:
       - title: Tencent Company-level Outstanding Mentor of 2024
         awarder: Tencent
         date: 2025-06
-        summary: Tencent's annual award for mentors of new team members.
       - title: Tencent Excellence in R&D Award
         awarder: Tencent
         date: 2024-12
-        summary: Team award, for putting AI applications to work in Tencent's overseas business.
+        summary: Team award for AI applications in Tencent's overseas business.
       - title: Annual Business Breakthrough Award
         awarder: Tencent
         date: 2024-12
@@ -114,7 +113,7 @@ cv:
       - title: IEG Code Core Group, 2024–2025
         awarder: Tencent
         date: 2024-06
-        summary: "Also a member of the Python Working Group of Tencent's company-wide Code Standards Oteam, which defines the company's coding standards."
+        summary: "Also in the Python Working Group of Tencent's company-wide Code Standards Oteam."
       - title: Tencent Excellence in Operations Award
         awarder: Tencent
         date: 2023-12
@@ -125,7 +124,7 @@ cv:
       - title: Tencent Sustainable Social Value Award
         awarder: Tencent
         date: 2023-06
-        summary: Team award, the Penguin Teaching programme, which brings technology to rural education.
+        summary: Team award for the Penguin Teaching programme.
       - title: Tencent Open Source Collaboration Award
         awarder: Tencent
         date: 2021-12
@@ -276,8 +275,7 @@ cv:
         end_date: 2026-10-07
       - name: "Internal livestream: DataBrain Agent x WorkBuddy, Tencent Academy"
         summary: >-
-          A livestream for Tencent staff, given as one of DataBrain's overseas data experts,
-          on packing a games data expert's know-how into an agent.
+          A livestream for Tencent staff, given as one of DataBrain's overseas data experts.
         start_date: 2026-08-20
         end_date: 2026-08-20
       - name: "Internal mentoring: From Algorithm Beginner to AI Agent Expert, Tencent Academy"
@@ -288,7 +286,7 @@ cv:
         summary: A 1.5-hour course on using ChatGPT in data analysis, certified as a company-level course at Tencent.
         start_date: 2025-03-04
         end_date: 2025-03-04
-      - name: "Livestream: ChatGPT Code Interpreter, an AI Tool Changing Data Analysis"
+      - name: "Livestream: ChatGPT Code Interpreter"
         summary: >-
           A 90-minute public talk for Tencent Tech Engineering, streamed on WeChat Channels and Zhihu:
           how Code Interpreter works, and how to build a Code Interpreter API with LangChain.

@@ -120,7 +120,7 @@ module SeoFix
     if lang == "zh"
       heading = "关于作者"
       bio = "黄东晓（Dongxiao Huang），腾讯 IEG Global（伦敦）Senior Staff Researcher，" \
-            "在 AI Accelerator 团队做 Unreal Engine + AI 的游戏研发提效；之前负责游戏发行 " \
+            "在 AI Accelerator 团队做 Unreal Engine + AI，让游戏研发更快一些；之前负责游戏发行 " \
             "AI agent 平台 DataBrain。帝国理工学院计算科学硕士（Distinction）。"
       more = %(<a href="/zh/">主页</a> · <a href="/zh/cv/">简历</a> · <a href="/zh/blog/">全部图解</a>)
       series_heading = "同系列图解"

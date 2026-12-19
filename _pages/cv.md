@@ -25,7 +25,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
       <div class="cv-org">Tencent IEG Global</div>
       <p>Since August 2026, in the AI Accelerator team: AI in Unreal Engine to make game development faster.</p>
       <p>2023 to 2026: kept leading <a href="https://databrain-global.intlgame.com/">DataBrain</a>, the games data platform the global publishing teams use daily, with the focus moving to AI agents built on it; responsible for its agent, intelligence and public-opinion algorithms.</p>
-      <p>Built <a href="https://gamewiki.intlgame.com/">GameWiki</a>, a games knowledge-base product that turns an organisation's know-how into an AI expert you can ask at any time.</p>
+      <p>Built <a href="https://gamewiki.intlgame.com/">GameWiki</a>, a games knowledge base you can ask about the organisation's docs.</p>
       <p>Mentor for AI agent development inside Tencent.</p>
       <p class="cv-note">Moved to London as Senior Researcher; promoted to Staff Researcher in March 2024 and Senior Staff Researcher in August 2025.</p>
     </div>
@@ -35,7 +35,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-body">
       <div class="cv-title">Senior Researcher, NLP</div>
       <div class="cv-org">Tencent Interactive Entertainment Group</div>
-      <p>Built <a href="{{ '/projects/overseas-games-data/' | relative_url }}">DataBrain</a>, the overseas games data platform, from scratch and led its NLP work: the first stage of the platform I led until 2026. A main code contributor to Tencent’s in-house pre-trained language models. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
+      <p>Built <a href="{{ '/projects/overseas-games-data/' | relative_url }}">DataBrain</a>, the overseas games data platform, from scratch and led its NLP work. I stayed on that line until 2026. A main code contributor to Tencent’s in-house pre-trained language models. Research with Tsinghua University published at ECAI 2023, SEKE 2023, CCKS 2021 and in <em>Electronics</em>.</p>
       <p class="cv-note">Joined as Researcher; promoted to Senior Researcher in March 2022.</p>
     </div>
   </div>
@@ -104,14 +104,13 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-when">2025.06</div>
     <div class="cv-body">
       <div class="cv-title">Tencent Company-level Outstanding Mentor of 2024</div>
-      <p class="cv-note">Tencent's annual award for mentors of new team members.</p>
     </div>
   </div>
   <div class="cv-item">
     <div class="cv-when">2024</div>
     <div class="cv-body">
       <div class="cv-title">Tencent Excellence in R&amp;D Award</div>
-      <p class="cv-note">Team award, for putting AI applications to work in Tencent's overseas business.</p>
+      <p class="cv-note">Team award for AI applications in Tencent's overseas business.</p>
     </div>
   </div>
   <div class="cv-item">
@@ -132,7 +131,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-when">2024–2025</div>
     <div class="cv-body">
       <div class="cv-title">IEG Code Core Group</div>
-      <p class="cv-note">Also a member of the Python Working Group of Tencent's company-wide Code Standards Oteam, which defines the company's coding standards.</p>
+      <p class="cv-note">Also in the Python Working Group of Tencent's company-wide Code Standards Oteam.</p>
     </div>
   </div>
   <div class="cv-item">
@@ -153,7 +152,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
     <div class="cv-when">2023</div>
     <div class="cv-body">
       <div class="cv-title">Tencent Sustainable Social Value Award</div>
-      <p class="cv-note">Team award: the Penguin Teaching programme, which brings technology to rural education.</p>
+      <p class="cv-note">Team award: the Penguin Teaching programme.</p>
     </div>
   </div>
   <div class="cv-item">
@@ -198,7 +197,7 @@ description: CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global
   <div class="cv-item">
     <div class="cv-when">2023.08<span>Tencent Tech Engineering</span></div>
     <div class="cv-body">
-      <div class="cv-title"><a href="{{ '/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter, an AI Tool Changing Data Analysis</a></div>
+      <div class="cv-title"><a href="{{ '/news/2023-08-24-code-interpreter-livestream/' | relative_url }}">ChatGPT Code Interpreter</a></div>
       <p class="cv-note">Livestream on WeChat Channels and Zhihu, watched by about 5,600 people.</p>
     </div>
   </div>
