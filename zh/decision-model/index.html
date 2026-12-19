@@ -1,0 +1,420 @@
+<!DOCTYPE html> <html lang="zh-CN"> <head><script>
+(function(){
+  var K="lang-switch-pos",p;
+  try{p=JSON.parse(sessionStorage.getItem(K)||"null")}catch(e){return}
+  if(!p||p.from===location.pathname||Date.now()-p.t>15000)return;
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  window.__langSwitchPos=p;
+  document.documentElement.classList.add("lang-switch-pending");
+  var s=document.createElement("style");
+  s.id="lang-switch-pending-style";
+  s.textContent="html.lang-switch-pending{visibility:hidden!important}";
+  document.documentElement.appendChild(s);
+})();
+</script> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> 图解 Decision Model：同一张工单怎么选 | Dongxiao Huang </title> <meta name="author" content="Dongxiao Huang"> <meta name="description" content="同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"> <meta name="keywords" content="Dongxiao Huang, NLP, artificial intelligence, games, Tencent, Imperial College London"> <meta property="og:site_name" content="Dongxiao Huang"> <meta property="og:type" content="article"> <meta property="og:title" content="Dongxiao Huang | 图解 Decision Model：同一张工单怎么选"> <meta property="og:url" content="https://dongxiaohuang.com/zh/decision-model/"> <meta property="og:description" content="同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"> <meta property="og:image" content="https://dongxiaohuang.com/assets/img/essays/decision-model/og-zh.png"> <meta property="og:locale" content="zh_CN"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="图解 Decision Model：同一张工单怎么选"> <meta name="twitter:description" content="同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"> <meta name="twitter:image" content="https://dongxiaohuang.com/assets/img/essays/decision-model/og-zh.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=82a08384244d3c7c8526ab709baf63ff"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=9e36e7c5c65b1d1071b16a31666a4a35"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dongxiaohuang.com/zh/decision-model/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> <link rel="alternate" hreflang="en" href="https://dongxiaohuang.com/en/decision-model/"> <link rel="alternate" hreflang="zh" href="https://dongxiaohuang.com/zh/decision-model/"> <link rel="alternate" hreflang="x-default" href="https://dongxiaohuang.com/en/decision-model/"> <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dongxiaohuang.com/zh/decision-model/#article","headline":"图解 Decision Model：同一张工单怎么选","description":"同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。","url":"https://dongxiaohuang.com/zh/decision-model/","inLanguage":"zh-CN","author":{"@id":"https://dongxiaohuang.com/#person"},"publisher":{"@id":"https://dongxiaohuang.com/#person"},"mainEntityOfPage":"https://dongxiaohuang.com/zh/decision-model/","datePublished":"2026-12-01","image":"https://dongxiaohuang.com/assets/img/essays/decision-model/og-zh.png"},{"@type":"Person","@id":"https://dongxiaohuang.com/#person","name":"Dongxiao Huang","alternateName":"黄东晓","url":"https://dongxiaohuang.com/","image":"https://dongxiaohuang.com/assets/img/prof_pic.jpg","jobTitle":"Senior Staff Researcher","worksFor":{"@type":"Organization","name":"Tencent IEG Global"},"affiliation":{"@type":"Organization","name":"AI Accelerator, Tencent IEG Global"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Imperial College London"},"description":"Senior Staff Researcher at Tencent IEG Global in London, working on Unreal Engine and AI for game development. Previously led DataBrain, the AI agent platform for game publishing. MSc Computing Science with Distinction, Imperial College London.","sameAs":["https://github.com/dongxiaohuang","https://www.linkedin.com/in/dongxiao-huang-b2b835151","https://scholar.google.com/citations?user=psALtkgAAAAJ","https://orcid.org/0009-0002-8673-6504","https://www.zhihu.com/people/sergio-89/posts"]}]}</script> <meta property="article:published_time" content="2026-12-01"> <meta property="article:author" content="Dongxiao Huang"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Dongxiao</span> Huang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/language/"><i class="fa-solid fa-language" title="EN / 中文" aria-label="EN / 中文"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">图解 Decision Model：同一张工单怎么选</h1> <p class="post-meta"> Created on December 01, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> ai-infra   <i class="fa-solid fa-hashtag fa-sm"></i> agent   <i class="fa-solid fa-hashtag fa-sm"></i> decision-model   ·   <i class="fa-solid fa-tag fa-sm"></i> illustrations </p> </header> <article class="post-content"> <div id="markdown-content"> <script src="/assets/js/figure-frames.js?v=fc5582fa11"></script> <details class="callout"> <summary><strong>TLDR.</strong> 同一张工单发给四家决策模型，请求、价格、耗时和榜单分数都不一样。这篇文章讲清差在哪、该怎么挑。</summary> <ul> <li> <strong>请求</strong>：四家都有 choice 题；是非题 Jev、Microsoft 和 Google 叫 noul，OpenAI 叫 predicate。Microsoft 与 Jev 的请求体几乎一样，OpenAI 把题目放进数组。OpenAI 单请求最多 400 题，Google 最多 1,000 题。</li> <li> <strong>价格</strong>：输入价 Jev 1.14 和 Microsoft Decision-1.1 各 $0.042，OpenAI 和 Google 各 $0.10（每百万 token）；输出都不计费。</li> <li> <strong>耗时</strong>：Jev 厂商称 70–500 毫秒；Google Gemini Decision 2 官方端到端 120–170 毫秒（第一代第三方转述 150–250）。Microsoft 第一代自称 85 毫秒，JevBench 实测 459 毫秒。OpenAI 没查到毫秒数。</li> <li> <strong>效果</strong>：Artificial Analysis v2 第一名 Drex Max v1.1 为 73，前三名相差不到 1 分。LeanMCP JevBench 前五名在 75.6–78.0，Microsoft 为 75.6；两个榜不能互相换算。Google 称 Gemini Decision 2 在 Artificial Analysis 上 79 分并列第一，版本未写明。</li> <li> <strong>证据范围</strong>：请求体按 TypeSafe、OpenAI、Google 的官方文档核对过；价格、耗时和榜单多来自第三方报道和托管页，没有逐项核对官方文档。</li> </ul> </details> <p>把同一张工单分别发给 Jev、Microsoft、OpenAI 和 Google，你会得到不同的请求体、不同的价格，以及几套不太能互相比的耗时。这篇文章要讲清一件事：<strong>四家差在哪，同一张工单该怎么挑。</strong></p> <p>背景知识：推理侧另有几条省钱的路——缓存命中见《<em>图解 KV Cache</em>》和《<em>图解 Prefix Caching（前缀缓存）</em>》，批处理半价见《<em>图解 Batch API</em>》，显存怎么管见《<em>图解 vLLM</em>》。这篇讲的是另一层选择：工单分流这类「只选不写」的决策模型，该接哪一家。</p> <p>这些模型更新得很快，所以我只看一个固定快照：<strong>2026-12-01</strong> 能查到的公开资料（12-16 补上了 12-15 发布的 Gemini Decision 2 和新的用量数据）。请求体对着 TypeSafe、OpenAI、Google 的官方文档核对过；价格、耗时和榜单多来自第三方报道和托管页，没有逐项核对——不确定的地方会在它出现的地方说出来。</p> <p>前半先并排比请求、价格、耗时、榜单、用量和模态；后半两节是机制附录（为什么输出免费、公开资料里架构和多题推理怎么做），方便选型时知道「为什么会这样」。最后用四步选型 + 回顾收束。</p> <h2 id="what-is-a-decision-model">决策模型不写回复，只在你给定的答案里选一个</h2> <p>大语言模型擅长写，决策模型擅长选。你给它一份证据和一道题，它不写回复，只在你给定的几个答案里选一个，并且告诉你它有多大把握。</p> <p>拿客服来说。一封信进来，信里写着「这个月被重复扣款了两次，订单号 A1023」。回复怎么写，仍然交给大语言模型。但这封信该进 billing 还是 tech_support，不需要写一个字，选一个就行。这就是决策模型的位置：</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-where" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="where"></iframe> <p><em>决策模型是你程序里的一个部件：证据进去，答案和概率出来；p 过了阈值 τ 就直接入队，否则交回大语言模型或人工。三家 API 在虚线框里可以互换。</em></p> <p>注意图中的 <strong>τ</strong>。模型只负责给出概率，要不要相信它，由你的程序来定。概率够高就直接执行；不够高，就把工单交回大语言模型或真人。</p> <p>而右边那四个虚线框，就是这篇文章要比较的东西。</p> <h2 id="request">同一道题，三家请求体长得不一样</h2> <p>先看最直观的差别：同一道题，三家怎么问。</p> <p>下面是同一张工单、同一道单选题（三个候选队列）写成的请求。题干和每个候选的描述一个字都没改。有一点四家一致：<strong>每个候选都带一句描述</strong>，模型是靠这句话区分它们的，所以描述要写得能把选项分开。</p> <p>再看包装，会发现它们分成两派。TypeSafe Jev、Microsoft Decision-1.1 和 Google 用的是<strong>同一个形状</strong>：题目放进对象，候选写成 <code class="language-plaintext highlighter-rouge">criteria</code>（候选名对应一句描述）。Microsoft 的文档自己也说，它的请求方式「类似 System One API」；Google 的区别是证据字段叫 <code class="language-plaintext highlighter-rouge">input</code>，而不是 <code class="language-plaintext highlighter-rouge">state</code>。OpenAI 是另一派：题目放进<strong>数组</strong>，用 <code class="language-plaintext highlighter-rouge">name</code> 给题起名，候选写成 <code class="language-plaintext highlighter-rouge">choices</code>（每项有 <code class="language-plaintext highlighter-rouge">value</code> 和 <code class="language-plaintext highlighter-rouge">description</code>）。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-req" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="req"></iframe> <p><em>同一道单选题的请求体。上半是 Jev、Microsoft、Google 共用的形状，表里是各家不同的地方（Google 一行已换成 <code class="language-plaintext highlighter-rouge">gemini-decision-2</code>，端点不变）；下半是 OpenAI。形状按各家官方文档，选项和描述是我们自己写的，只留了一道题。</em></p> <p>Microsoft 有两处和别家不同：<code class="language-plaintext highlighter-rouge">model</code> 填的是你自己部署的名字，不是底层模型名；端点在你的 Foundry 资源下面，认证用 Microsoft Entra ID 或 <code class="language-plaintext highlighter-rouge">api-key</code>。</p> <p>包装之外，题型的名字也不一样：是非题 Jev 和 Google 叫 noul，OpenAI 叫 predicate（见 Decision Model 汇总）。是非题里「什么算是、什么算否」的描述，Jev 写在 <code class="language-plaintext highlighter-rouge">criteria.true / false</code>，Google 的例子写成 <code class="language-plaintext highlighter-rouge">true_description / false_description</code>。单次请求能放的题数差得更远：OpenAI 最多 <strong>400</strong> 题，Google 最多 <strong>1,000</strong> 题；Jev 的文档只说同一状态可以并行多题。三种题型可以混在同一个请求里；Google 的 score 题把等级写成<strong>有序数组</strong>（从低到高），而 choice 是「名字 → 描述」的对象（<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 博客</a>的视频例子、<a href="https://aistudio.google.com/docs/decisions-api#multiple-questions" rel="external nofollow noopener" target="_blank">文档 · Ask multiple questions</a>）。</p> <p>所以换一家并不难：Jev、Microsoft、Google 几乎可以照搬，换成 OpenAI 要把对象改成数组。</p> <h2 id="price">输出都不计费，账单只看输入单价</h2> <p>三家的输出都不计费，账单只看输入。</p> <p>Jev 是 TypeSafe 官方定价页上的 <strong>$0.042</strong>（2026-11-03，见 图解 Jev）；Microsoft Decision-1.1 在 Foundry 的全球标准部署上也是 <strong>$0.042</strong>，美国数据区 $0.046，欧盟和亚太数据区 $0.05（<a href="https://commandline.microsoft.com/microsoft-decision-model-ga" rel="external nofollow noopener" target="_blank">Microsoft 发布文章</a>）；OpenAI 和 Google 都是 <strong>$0.10</strong>，单位是每百万 token（OpenAI 的价格各家转述不一，以官方 Decisions 指南为准）。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-price" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="price"></iframe> <p><em>四家的输入标价，单位是每百万 token。Gemini Decision 2 和 1 同价（<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 博客</a>）。</em></p> <p>token 单价要换成每道题的成本，得知道每道题有多长。假设一张工单加题干共 300 个 token（这是我的假设，不是实测），Jev 和 Microsoft 大约是 $13，OpenAI 和 Google 大约是 $30，都是每百万题。这是推算，我没有逐项验证。</p> <p><strong>输出为什么不收费？</strong> 因为它不生成文字。Google 的文档写明它「生成零个文本 token，所以输出 token 用量永远是 0」；<a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel 的文章</a>的解读是，它把输入读一遍，一次前向就给每个允许的答案打分，而不是一个 token 一个 token 地往外写，所以输出免费，延迟也不随题数增加。这是第三方的解读，官方只说了前半句。</p> <h2 id="latency">耗时难比：口径不同，框的长短不能直接对</h2> <p>耗时更难比。只有两家给了毫秒数，而且都是厂商自己的口径。</p> <p>Jev 的 <strong>70–500 毫秒</strong> 是 TypeSafe 自述，托管页 OrcaRouter 另外给了 <strong>179 毫秒</strong> 的首 token 中位数。Google 的 Gemini Decision 2 是 <strong>120–170 毫秒</strong>（端到端），这是 Google 在<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">发布博客</a>里第一次给出的官方数字。第一代的 <strong>150–250 毫秒</strong>（端到端）和 <strong>50–100 毫秒</strong>（模型计算）则来自 <a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel 的文章</a>转述（模型计算那个数是在输入不超过 16K token、1 到 100 题时测的，几乎持平）。OpenAI 这次没有查到。</p> <p>Microsoft 的数字最有意思。第一代 Decision-1 自称中位 <strong>85 毫秒</strong>（二手报道转述），但 JevBench 在 124 个请求的速度子集上实测中位 <strong>459 毫秒</strong>。官方对 1.1 只说「比第一代快两倍以上」，没有给毫秒数。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-latency" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="latency"></iframe> <p><em>浅色框是端到端的区间，紫色是更窄的指标：Jev 的红点是托管页的 p50 首 token，Gemini 的紫框是模型计算，Microsoft 的紫点是厂商数字、红点是 JevBench 实测。Gemini Decision 2 的 120–170 毫秒是 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 官方博客</a>给的端到端区间，Decision 1 那一行是第三方转述。口径不同，框的长短不能直接比。</em></p> <p>还要记住，这些都是单次小请求的延迟，不含你的重试和回退。想比较尾延迟，得在自己的负载上测第 95 百分位耗时。</p> <h2 id="quality">榜单很多，每个榜单有自己的尺子</h2> <p>最后是效果。榜单很多，但每个榜单有自己的尺子。</p> <p><strong>Artificial Analysis Decision Index v2</strong>（2026-11-08）私有数据占 45%，v1 是 25%，所以它的分数不能和 v1.0 或 v2.1 混着比。Liquid 自己引用的 d1.2-ultra 75 分来自 v2.1，因此没有画进下图。<strong>LeanMCP JevBench</strong> 的综合分是六类数据集先类内、再类间平均，部分模型只覆盖部分类别。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-score" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="score"></iframe> <p><em>上：Artificial Analysis v2，虚线圆点是「在榜首 1 分内」的近似值。中：LeanMCP JevBench 快照。下：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 博客</a>报的 Artificial Analysis 分数，版本没写，单独一条轴；Decision 1 的 66 是按「高 13 分」倒推的，所以画成虚线。三条轴的范围不同，不要跨图比位置。</em></p> <p>Jev 在 JevBench 上是 <strong>1.13</strong>，不是 1.14，所以这一行不能直接当成 1.14 的成绩。Microsoft 那一行榜上写作「Microsoft Decision 1」，没标是不是 1.1。Microsoft 自己的发布文章说，Decision-1.1 在 Artificial Analysis v2.1 上是 68 分，比第一代高 6 分；这是 v2.1，同样没画进图里。</p> <p>Google 称 Gemini Decision 2 在 Artificial Analysis Decision Index 上 <strong>79 分并列第一</strong>，比第一代高 13 分（<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 博客</a>）。博客没写是 v2 还是 v2.1，而 v2 榜首在 12-01 只有 73，所以 79 大概率是另一版本或之后的新快照，图里单独放在最下面一条轴上。</p> <h2 id="usage">谁在被用：OpenRouter 按真实请求量排名</h2> <p>榜单告诉你谁更准，不告诉你谁在被用。<a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions 排行</a>按<strong>真实请求量</strong>排名（数据截至 2026-12-15，2026-12-16 读取；上一版快照截至 11-30）。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-usage" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="usage"></iframe> <p><em>OpenRouter 上请求量前十的决策模型（数据截至 2026-12-15）。深色是 TypeSafe 的两个 Jev 版本。右列是榜单自己标的变化。Gemini Decision 2 在 12-15 当天才发布，还没进前十。</em></p> <p>榜首仍是 Jev 1.13（<strong>10.3 亿次</strong>，首次过 10 亿）和 Jev 1.14（9.11 亿次）。按作者算，12 月 7 日那一周 TypeSafe 占 <strong>65.8%</strong> 的请求，Perplexity 18.8%，Liquid 6.5%，Microsoft 2.8%，Google 2.7%，OpenAI 1.6%，Cloudflare 0.7%（<a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions 排行</a>）。</p> <p>和 11-30 的快照比，变化最大的有三处：</p> <ol> <li> <strong>Microsoft 和 Google 在追。</strong> 两家的周请求量比前一周分别涨了 <strong>121%</strong> 和 <strong>114%</strong>，份额从 1.2% 和 1.0% 涨到 2.8% 和 2.7%，都超过了 OpenAI。Gemini Decision 1 从第 8 名升到第 6 名（8,110 万次，+90%），Microsoft-Decision-1.1 从第 10 名升到第 7 名（7,520 万次，+170%）。</li> <li> <strong>Perplexity 的免费版降温。</strong> Decider V1.3（免费）从 3.18 亿次降到 2.25 亿次，被付费的 V1.2（2.72 亿次）反超，佐证了下面说的「免费版里有试用成分」。</li> <li> <strong>Liquid 换代。</strong> d1.3-ultra 新进前十（3,010 万次），挤掉了 d1.2-ultra。</li> </ol> <p>两次快照的统计窗口可能不一样（「变化」列是榜单自己算的，没写对比哪个时段），所以只看名次和量级，不要把两次的百分比直接相减。</p> <p>这个数只算 OpenRouter 上的请求，不含各家自己平台上的直接调用，所以更像「开发者在第三方路由上愿意试什么」，不是整个市场的份额（这是我的推断，榜单没有说明）。Decider V1.3 标了免费，请求量里可能有试用的成分。用量也不代表效果好，Jev 在这里领先，在上面 JevBench 的分数却只排第三。</p> <h2 id="capabilities">还要看它能不能读你手上的证据</h2> <p>价格和分数之外，还有一个很实际的问题：它能不能读你手上的证据。音频和视频，目前只有 Google 明确写了支持；Microsoft 收文本、JSON 和图片；开放权重的模型则要逐个检查点去核对。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-modal" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="modal"></iframe> <p><em>可视化对比：填色是支持，黄色是实验功能，灰色是不支持或文档没写。Jev 的图片需要加请求头、属于实验功能；Microsoft 的文档写明不收音频和视频；OpenAI 的文档写明不支持文件和音频；PDF 和视频在 Jev、Microsoft、OpenAI 的文档里没有提到，也按灰色处理。Gemini 两行对着 <a href="https://aistudio.google.com/docs/decisions-api#input" rel="external nofollow noopener" target="_blank">Google 官方文档</a>核对过（Decision 1 于 2026-12-01 读取，Decision 2 于 2026-12-16 读取：输入类型、1,000 题和 262,144 token 上限两代相同）。各家功能更新很快，以官方文档为准。</em></p> <table> <thead> <tr> <th>模型</th> <th>题型</th> <th>模态</th> <th>单请求题数</th> <th>部署</th> </tr> </thead> <tbody> <tr> <td>Jev 1.14</td> <td>Choice / Noul / Score</td> <td>文本；图片、Box 为实验功能</td> <td>同状态并行多题</td> <td>托管</td> </tr> <tr> <td>OpenAI gpt-6-luna</td> <td>predicate / choice / score（2–10 级）</td> <td>文本、图片、JSON、对话历史</td> <td>最多 400</td> <td>托管，支持提示缓存</td> </tr> <tr> <td>Microsoft Decision-1.1</td> <td>noul / choice / score</td> <td>文本、JSON、图片（base64 放在 assets 里）；无音频、视频</td> <td>—，单请求输入上限约 32K token</td> <td>Foundry，已正式发布（GA）</td> </tr> <tr> <td>Gemini Decision 1</td> <td>是非 / 单选 / 评分（2–255 项）</td> <td>文本、图片、音频、视频、PDF</td> <td>最多 1,000，上下文 262,144 token</td> <td>托管，v1beta</td> </tr> <tr> <td>Gemini Decision 2（12-15）</td> <td>同上</td> <td>同上，长上下文和视觉更强</td> <td>同上（最多 1,000，262,144 token；<a href="https://aistudio.google.com/docs/decisions-api#limits" rel="external nofollow noopener" target="_blank">文档</a>）</td> <td>托管，v1beta；<a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" rel="external nofollow noopener" target="_blank">Gemini for business</a> 公开预览</td> </tr> <tr> <td>Liquid d1.2 / ultra</td> <td>含多选、数值范围、单框或多框</td> <td>含音频、片段定位</td> <td>—</td> <td>托管</td> </tr> <tr> <td>Perplexity Decider / Flash v1.3</td> <td>有序或无序标签</td> <td>文本和视觉</td> <td>—</td> <td>托管和开放权重</td> </tr> <tr> <td>开放权重（HF、Liquid Open d1、AgentDecision-4B）</td> <td>按检查点</td> <td>按检查点</td> <td>—</td> <td>本地部署；4B 为署名-非商业许可</td> </tr> </tbody> </table> <p>这张表整理自 Decision Model 汇总 引用的各家文档。OpenAI 的 ZDR（零数据留存）和 HIPAA 要求能不能满足，我还没有核对。</p> <p>和 Jev、OpenAI 比，Gemini Decision（两代相同）最明显的不同是<strong>输入类型</strong>。它一次请求能同时读文本、图片、音频、视频和 PDF，上下文 262,144 token。<a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel 的文章</a>说，多数对手只收文本，或者文本加图片，窗口在 24K 到 65K 之间（这是它 2026-10-11 查的对手页面，可能已经变了）。Google 自己举的例子是「通话录音配账户信息」「扫描的 PDF 理赔单配受损照片」，没有另外的转写或 OCR 费用。</p> <p>Decision 2 没加新的输入类型，演示和用例见 <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 发布页</a>。</p> <p>再看价格和托管，有三点：</p> <ol> <li> <strong>价格和 OpenAI 一样，每 token 约是 Jev 的 2.4 倍。</strong> 多出来的钱买的是多模态输入和大窗口。</li> <li> <strong>托管更窄。</strong> 没有开放权重，不能自托管。Vertex AI 上，eesel 在 11 月 12 日写的是「即将推出」，我没能核实现在的状态；我能确认的是 Gemini Developer API 的 v1beta，另外 OpenRouter 和 Vercel AI Gateway 上也有。Decision 2 发布时又加上了 Google Cloud 的 <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" rel="external nofollow noopener" target="_blank">Gemini for business</a>（公开预览，<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google 博客</a>），企业托管这一条松动了。</li> <li> <strong>没有折扣。</strong> Google 官方文档的<a href="https://aistudio.google.com/docs/decisions-api#limitations" rel="external nofollow noopener" target="_blank">限制一节</a>（2026-12-01 读取，12-16 Decision 2 发布后复查未变）写明不支持上下文缓存、批处理 API 和 Flex、Priority 推理，每次请求里一样的系统上下文都按全价算；OpenAI 则支持提示缓存。好处是共享输入每次请求只算一遍，不管问几道题，eesel 的说法是十道题问同一张工单，比调十次便宜得多。</li> </ol> <p>所以选法大致是：输入是纯文本工单，Jev 和 Microsoft 每个 token 更便宜；输入里有语音、图片、PDF，或者需要超过 32K 的上下文，或者同一份输入要做几十项检查，Gemini 更合适。Decision 2 价格不变、更快，这笔交换比第一代更划算。</p> <h2 id="why-is-output-free">输出为什么不用钱：因为它不生成文字</h2> <p>先说结论：<strong>因为它不生成文字，而不是因为输出特别便宜。</strong></p> <p>大语言模型要一个 token 一个 token 地往外写，每写一个就要再跑一遍模型，所以输出贵。TypeSafe 在<a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" rel="external nofollow noopener" target="_blank">发布文章</a>里自己列了对比：大模型的输出 token 约比输入贵 5 倍，Jev 的输出免费（原话是「太便宜，不值得计量」），原因是它「并行，一次查询生成所有输出」。Google 的<a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">文档</a>更直白：零个文本 token，输出 token 用量永远是 0。</p> <p>综述 <a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">The Hitchhiker’s Guide to System 1 Models</a> 把它列成一张复杂度表：自回归大模型要跑和输出 token 数一样多的串行前向，决策模型只要 1 次并行前向。所以真正要收费的工作，只剩「把输入读一遍」。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-passes" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="passes"></iframe> <p><em>大语言模型每写一个 token 就要再跑一遍模型，决策模型只跑一次，输出的是概率而不是文字。输出价约为输入价 5 倍是 TypeSafe 发布文章里的对比。</em></p> <h2 id="if-i-were-designing-one">附录：公开资料里，架构、训练和推理怎么做</h2> <p>不用凭空设计，开放的做法已经不少。下面是从公开资料里归纳的。Jev 本身的架构没有公开，发布文章只说是「新的模型架构」；综述说它是双向编码器，但那是综述的说法，我没能核实。</p> <p><strong>架构：两条路线。</strong></p> <ul> <li> <strong>小编码器</strong>：Laya（421M，ModernBERT）、Julia-1（144M）、<a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict-MQ</a>（395M，ModernBERT）。其中 Julia-1 和 Laya 在 llama.cpp 上单题中位耗时 3 和 5 毫秒（RTX PRO 6000，来自 <a href="https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp" rel="external nofollow noopener" target="_blank">HF 博客</a>）。</li> <li> <strong>改造大语言模型</strong>：<a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity Decider</a>（Qwen3.8-27B，小的是 Qwen3.5-4B）、<a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a>（Qwen3.8-27B 和 Qwen3.5-9B）、Microsoft（第一代是 Qwen3.5-9B，1.1 是 Gemma 4 26B A4B）、<a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a>（Qwen 的混合架构）。同一张表里 4B–27B 的模型是 12–43 毫秒。</li> </ul> <p><strong>读出方式。</strong> 以 Perplexity 为例：每道题后面放一个特殊的 <code class="language-plaintext highlighter-rouge">&lt;|marker|&gt;</code> 标记，每个选项配一个标签 token（A、B、C）；在 marker 位置，把基座语言模型的输出层<strong>只保留选项标签对应的那几行</strong>，训练它把隐藏状态变成选项分数，再做 softmax。Verdict 是编码器的版本：每个选项前一个标记，读它的隐藏状态，加上题型向量，过两层 MLP 得到一个 logit。Clef 则冻结骨干，加一个路由头和 rank-256 的低秩适配器（LoRA）。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-readout" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="readout"></iframe> <p><em>一次前向怎么变成概率：答案在读出位置取（Perplexity 用专门的 marker，Inner Jev 直接读提示的最后一个位置），决策头把隐藏状态变成各选项的分数，再按题型转成概率。图里的数字是演示值。</em></p> <p><strong>那词表的大小去哪了？</strong> 基座语言模型的输出层本来对整个词表（十万量级）的每个 token 都输出一个 logit。决策模型只在选项标签上取值，有两种做法：一是照常算出整个词表的 logit，再只取 A、B、C 那几个位置，在这几个里做 softmax（HF 的 Transformers 和 Inner Jev 都是这样）；二是像 Perplexity 那样，直接把输出层裁成只剩这几行，训练时也只在这几行上算交叉熵。结果是：概率只在 K 个选项里分，加起来等于 1，词表里其他 token 的概率被丢掉，不参与。这就是「答案永远是你给的选项」的来源。两点补充：选项用的是<strong>标签 token</strong>（A、B、C），不是选项原文，这样不会因为原文被切成多个 token、长短不一而产生偏差；原文和描述放在输入里让模型去读。Google 允许一道题有 2–255 个选项，字母不够用。Inner Jev 的读出只支持字母 A 到 P，最多 16 个选项；更多选项各家怎么配标签，我没有查到。Verdict 不走这条路：它给每个选项一个标记，读那个位置的隐藏状态，用一个小 MLP 变成一个分数，选项个数和词表无关。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-vocab" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="vocab"></iframe> <p><em>Inner Jev 的字母读出：最后一个提示位置的隐藏状态经过语言模型头，得到整个词表的 logit，只保留字母 A 到 P 那几行，在这几个里做 softmax，其余 token 全部丢掉。柱子的数量和高度是示意。</em></p> <p><strong>最简单的起点。</strong> <a href="https://arxiv.org/abs/2610.17205" rel="external nofollow noopener" target="_blank">Releasing the Inner Jev</a> 把这条路线写得最清楚。提示是一段 JSON，里面有 state、问题和用 A、B、C……标好的选项，用模型自带的聊天模板，关掉思考。不生成答案，只取<strong>最后一个提示位置</strong>上字母 A 到 P 这几个 token 的 logit，在这几个里做 softmax，所以这个读出最多支持 16 个选项。不用训练，Gemma 4 31B 在 OpenDecisions 上就有 79.6 分，Jev 是 80.1。再往上一步：冻结语言模型，加 rank-32 的 LoRA 和一个决策头。决策头从语言模型头里那几个字母的行初始化，再加一个从零开始学的小修正。用 DecisionBank（261,561 条决策）训练，目标是概率分布，训练时打乱选项顺序，三个随机种子的权重取平均；除 Gemma 4 31B 外都用双向注意力。结果 Gemma 4 31B 升到 89.0。消融显示提升主要来自 LoRA，只训练决策头几乎没有收益；全程没有强化学习，没有奖励模型，也没有额外的损失。校准只用温度缩放：每种题型在没见过的任务族上拟合一个温度，且不小于 1，只会降低置信度，不会改变答案。如果单次前向的置信度低于阈值，还可以让基座模型先写一小段不超过 512 token 的推理，再让决策模型重读一遍，把两次的概率平均。</p> <p><strong>注意力改成双向。</strong> Perplexity 和 <a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a> 都把骨干里的全注意力层从因果改成双向，让证据、题目和候选答案互相看见。Perplexity 的消融显示这样更好。</p> <p><strong>训练。</strong></p> <ol> <li> <strong>统一格式</strong>：把数百个公开数据集（情感、自然语言推理、意图、实体匹配、审核、事实核查、评分……）都转成「一个 state、若干题、各自的选项、一个目标」。目标可以是金标选项，也可以是一个概率分布（<a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity</a>）。</li> <li> <strong>分阶段</strong>：先通才全量微调（交叉熵），再针对领域做 LoRA 精调（合并回去时按权重，防止漂移），视觉能力再加一步 LoRA；文本阶段取三个随机种子的权重平均。</li> <li> <strong>蒸馏</strong>：小模型用大模型的概率分布当目标，最小化 KL。Perplexity 的说法是这比交叉熵泛化更好，可能因为它传递了教师对非金标选项的置信。<a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a> 用多个教师，包括会推理的模型，把推理「蒸馏进」一次前向。Inner Jev 的训练数据也是这个思路：把金标和 Qwen3.8-27B（开着推理、两次采样取平均）的软标签对半混合当目标。</li> <li> <strong>校准</strong>：用严格正当评分规则（Brier、对数损失，序数题用 CRPS）。Cloudflare 公开了 <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a> 的做法：标签平滑交叉熵加 Brier，再把 RLCD（为校准决策做的强化学习）当第二目标，给相邻的序数选项部分分，并对参考模型加惩罚防止漂移。TypeSafe 的 RLCD 细节没公开，只公开了原则；开源复现 OpenJev-RLCD 用的是监督微调加温度缩放，不是真的强化学习（都来自<a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">综述</a>）。</li> <li> <strong>增强与不变性</strong>：Clef 用合成数据打乱字段顺序、提示和 schema 结构。一篇<a href="https://arxiv.org/abs/2610.30970" rel="external nofollow noopener" target="_blank">紧凑编码器论文</a>测到，把所有选项放在一起读的模型，换选项顺序会改变 12%–23% 的答案，逐个选项打分则不会变。</li> </ol> <p><strong>推理</strong>：一次读入（Prefill），在 marker 位置取 logit，对选项做 softmax，没有解码。单选的 confidence 是 (最大概率 − 1/K) / (1 − 1/K)（来自 <a href="https://huggingface.co/blog/decision" rel="external nofollow noopener" target="_blank">HF 博客</a>）。</p> <p><strong>短板。</strong> 因为不写中间步骤，需要中间推理才能做对的题它会吃亏。<a href="https://arxiv.org/abs/2610.24929" rel="external nofollow noopener" target="_blank">What Can’t Jev Decide?</a> 测到：一次前向就能解决的题，Jev 对 97.5%；需要先想一想的题只对 74%。而且它不知道自己的极限，置信度挡不住「输入里的状态本身过时」这类错误。</p> <h2 id="multiple-questions-in-one-request">附录：一次请求里多道题，推理怎么并行</h2> <p>先说各家承诺的行为。Google 的<a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">文档</a>写明：每道题都在共享输入上做一次前向，题与题互相看不见，题数增加时延迟几乎持平。Jev 的文档说题目并行评估。llama.cpp 的 <a href="https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp" rel="external nofollow noopener" target="_blank">HF 博客</a>说题是独立回答的，其中 Kev-4B、lev 和 OpenJev「只处理一次 state」，别的模型没说。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-pack" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="pack"></iframe> <p><em>一个请求被拼成一个序列：共享的 state 只编码一次，每道题是一个块，各自在自己的 marker 处读出答案。</em></p> <p>实现上，核心是<strong>注意力掩码</strong>：把 state 和所有题打包进一个序列，用掩码规定「谁能看谁」。Perplexity 把三种方案都试了：</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-mask" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="mask"></iframe> <p><em>state（S）和两道题（Q1、Q2）的三种注意力方案。每行是读的一方，每列是被读的一方，打勾表示能看。Perplexity 最后选了中间那种。</em></p> <ul> <li> <strong>全都能看全部</strong>（v1.2）：state 的计算共享，但一道题的答案会随着别的题而变。</li> <li> <strong>题互相隔离</strong>（v1.3，最终采用）：state 能看所有题，每道题只看 state 和自己。题之间只通过 state 间接影响，结果更稳定。</li> <li> <strong>完全可缓存</strong>：state 只看自己，每道题看 state 和自己。state 与题无关，可以跨请求缓存。默认没有用这种，因为让 state 看到题对不少任务很重要，不过小规模微调就能切过去。</li> </ul> <p><a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict</a> 把规则写得最细（开源，编码器）。它有四条：</p> <ol> <li> <strong>state 只看 state</strong>。state 的编码与题无关，可以缓存。</li> <li> <strong>每个题块只看 state 和自己，且每块的位置编号都从 state 后面开始</strong>。所以答案不依赖同一请求里还有哪些题、顺序如何，一起问和单独问结果相同。</li> <li> <strong>题块里：题目 token 能看全部选项，每个选项只看 state、题目和自己</strong>。选项之间只能通过题目 token 间接交流。</li> <li> <strong>同一题的所有选项共用位置编号</strong>。换选项顺序，任何东西都不变。</li> </ol> <p>第 3 条不能省。如果选项之间也能互相看，它们的标记 token 因为位置和可见范围都相同，会塌缩成同一个表示，模型输出均匀分布而且学不会，不变性测试却会顺利通过。</p> <p>收益是：一次前向读完整个案例，比每道题单独跑一遍快 2.7–2.8 倍（batch 8；batch 1 是 1.3–1.8 倍）。代价是：如果给每道题一份「看得见这道题的 state 副本」，在 RACE 和 MultiRC 上高 0.9–3.5 分，但慢 1.4–2.5 倍，在它自己的决策基准上没有可测的增益。</p> <iframe class="figure-frame" src="/assets/figures/decision-model.html?v=72c920cd5f#only-cost" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="cost"></iframe> <p><em>同样三道题，分开调用要读 1,980 个 token，打包成一次只读 780 个。数字是演示用的假设（600 token 的工单、三道各 60 token 的题），不是实测。</em></p> <p>解码器版本怎么做？Cloudflare 说 <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a> 是先做一次只读入的前向，再并行给 schema 里的有效选项打分。因果掩码本身就是上图第三种的形状：state 在前，只看到自己。这是我的推断：商业 API 多半也是这类做法，但 Google、Jev、OpenAI 都只公开了行为（互相看不见、一次前向），没有公开实现。</p> <p>还有一个数字要小心：综述写「10 个决策约是单次的 1.3 倍」，但我在 Verdict 原文里找到的是上面那些倍数，没找到 1.3，所以没有采用。</p> <p><strong>对用法的含义</strong>：同一份证据的所有问题放进同一个请求；一道题的答案不能当另一道题的输入，因为它们本来就互相看不见；加几道投机性的题几乎不加延迟，只多算它们自己的指令 token。</p> <h2 id="how-to-choose">怎么选：四步落到你自己的工单上</h2> <p>把这几项放在一起，选型其实就是四步：</p> <ol> <li> <strong>按题型和模态筛。</strong> 只有文本和单选，四家都能发；要音频或视频，只剩 Google。</li> <li> <strong>用同一批工单、同一份候选，发给入围的两三家。</strong> 请求体按上面的包装各自改写，题干和候选一字不动。</li> <li> <strong>记整单指标。</strong> 接纳覆盖率、接纳正确率、回退率、每成功任务成本和第 95 百分位耗时（口径见 Decision Model 汇总）。</li> <li> <strong>固定版本再复测。</strong> 模型版本、选项顺序和阈值都要记下来，因为榜单分数一换版本就不能直接比。升级同一家的模型也一样：Gemini Decision 1 → 2 的<a href="https://aistudio.google.com/docs/decisions-api#calibration-migration" rel="external nofollow noopener" target="_blank">官方迁移说明</a>写明不能只改模型名—— <ul> <li>noul 概率从 0.01–0.99 放开到 0–1，客户端里卡这个区间的检查要删；</li> <li>概率分布和 score 的 confidence 算法都变了，阈值 τ 要按题型在自己的标注数据上重调；</li> <li>同一请求里增删其他题会带来很小的数值漂移，阈值卡得紧就用和生产一样的题目组合来校准。</li> </ul> </li> </ol> <p>就是这样，不复杂。难的是第 2 步和第 3 步要在你自己的数据上跑一遍。</p> <p><strong>备注：Anthropic。</strong> 我没查到 Anthropic 自己的决策模型或决策 API（只是这次搜索没查到，不代表一定没有）。Vercel 的 <a href="https://ai-sdk.dev/docs/ai-sdk-core/decisions" rel="external nofollow noopener" target="_blank">AI SDK</a> 提供 <code class="language-plaintext highlighter-rouge">anthropic.decisionModel(...)</code>，但那是套在 Claude 上的包装，是非题的概率靠提示词估出来，不是一次前向算出的校准概率。要拿 Claude 做对照，可以把 Claude Haiku 当通用大模型基线，论文里也是这么用的，例如 <a href="https://arxiv.org/pdf/2610.29961" rel="external nofollow noopener" target="_blank">Commit or Abstain?</a>。</p> <h2 id="recap">回顾</h2> <ul> <li> <strong>差在哪</strong>：请求体两派（Jev/Microsoft/Google 一派，OpenAI 数组另一派）；输入价 $0.042 vs $0.10；输出都不计费；耗时口径不能直接比；两个榜单分数不能换算。</li> <li> <strong>怎么筛</strong>：纯文本工单看 Jev / Microsoft 的单价；要音频、视频、PDF 或超大上下文，看 Gemini；同一份输入要堆很多题，优先能打包的一家。</li> <li> <strong>怎么验</strong>：同一批工单、同一份候选发给入围的两三家；记接纳覆盖率、正确率、回退率、每成功任务成本和 p95 耗时；固定版本后再复测。</li> <li> <strong>机制提醒</strong>：输出免费是因为一次前向出概率、不写 token；多题打包时题与题互相看不见，一道题的答案不能当另一道的输入。</li> </ul> <h2 id="further-reading">继续探索</h2> <ul> <li>《<em>图解 KV Cache</em>》《<em>图解 Prefix Caching（前缀缓存）</em>》《<em>图解 vLLM</em>》《<em>图解 Batch API</em>》：同系列里推理侧的缓存、显存和批处理半价。</li> <li> <a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">The Hitchhiker’s Guide to System 1 Models</a>：决策模型综述（对 Jev 内部的描述与官方文档不一致，只当综述用）。</li> <li> <a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict: Encode Once, Decide Many</a>、<a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity Decider v1.3</a>、<a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Cloudflare Clef</a>、<a href="https://arxiv.org/abs/2610.17205" rel="external nofollow noopener" target="_blank">Releasing the Inner Jev</a>、<a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a>、<a href="https://arxiv.org/abs/2610.24929" rel="external nofollow noopener" target="_blank">What Can’t Jev Decide?</a>：掩码、读出、训练与能力边界。</li> <li> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Gemini Decision 2 发布博客</a>（2026-12-15）；<a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel：Gemini Decisions API</a>（Decision 1 机制与对比）。</li> <li> <strong>主要来源</strong>（查阅于 2026-12-01，12-16 补 Decision 2）：请求体 <a href="https://docs.typesafe.ai/primitives/choice" rel="external nofollow noopener" target="_blank">TypeSafe Choice</a>、<a href="https://developers.openai.com/api/docs/guides/decisions" rel="external nofollow noopener" target="_blank">OpenAI Decisions</a>、<a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">Google Decisions</a>、<a href="https://commandline.microsoft.com/microsoft-decision-model-ga" rel="external nofollow noopener" target="_blank">Microsoft Decision-1.1</a>；榜单与用量 <a href="https://artificialanalysis.ai/articles/decision-index-v2" rel="external nofollow noopener" target="_blank">Artificial Analysis v2</a>、<a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions</a>（CC BY 4.0）。价格与耗时多来自第三方报道，未逐项核对官方文档。图和文风参考 Maarten Grootendorst 的 <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" rel="external nofollow noopener" target="_blank">A Visual Guide to Agent Harnesses</a>；文字和图都是重新撰写和绘制的。</li> </ul> </div> <hr> <div class="author-box"> <p><strong>关于作者</strong></p> <p>黄东晓（Dongxiao Huang），腾讯 IEG Global（伦敦）Senior Staff Researcher，在 AI Accelerator 团队做 Unreal Engine + AI 的游戏研发提效；之前负责游戏发行 AI agent 平台 DataBrain。帝国理工学院计算科学硕士（Distinction）。</p> <p><a href="/zh/">主页</a> · <a href="/zh/cv/">简历</a> · <a href="/zh/blog/">全部图解</a></p> <p><strong>同系列图解</strong></p> <ul> <li><a href="/zh/kv-cache/">图解 KV Cache：为什么输出比输入贵，缓存又为什么能省钱</a></li> <li><a href="/zh/prefix-caching/">图解 Prefix Caching（前缀缓存）：为什么开头一样，就能少算、少付钱</a></li> <li><a href="/zh/vllm/">图解 vLLM：把显存当内存管，一块 GPU 多服务几倍的请求</a></li> <li><a href="/zh/batch-api/">图解 Batch API：半价是用等待换来的</a></li> </ul> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Dongxiao Huang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-9JCC2ZMHC2"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-9JCC2ZMHC2");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    (function () {
+      var chevron =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      addBackToTop({
+        diameter: 28,
+        backgroundColor: 'transparent',
+        textColor: 'inherit',
+        cornerOffset: 24,
+        showWhenScrollTopIs: 400,
+        zIndex: 10,
+        innerHTML: chevron,
+      });
+      var button = document.getElementById('back-to-top');
+      if (button) {
+        button.setAttribute('role', 'button');
+        button.setAttribute('tabindex', '0');
+        button.setAttribute('aria-label', 'Back to top');
+        button.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            button.click();
+          }
+        });
+      }
+    })();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on knowledge-enhanced language models, game knowledge graphs, and recommendation, and patents from building games data systems at Tencent.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Games data, AI agents, teaching and talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Illustrated notes on LLM inference, caching and API pricing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-lt-i-class-quot-fa-solid-fa-language-quot-title-quot-en-中文-quot-aria-label-quot-en-中文-quot-gt-lt-i-gt",
+          title: "&lt;i class=&quot;fa-solid fa-language&quot; title=&quot;EN / 中文&quot; aria-label=&quot;EN / 中文&quot;&gt;&lt;/i&gt;",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/language/";
+          },
+        },{id: "post-图解-skydive",
+        
+          title: "图解 Skydive",
+        
+        description: "下午两点，海报五点要交，上面的 logo 还是旧的。小林没有打开设计软件，而是把电脑交给了 AI。这一回，小林不开车，坐副驾驶。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/skydive/";
+          
+        },
+      },{id: "post-a-visual-guide-to-skydive",
+        
+          title: "A Visual Guide to Skydive",
+        
+        description: "It&#39;s 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, Xiaolin hands the computer over to the AI. This time, Xiaolin rides shotgun.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/skydive/";
+          
+        },
+      },{id: "post-图解-muse-产品设计",
+        
+          title: "图解 Muse 产品设计",
+        
+        description: "小林把一长串待办交给了 Muse。这一周，它每多露一手本事，就多带来一个麻烦。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-product-design/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-product-design",
+        
+          title: "A Visual Guide to Muse Product Design",
+        
+        description: "Xiaolin hands Muse a long to-do list. Over one week, every new thing it can do brings a new problem.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-product-design/";
+          
+        },
+      },{id: "post-图解-muse-安全架构",
+        
+          title: "图解 Muse 安全架构",
+        
+        description: "小林把邮箱和信用卡交给了 AI，一个骗子花了一周想把它们骗走。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-security-architecture/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-security-architecture",
+        
+          title: "A Visual Guide to Muse Security Architecture",
+        
+        description: "Xiaolin hands her email and credit card to an AI. A scammer spends a week trying to talk them out of it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-security-architecture/";
+          
+        },
+      },{id: "post-图解-unreal-engine-mcp",
+        
+          title: "图解 Unreal Engine MCP",
+        
+        description: "Unreal MCP 是运行在 Unreal Editor 进程内的 MCP 服务，它把编辑器操作暴露成工具，让客户端可以查询和调用。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-the-illustrated-unreal-engine-mcp",
+        
+          title: "The Illustrated Unreal Engine MCP",
+        
+        description: "Unreal MCP is an MCP server that runs inside the Unreal Editor process. It exposes editor operations as tools that a client can query and call.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-图解-decision-model-同一张工单怎么选",
+        
+          title: "图解 Decision Model：同一张工单怎么选",
+        
+        description: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/decision-model/";
+          
+        },
+      },{id: "post-the-illustrated-decision-model-how-to-pick-one-for-the-same-ticket",
+        
+          title: "The Illustrated Decision Model: How to Pick One for the Same Ticket",
+        
+        description: "Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/decision-model/";
+          
+        },
+      },{id: "post-图解-batch-api-半价是用等待换来的",
+        
+          title: "图解 Batch API：半价是用等待换来的",
+        
+        description: "批处理为什么是半价：你让服务商挑时间算，它把活塞进 GPU 的空闲时段。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/batch-api/";
+          
+        },
+      },{id: "post-the-illustrated-batch-api-the-half-price-comes-from-waiting",
+        
+          title: "The Illustrated Batch API: The Half Price Comes from Waiting",
+        
+        description: "Why batch is half price: you let the provider pick the time, and it fits your jobs into idle GPU hours.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/batch-api/";
+          
+        },
+      },{id: "post-图解-vllm-把显存当内存管-一块-gpu-多服务几倍的请求",
+        
+          title: "图解 vLLM：把显存当内存管，一块 GPU 多服务几倍的请求",
+        
+        description: "显存到底被什么占满了，PagedAttention 怎样像操作系统管内存一样管 KV Cache。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/vllm/";
+          
+        },
+      },{id: "post-the-illustrated-vllm-treat-gpu-memory-like-ram-and-serve-more-requests",
+        
+          title: "The Illustrated vLLM: Treat GPU Memory Like RAM and Serve More Requests",
+        
+        description: "What actually fills GPU memory, and how PagedAttention manages the KV cache the way an operating system manages RAM.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/vllm/";
+          
+        },
+      },{id: "post-图解-prefix-caching-前缀缓存-为什么开头一样-就能少算-少付钱",
+        
+          title: "图解 Prefix Caching（前缀缓存）：为什么开头一样，就能少算、少付钱",
+        
+        description: "Agent 每一轮的开头都一样，模型凭什么说“这段我读过了”，又有哪些写法会把缓存弄坏。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/prefix-caching/";
+          
+        },
+      },{id: "post-the-illustrated-prefix-caching-why-a-shared-beginning-skips-work-and-cost",
+        
+          title: "The Illustrated Prefix Caching: Why a Shared Beginning Skips Work and Cost",
+        
+        description: "Every agent turn starts the same way. How the model knows it has read that part already, and which habits break the cache.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/prefix-caching/";
+          
+        },
+      },{id: "post-图解-kv-cache-为什么输出比输入贵-缓存又为什么能省钱",
+        
+          title: "图解 KV Cache：为什么输出比输入贵，缓存又为什么能省钱",
+        
+        description: "输出为什么比输入贵，缓存命中为什么便宜，从自注意力里的 K 和 V 讲起。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/kv-cache/";
+          
+        },
+      },{id: "post-the-illustrated-kv-cache-why-output-tokens-cost-more-and-why-the-cache-is-cheap",
+        
+          title: "The Illustrated KV Cache: Why Output Tokens Cost More, and Why the Cache...",
+        
+        description: "Why output tokens cost more than input, and why a cache hit is cheap, starting from the K and V in self-attention.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/kv-cache/";
+          
+        },
+      },{id: "news-the-first-run-of-natural-language-processing-39-projects-scut-nlp-course-39-relative-url-a-credit-course-run-jointly-by-tencent-games-academy-and-south-china-university-of-technology-finished-i-taught-on-it-as-one-of-eleven-tencent-lecturers",
+          title: 'The first run of [_Natural Language Processing_]({{ &amp;#39;/projects/scut-nlp-course/&amp;#39; | relative_url }}), a credit...',
+          description: "",
+          section: "News",},{id: "news-livestream-chatgpt-code-interpreter-an-ai-tool-changing-data-analysis",
+          title: 'Livestream: ChatGPT Code Interpreter, an AI Tool Changing Data Analysis',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2023-08-24-code-interpreter-livestream/";
+            },},{id: "news-selected-for-the-ieg-code-core-group-2024-2025-and-joined-the-python-working-group-of-tencent-39-s-company-wide-code-standards-oteam-which-defines-the-company-39-s-coding-standards",
+          title: 'Selected for the IEG Code Core Group (2024–2025) and joined the Python Working...',
+          description: "",
+          section: "News",},{id: "news-certified-as-a-tencent-company-level-lecturer-for-the-course-exploring-and-practising-chatgpt-in-data-analysis-appointed-for-a-two-year-term",
+          title: 'Certified as a Tencent company-level lecturer for the course *Exploring and Practising ChatGPT...',
+          description: "",
+          section: "News",},{id: "news-named-a-tencent-company-level-outstanding-mentor-of-2024-the-company-s-annual-award-for-mentors-of-new-team-members",
+          title: 'Named a Tencent Company-level Outstanding Mentor of 2024, the company’s annual award for...',
+          description: "",
+          section: "News",},{id: "news-talk-at-kingston-university-data-driven-game-publishing",
+          title: 'Talk at Kingston University: Data-Driven Game Publishing',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-10-07-kingston/";
+            },},{id: "projects-ai-agents-on-databrain",
+          title: 'AI agents on DataBrain',
+          description: "Tencent IEG Global, London, 2023 to 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/games-data-agent/";
+            },},{id: "projects-jd-smart-speaker",
+          title: 'JD smart speaker',
+          description: "JD.com, Beijing, November 2018 to August 2020",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/jd-speaker/";
+            },},{id: "projects-data-driven-game-publishing",
+          title: 'Data-Driven Game Publishing',
+          description: "Invited talk at Kingston University, 7 October 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/kingston-talk/";
+            },},{id: "projects-databrain-overseas-games-data-platform",
+          title: 'DataBrain: overseas games data platform',
+          description: "Tencent, August 2020 to August 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/overseas-games-data/";
+            },},{id: "projects-natural-language-processing-course",
+          title: 'Natural Language Processing course',
+          description: "Adjunct Lecturer, School of Software Engineering, South China University of Technology, March 2021 to July 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/scut-nlp-course/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65@%64%6F%6E%67%78%69%61%6F%68%75%61%6E%67.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/dongxiaohuang", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/dongxiao-huang-b2b835151", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=psALtkgAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0002-8673-6504", "_blank");
+        },
+      },{
+        id: 'social-zhihu',
+        title: 'Zhihu',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.zhihu.com/people/sergio-89/posts", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> <script data-goatcounter="https://dongxiaohuang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> <script src="/assets/js/zh-nav.js?v=1477b54e6f"></script> <script src="/assets/js/lang-switch.js?v=19ba3813e3"></script> <script defer src="/assets/js/toc-dashes.js?v=245812c3fe" data-lang="zh"></script> </body> </html>

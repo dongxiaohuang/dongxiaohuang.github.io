@@ -1,0 +1,420 @@
+<!DOCTYPE html> <html lang="en"> <head><script>
+(function(){
+  var K="lang-switch-pos",p;
+  try{p=JSON.parse(sessionStorage.getItem(K)||"null")}catch(e){return}
+  if(!p||p.from===location.pathname||Date.now()-p.t>15000)return;
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  window.__langSwitchPos=p;
+  document.documentElement.classList.add("lang-switch-pending");
+  var s=document.createElement("style");
+  s.id="lang-switch-pending-style";
+  s.textContent="html.lang-switch-pending{visibility:hidden!important}";
+  document.documentElement.appendChild(s);
+})();
+</script> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> The Illustrated Decision Model: How to Pick One for the Same Ticket | Dongxiao Huang </title> <meta name="author" content="Dongxiao Huang"> <meta name="description" content="Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."> <meta name="keywords" content="Dongxiao Huang, NLP, artificial intelligence, games, Tencent, Imperial College London"> <meta property="og:site_name" content="Dongxiao Huang"> <meta property="og:type" content="article"> <meta property="og:title" content="Dongxiao Huang | The Illustrated Decision Model: How to Pick One for the Same Ticket"> <meta property="og:url" content="https://dongxiaohuang.com/en/decision-model/"> <meta property="og:description" content="Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."> <meta property="og:image" content="https://dongxiaohuang.com/assets/img/essays/decision-model/og.png"> <meta property="og:locale" content="en_US"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="The Illustrated Decision Model: How to Pick One for the Same Ticket"> <meta name="twitter:description" content="Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."> <meta name="twitter:image" content="https://dongxiaohuang.com/assets/img/essays/decision-model/og.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.svg?v=82a08384244d3c7c8526ab709baf63ff"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=9e36e7c5c65b1d1071b16a31666a4a35"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://dongxiaohuang.com/en/decision-model/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> <link rel="alternate" hreflang="en" href="https://dongxiaohuang.com/en/decision-model/"> <link rel="alternate" hreflang="zh" href="https://dongxiaohuang.com/zh/decision-model/"> <link rel="alternate" hreflang="x-default" href="https://dongxiaohuang.com/en/decision-model/"> <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://dongxiaohuang.com/en/decision-model/#article","headline":"The Illustrated Decision Model: How to Pick One for the Same Ticket","description":"Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick.","url":"https://dongxiaohuang.com/en/decision-model/","inLanguage":"en","author":{"@id":"https://dongxiaohuang.com/#person"},"publisher":{"@id":"https://dongxiaohuang.com/#person"},"mainEntityOfPage":"https://dongxiaohuang.com/en/decision-model/","datePublished":"2026-12-01","image":"https://dongxiaohuang.com/assets/img/essays/decision-model/og.png"},{"@type":"Person","@id":"https://dongxiaohuang.com/#person","name":"Dongxiao Huang","alternateName":"黄东晓","url":"https://dongxiaohuang.com/","image":"https://dongxiaohuang.com/assets/img/prof_pic.jpg","jobTitle":"Senior Staff Researcher","worksFor":{"@type":"Organization","name":"Tencent IEG Global"},"affiliation":{"@type":"Organization","name":"AI Accelerator, Tencent IEG Global"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Imperial College London"},"description":"Senior Staff Researcher at Tencent IEG Global in London, working on Unreal Engine and AI for game development. Previously led DataBrain, the AI agent platform for game publishing. MSc Computing Science with Distinction, Imperial College London.","sameAs":["https://github.com/dongxiaohuang","https://www.linkedin.com/in/dongxiao-huang-b2b835151","https://scholar.google.com/citations?user=psALtkgAAAAJ","https://orcid.org/0009-0002-8673-6504","https://www.zhihu.com/people/sergio-89/posts"]}]}</script> <meta property="article:published_time" content="2026-12-01"> <meta property="article:author" content="Dongxiao Huang"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-md fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Dongxiao</span> Huang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">About </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/language/"><i class="fa-solid fa-language" title="EN / 中文" aria-label="EN / 中文"></i> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">The Illustrated Decision Model: How to Pick One for the Same Ticket</h1> <p class="post-meta"> Created on December 01, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> ai-infra   <i class="fa-solid fa-hashtag fa-sm"></i> agent   <i class="fa-solid fa-hashtag fa-sm"></i> decision-model   ·   <i class="fa-solid fa-tag fa-sm"></i> illustrations </p> </header> <article class="post-content"> <div id="markdown-content"> <script src="/assets/js/figure-frames.js?v=fc5582fa11"></script> <details class="callout"> <summary><strong>TLDR.</strong> Send the same ticket to four decision models and you get different requests, prices, latencies and leaderboard scores. This post clears up where they differ and how to pick.</summary> <ul> <li> <strong>Request</strong>: All four have choice questions; yes/no is noul at Jev, Microsoft and Google, and predicate at OpenAI. Microsoft’s request body is almost the same as Jev’s; OpenAI puts questions in an array. OpenAI allows up to 400 questions per request; Google up to 1,000.</li> <li> <strong>Price</strong>: Input is $0.042 for Jev 1.14 and Microsoft Decision-1.1, and $0.10 for OpenAI and Google (per million tokens). Output is free.</li> <li> <strong>Latency</strong>: Jev’s vendor range is 70–500 ms; Google Gemini Decision 2’s official end-to-end is 120–170 ms (first generation, third-party: 150–250). Microsoft’s first model claimed 85 ms; JevBench measured 459 ms. No millisecond figure found for OpenAI.</li> <li> <strong>Quality</strong>: Artificial Analysis v2 #1 is Drex Max v1.1 at 73; the top three are within 1 point. LeanMCP JevBench’s top five sit at 75.6–78.0; Microsoft is 75.6. The two boards are not interchangeable. Google says Gemini Decision 2 ties for #1 on Artificial Analysis at 79; the index version is not stated.</li> <li> <strong>Evidence</strong>: Request shapes were checked against TypeSafe, OpenAI and Google docs; prices, latency and scores mostly come from third-party write-ups and host pages and were not re-checked item by item against vendor docs.</li> </ul> </details> <p>Send the same ticket to Jev, Microsoft, OpenAI, and Google, and you get different request bodies, different prices, and latency numbers that barely compare. This post clears up one thing: <strong>where the four differ, and how to pick for the same ticket.</strong></p> <p>Background: inference has other ways to save money—cache hits in <em>The Illustrated KV Cache</em> and <em>The Illustrated Prefix Caching</em>, half-price waiting in <em>The Illustrated Batch API</em>, and GPU memory in <em>The Illustrated vLLM</em>. This essay is about another choice: which decision model to wire in for “choose, don’t write” jobs like ticket routing.</p> <p>These models move fast, so I only look at a fixed snapshot: public material available on <strong>2026-12-01</strong> (on 12-16 I added Gemini Decision 2, shipped on 12-15, and the new usage numbers). Request bodies were checked against TypeSafe, OpenAI, and Google docs; prices, latency, and scores mostly come from third-party reporting and host pages and were not re-checked item by item—wherever something is uncertain, I say so where it appears.</p> <p>The first half compares request, price, latency, scores, usage, and modalities side by side. The next two sections are a short mechanism appendix (why output is free; what public sources say about architecture and multi-question inference), so the “why it looks like this” is nearby when you pick. Selection steps and a recap close the post.</p> <h2 id="what-is-a-decision-model">A decision model does not write a reply—it picks one of the answers you allowed</h2> <p>Large language models are good at writing; decision models are good at choosing. You give them evidence and a question; they do not write a reply—they pick one of the answers you allowed and tell you how sure they are.</p> <p>Take customer support. A message comes in: “I was charged twice this month, order A1023.” How to write the reply still belongs to a large language model. Whether the ticket should go to billing or tech_support needs no prose—just a choice. That is where a decision model sits:</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-where" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="where"></iframe> <p><em>A decision model is a component in your program: evidence in, an answer and a probability out; if p clears the threshold τ, enqueue directly, otherwise hand back to a large language model or a human. The three APIs inside the dashed boxes are interchangeable.</em></p> <p>Notice <strong>τ</strong> in the figure. The model only produces a probability; whether to trust it is up to your program. High enough and you act; too low and the ticket goes back to a large language model or a person.</p> <p>The four dashed boxes on the right are what this post compares.</p> <h2 id="request">The same question, packaged three different ways</h2> <p>Start with the most visible difference: the same question, asked three ways.</p> <p>Below is the same ticket and the same multiple-choice question (three candidate queues) as a request. The stem and each candidate’s description are unchanged. One thing all four share: <strong>every candidate carries a one-line description</strong>—that is how the model tells them apart, so the descriptions must actually separate the options.</p> <p>Look at the packaging and they split into two camps. TypeSafe Jev, Microsoft Decision-1.1, and Google use the <strong>same shape</strong>: the question lives in an object, candidates are <code class="language-plaintext highlighter-rouge">criteria</code> (a candidate name maps to a description). Microsoft’s own docs say the request style is “similar to the System One API”; Google’s difference is that the evidence field is called <code class="language-plaintext highlighter-rouge">input</code> rather than <code class="language-plaintext highlighter-rouge">state</code>. OpenAI is the other camp: questions go in an <strong>array</strong>, each named with <code class="language-plaintext highlighter-rouge">name</code>, and candidates are <code class="language-plaintext highlighter-rouge">choices</code> (each with <code class="language-plaintext highlighter-rouge">value</code> and <code class="language-plaintext highlighter-rouge">description</code>).</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-req" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="req"></iframe> <p><em>Request bodies for the same multiple-choice question. Top: the shared shape for Jev, Microsoft, and Google, with a table of vendor differences (Google’s row already uses <code class="language-plaintext highlighter-rouge">gemini-decision-2</code>; the endpoint is unchanged). Bottom: OpenAI. Shapes follow each vendor’s docs; options and descriptions are ours, and only one question is shown.</em></p> <p>Microsoft differs in two places: <code class="language-plaintext highlighter-rouge">model</code> is the name of your own deployment, not the base model name; the endpoint sits under your Foundry resource, and auth uses Microsoft Entra ID or an <code class="language-plaintext highlighter-rouge">api-key</code>.</p> <p>Beyond packaging, the type names differ too: yes/no is noul at Jev and Google, and predicate at OpenAI (see the Decision Model summary). For yes/no, descriptions of “what counts as true / false” sit in <code class="language-plaintext highlighter-rouge">criteria.true / false</code> at Jev, and as <code class="language-plaintext highlighter-rouge">true_description / false_description</code> in Google’s examples. How many questions fit in one request differs more: OpenAI up to <strong>400</strong>, Google up to <strong>1,000</strong>; Jev’s docs only say multiple questions can run in parallel on the same state. All three question types can mix in one request; Google’s score questions put levels in an <strong>ordered array</strong> (low to high), while choice is a name→description object (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google blog</a> video example, <a href="https://aistudio.google.com/docs/decisions-api#multiple-questions" rel="external nofollow noopener" target="_blank">docs · Ask multiple questions</a>).</p> <p>So switching vendors is not hard: Jev, Microsoft, and Google almost copy-paste; OpenAI needs the object rewritten as an array.</p> <h2 id="price">Output is free; the bill is only the input price</h2> <p>All three bill only on input; output is free.</p> <p>Jev is <strong>$0.042</strong> on TypeSafe’s official pricing page (2026-11-03; see Illustrated Jev); Microsoft Decision-1.1 is also <strong>$0.042</strong> on Foundry’s global standard deployment, $0.046 in the US data zone, and $0.05 in EU and Asia-Pacific (<a href="https://commandline.microsoft.com/microsoft-decision-model-ga" rel="external nofollow noopener" target="_blank">Microsoft launch post</a>); OpenAI and Google are both <strong>$0.10</strong>, per million tokens (OpenAI’s price is retold inconsistently elsewhere—prefer the official Decisions guide).</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-price" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="price"></iframe> <p><em>List input prices for the four, per million tokens. Gemini Decision 2 matches Decision 1 (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google blog</a>).</em></p> <p>Token unit price becomes per-question cost only once you know how long each question is. Assume a ticket plus stem totals 300 tokens (my assumption, not a measurement): roughly $13 for Jev and Microsoft, about $30 for OpenAI and Google, per million questions. That is an estimate; I did not verify it item by item.</p> <p><strong>Why is output free?</strong> Because it does not generate text. Google’s docs say it “generates zero text tokens, so output token usage is always 0”; <a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel’s write-up</a> reads that as one forward pass that scores every allowed answer after reading the input once, rather than emitting tokens one by one—hence free output and latency that does not grow with question count. That second half is third-party interpretation; the vendor only stated the first half.</p> <h2 id="latency">Latency is hard to compare: different yardsticks, boxes you cannot line up</h2> <p>Latency is harder to compare. Only two vendors give milliseconds, and both are vendor-framed.</p> <p>Jev’s <strong>70–500 ms</strong> is TypeSafe’s own claim; the host page OrcaRouter separately gives a <strong>179 ms</strong> median time-to-first-token. Google’s Gemini Decision 2 is <strong>120–170 ms</strong> end-to-end—the first official number Google published in the <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">launch blog</a>. The first generation’s <strong>150–250 ms</strong> (end-to-end) and <strong>50–100 ms</strong> (model compute) come from <a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel</a> (the compute figure was measured with inputs ≤16K tokens and 1–100 questions, nearly flat). Nothing found for OpenAI this time.</p> <p>Microsoft’s numbers are the most interesting. First-generation Decision-1 claimed a median <strong>85 ms</strong> (second-hand reporting), but JevBench measured a median <strong>459 ms</strong> on a 124-request speed subset. Official notes for 1.1 only say “more than twice as fast as the first generation,” with no milliseconds.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-latency" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="latency"></iframe> <p><em>Light boxes are end-to-end ranges; purple marks narrower metrics: Jev’s red dot is the host-page p50 time-to-first-token, Gemini’s purple box is model compute, Microsoft’s purple dot is the vendor figure and the red dot is JevBench. Gemini Decision 2’s 120–170 ms is the end-to-end range from <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google’s official blog</a>; the Decision 1 row is third-party. Different definitions—do not compare box lengths directly.</em></p> <p>Also remember these are single small-request latencies, without your retries and fallbacks. To compare tail latency, measure p95 on your own load.</p> <h2 id="quality">Many leaderboards, each with its own ruler</h2> <p>Finally, quality. There are many boards, and each has its own ruler.</p> <p><strong>Artificial Analysis Decision Index v2</strong> (2026-11-08) is 45% private data (v1 was 25%), so its scores must not be mixed with v1.0 or v2.1. Liquid’s own citation of d1.2-ultra at 75 comes from v2.1, so it is not drawn below. <strong>LeanMCP JevBench</strong>’s composite averages within each of six dataset classes, then across classes; some models cover only some classes.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-score" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="score"></iframe> <p><em>Top: Artificial Analysis v2; dashed dots are approximate scores within 1 point of #1. Middle: LeanMCP JevBench snapshot. Bottom: Artificial Analysis scores from the <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google blog</a>, version unstated, on its own axis; Decision 1’s 66 is backed out from “13 points higher,” so it is dashed. The three axes have different ranges—do not compare positions across panels.</em></p> <p>Jev on JevBench is <strong>1.13</strong>, not 1.14, so that row is not a 1.14 result. Microsoft’s row is labeled “Microsoft Decision 1” with no 1.1 mark. Microsoft’s own launch post says Decision-1.1 scores 68 on Artificial Analysis v2.1, six points above the first generation; that is v2.1 and also not drawn.</p> <p>Google says Gemini Decision 2 <strong>ties for #1 at 79</strong> on the Artificial Analysis Decision Index, 13 points above the first generation (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google blog</a>). The blog does not say v2 or v2.1, and v2’s #1 was only 73 on 12-01, so 79 is likely another version or a later snapshot; the figure puts it alone on the bottom axis.</p> <h2 id="usage">Who is actually used: OpenRouter ranks by real request volume</h2> <p>Boards tell you who is more accurate, not who is being used. The <a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions ranking</a> ranks by <strong>real request volume</strong> (data through 2026-12-15, read on 2026-12-16; the previous snapshot went through 11-30).</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-usage" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="usage"></iframe> <p><em>Top ten decision models by request volume on OpenRouter (through 2026-12-15). Dark bars are TypeSafe’s two Jev versions. The right column is the board’s own change markers. Gemini Decision 2 shipped on 12-15 and is not yet in the top ten.</em></p> <p>Still on top: Jev 1.13 (<strong>1.03 billion</strong> requests, first time past a billion) and Jev 1.14 (911 million). By author, in the week of December 7 TypeSafe held <strong>65.8%</strong> of requests, Perplexity 18.8%, Liquid 6.5%, Microsoft 2.8%, Google 2.7%, OpenAI 1.6%, Cloudflare 0.7% (<a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions ranking</a>).</p> <p>Against the 11-30 snapshot, three changes stand out:</p> <ol> <li> <strong>Microsoft and Google are catching up.</strong> Weekly request volume rose <strong>121%</strong> and <strong>114%</strong> week over week; share moved from 1.2% and 1.0% to 2.8% and 2.7%, both ahead of OpenAI. Gemini Decision 1 climbed from #8 to #6 (81.1 million, +90%); Microsoft-Decision-1.1 from #10 to #7 (75.2 million, +170%).</li> <li> <strong>Perplexity’s free tier cooled.</strong> Decider V1.3 (free) fell from 318 million to 225 million and was overtaken by paid V1.2 (272 million), which supports the “free tier includes trial traffic” point below.</li> <li> <strong>Liquid refreshed.</strong> d1.3-ultra entered the top ten (30.1 million) and pushed out d1.2-ultra.</li> </ol> <p>The two snapshots may use different windows (the “change” column is the board’s own math, without naming the comparison period), so read ranks and magnitudes—do not subtract the percentages across snapshots.</p> <p>These counts only cover OpenRouter requests, not direct calls on each vendor’s own platform, so they look more like “what developers are willing to try on a third-party router” than whole-market share (my inference; the board does not say). Decider V1.3 is marked free, so trial traffic may inflate volume. Usage is also not quality: Jev leads here but only ranks third on JevBench above.</p> <h2 id="capabilities">Also ask whether it can read the evidence you have</h2> <p>Beyond price and scores, a practical question: can it read the evidence you have? For audio and video, only Google clearly documents support; Microsoft takes text, JSON, and images; open-weight models need a per-checkpoint check.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-modal" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="modal"></iframe> <p><em>Visual comparison: filled = supported, yellow = experimental, gray = unsupported or undocumented. Jev images need an extra header and are experimental; Microsoft’s docs say no audio or video; OpenAI’s docs say no files or audio; PDF and video are unmentioned in Jev, Microsoft, and OpenAI docs, so they are gray too. Both Gemini rows were checked against <a href="https://aistudio.google.com/docs/decisions-api#input" rel="external nofollow noopener" target="_blank">Google’s docs</a> (Decision 1 read on 2026-12-01, Decision 2 on 2026-12-16: input types, 1,000 questions, and the 262,144-token limit are the same across generations). Features move fast—prefer official docs.</em></p> <table> <thead> <tr> <th>Model</th> <th>Types</th> <th>Modalities</th> <th>Questions / request</th> <th>Deploy</th> </tr> </thead> <tbody> <tr> <td>Jev 1.14</td> <td>Choice / Noul / Score</td> <td>Text; image and Box experimental</td> <td>Multiple questions in parallel on the same state</td> <td>Hosted</td> </tr> <tr> <td>OpenAI gpt-6-luna</td> <td>predicate / choice / score (2–10 levels)</td> <td>Text, images, JSON, chat history</td> <td>Up to 400</td> <td>Hosted, prompt caching supported</td> </tr> <tr> <td>Microsoft Decision-1.1</td> <td>noul / choice / score</td> <td>Text, JSON, images (base64 in assets); no audio or video</td> <td>—, ~32K token input cap per request</td> <td>Foundry, GA</td> </tr> <tr> <td>Gemini Decision 1</td> <td>Yes/no / choice / score (2–255 items)</td> <td>Text, images, audio, video, PDF</td> <td>Up to 1,000; context 262,144 tokens</td> <td>Hosted, v1beta</td> </tr> <tr> <td>Gemini Decision 2 (12-15)</td> <td>Same</td> <td>Same, stronger long context and vision</td> <td>Same (up to 1,000, 262,144 tokens; <a href="https://aistudio.google.com/docs/decisions-api#limits" rel="external nofollow noopener" target="_blank">docs</a>)</td> <td>Hosted, v1beta; <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" rel="external nofollow noopener" target="_blank">Gemini for business</a> public preview</td> </tr> <tr> <td>Liquid d1.2 / ultra</td> <td>Includes multi-select, numeric ranges, single or multi box</td> <td>Includes audio, span localization</td> <td>—</td> <td>Hosted</td> </tr> <tr> <td>Perplexity Decider / Flash v1.3</td> <td>Ordered or unordered labels</td> <td>Text and vision</td> <td>—</td> <td>Hosted and open weights</td> </tr> <tr> <td>Open weights (HF, Liquid Open d1, AgentDecision-4B)</td> <td>Per checkpoint</td> <td>Per checkpoint</td> <td>—</td> <td>Local; 4B is attribution-noncommercial</td> </tr> </tbody> </table> <p>This table is compiled from vendor docs cited in the Decision Model summary. Whether OpenAI’s ZDR (zero data retention) and HIPAA needs are met, I have not checked.</p> <p>Versus Jev and OpenAI, Gemini Decision’s clearest difference (same across both generations) is <strong>input types</strong>. One request can read text, images, audio, video, and PDF together, with a 262,144-token context. <a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel</a> says most rivals take text only, or text plus images, with windows between 24K and 65K (that was their 2026-10-11 read of rival pages and may have changed). Google’s own examples are “call recording plus account info” and “scanned PDF claim plus damage photos,” with no separate transcription or OCR fee.</p> <p>Decision 2 adds no new input types; demos and use cases are on the <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google launch page</a>.</p> <p>On price and hosting, three points:</p> <ol> <li> <strong>Same price as OpenAI—about 2.4× Jev per token.</strong> The premium buys multimodal input and a large window.</li> <li> <strong>Narrower hosting.</strong> No open weights, no self-host. On Vertex AI, eesel wrote “coming soon” on November 12; I could not verify the current state. What I can confirm is the Gemini Developer API v1beta, plus availability on OpenRouter and Vercel AI Gateway. With Decision 2, Google Cloud’s <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions" rel="external nofollow noopener" target="_blank">Gemini for business</a> arrived (public preview, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Google blog</a>), so enterprise hosting loosened a bit.</li> <li> <strong>No discounts.</strong> Google’s official <a href="https://aistudio.google.com/docs/decisions-api#limitations" rel="external nofollow noopener" target="_blank">limitations</a> (read 2026-12-01; rechecked after Decision 2 on 12-16, unchanged) say no context caching, no Batch API, and no Flex/Priority inference—repeated system context is billed at full price every request; OpenAI supports prompt caching. The upside: shared input is counted once per request no matter how many questions you ask; eesel’s take is that ten questions on the same ticket cost far less than ten separate calls.</li> </ol> <p>So the rough pick: pure-text tickets favor Jev and Microsoft per token; if the input has audio, images, or PDFs, needs more than 32K context, or must run dozens of checks on one input, Gemini fits better. Decision 2 keeps the price and is faster, so that trade looks better than Generation 1.</p> <h2 id="why-is-output-free">Why is output free: because it does not generate text</h2> <p>Bottom line: <strong>because it does not generate text—not because output is somehow cheap.</strong></p> <p>A large language model writes token by token; each new token means another model pass, so output is expensive. TypeSafe’s <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" rel="external nofollow noopener" target="_blank">launch post</a> puts the contrast in one table: LLM output tokens cost about 5× input; Jev’s output is free (“too cheap to meter”) because it “generates all outputs in parallel in one query.” Google’s <a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">docs</a> are blunter: zero text tokens, so output token usage is always 0.</p> <p>The survey <a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">The Hitchhiker’s Guide to System 1 Models</a> puts it in a complexity table: autoregressive LLMs run as many serial forwards as output tokens; decision models need one parallel forward. The billable work left is “read the input once.”</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-passes" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="passes"></iframe> <p><em>A large language model reruns the model for every output token; a decision model runs once and emits probabilities, not text. The ~5× output/input price ratio is TypeSafe’s launch comparison.</em></p> <h2 id="if-i-were-designing-one">Appendix: what public sources say about architecture, training, and inference</h2> <p>No need to invent from scratch—plenty of open practice already. Below is what public sources say. Jev’s own architecture is unpublished; the launch post only calls it a “new model architecture.” The survey calls it a bidirectional encoder; that is the survey’s claim, and I could not verify it.</p> <p><strong>Architecture: two tracks.</strong></p> <ul> <li> <strong>Small encoders:</strong> Laya (421M, ModernBERT), Julia-1 (144M), <a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict-MQ</a> (395M, ModernBERT). Julia-1 and Laya median single-question latency on llama.cpp is 3 and 5 ms (RTX PRO 6000, from the <a href="https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp" rel="external nofollow noopener" target="_blank">HF blog</a>).</li> <li> <strong>Adapted LLMs:</strong> <a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity Decider</a> (Qwen3.8-27B; small is Qwen3.5-4B), <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a> (Qwen3.8-27B and Qwen3.5-9B), Microsoft (first gen Qwen3.5-9B; 1.1 is Gemma 4 26B A4B), <a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a> (Qwen hybrid). In the same table, 4B–27B models sit at 12–43 ms.</li> </ul> <p><strong>Readout.</strong> Take Perplexity: after each question, a special <code class="language-plaintext highlighter-rouge">&lt;|marker|&gt;</code> token; each option gets a label token (A, B, C). At the marker, keep <strong>only the rows of the base LM head that correspond to those labels</strong>, train it to turn the hidden state into option scores, then softmax. Verdict is the encoder version: a marker before each option, read that hidden state, add a type vector, run a two-layer MLP to one logit. Clef freezes the backbone and adds a routing head plus a rank-256 LoRA.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-readout" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="readout"></iframe> <p><em>How one forward becomes probabilities: take the answer at the readout position (Perplexity uses a dedicated marker; Inner Jev reads the last prompt position), the decision head turns the hidden state into per-option scores, then into probabilities by question type. Numbers in the figure are demo values.</em></p> <p><strong>Where did the vocabulary go?</strong> A base LM head emits a logit for every token in a huge vocabulary (hundreds of thousands). Decision models only score option labels, two ways: (1) compute the full vocabulary logits, keep only A/B/C, softmax among those (HF Transformers and Inner Jev); (2) like Perplexity, shrink the head to those rows and train cross-entropy only on them. Result: probability mass lives only over K options and sums to 1; other vocabulary tokens are dropped. That is why “the answer is always one of the options you gave.” Two notes: options use <strong>label tokens</strong> (A, B, C), not the option text, so tokenization length does not bias them; the text and descriptions sit in the input for the model to read. Google allows 2–255 options per question—letters run out. Inner Jev’s letter readout only supports A–P, at most 16 options; how other vendors label more, I did not find. Verdict takes another path: a marker per option, read that hidden state, a small MLP to one score—option count is independent of the vocabulary.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-vocab" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="vocab"></iframe> <p><em>Inner Jev’s letter readout: the last prompt position’s hidden state goes through the LM head to full-vocabulary logits; keep only rows A–P, softmax among them, drop the rest. Bar counts and heights are schematic.</em></p> <p><strong>The simplest start.</strong> <a href="https://arxiv.org/abs/2610.17205" rel="external nofollow noopener" target="_blank">Releasing the Inner Jev</a> spells this path out. The prompt is JSON with state, questions, and options labeled A, B, C… using the model’s chat template with thinking off. Do not generate an answer—take logits for letters A–P at the <strong>last prompt position</strong>, softmax among them (so this readout caps at 16 options). No training: Gemma 4 31B already scores 79.6 on OpenDecisions vs Jev’s 80.1. Next step: freeze the LM, add rank-32 LoRA and a decision head. Initialize the head from those letter rows of the LM head, plus a small correction learned from scratch. Train on DecisionBank (261,561 decisions) toward probability distributions, shuffle option order, average three random seeds; use bidirectional attention except on Gemma 4 31B. Result: Gemma 4 31B rises to 89.0. Ablations say the lift is mostly LoRA—training the head alone barely helps; no RL, no reward model, no extra losses. Calibration is temperature scaling only: fit a temperature ≥1 per question type on unseen task families—confidence only drops, answers never change. If one-forward confidence is below threshold, let the base model write a short rationale ≤512 tokens, re-read with the decision model, and average the two probability vectors.</p> <p><strong>Bidirectional attention.</strong> Perplexity and <a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a> both flip full-attention layers in the backbone from causal to bidirectional so evidence, question, and candidates see each other. Perplexity’s ablations say that helps.</p> <p><strong>Training.</strong></p> <ol> <li> <strong>Unified format:</strong> turn hundreds of public datasets (sentiment, NLI, intent, entity matching, moderation, fact-check, scoring…) into “one state, several questions, their options, one target.” The target can be a gold option or a probability distribution (<a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity</a>).</li> <li> <strong>Stages:</strong> general full fine-tune first (cross-entropy), then domain LoRA (merge with weights to limit drift), then another LoRA for vision; for text, average three random seeds.</li> <li> <strong>Distillation:</strong> small models take a large model’s distribution as the target and minimize KL. Perplexity says this generalizes better than hard CE, perhaps because it carries the teacher’s confidence on non-gold options. <a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a> uses multiple teachers, including reasoning models, to “distill reasoning into” one forward. Inner Jev’s training data follows the same idea: mix gold labels half-and-half with soft labels from Qwen3.8-27B (thinking on, two samples averaged).</li> <li> <strong>Calibration:</strong> proper scoring rules (Brier, log loss; CRPS for ordinal). Cloudflare published <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a>: label-smoothed CE plus Brier, then RLCD (RL for calibrated decisions) as a second objective—partial credit for adjacent ordinal options, plus a reference-model penalty against drift. TypeSafe’s RLCD details are unpublished beyond principles; the open reproduction OpenJev-RLCD is supervised fine-tuning plus temperature scaling, not real RL (both from the <a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">survey</a>).</li> <li> <strong>Augmentation and invariance:</strong> Clef shuffles field order, prompts, and schema structure with synthetic data. A <a href="https://arxiv.org/abs/2610.30970" rel="external nofollow noopener" target="_blank">compact-encoder paper</a> found that models that read all options together flip 12%–23% of answers when option order changes; scoring options one by one does not.</li> </ol> <p><strong>Inference:</strong> one Prefill, take logits at the marker, softmax over options—no decode. For choice, confidence is (max prob − 1/K) / (1 − 1/K) (from the <a href="https://huggingface.co/blog/decision" rel="external nofollow noopener" target="_blank">HF blog</a>).</p> <p><strong>Limits.</strong> With no intermediate steps, questions that need mid-chain reasoning suffer. <a href="https://arxiv.org/abs/2610.24929" rel="external nofollow noopener" target="_blank">What Can’t Jev Decide?</a> measured 97.5% when one forward is enough, only 74% when you must think first. It also does not know its own limits: confidence does not catch errors like “the state in the input is already stale.”</p> <h2 id="multiple-questions-in-one-request">Appendix: multiple questions in one request—how inference runs in parallel</h2> <p>Start with promised behavior. Google’s <a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">docs</a> say each question gets one forward on the shared input; questions cannot see each other; latency stays nearly flat as question count grows. Jev’s docs say questions are evaluated in parallel. The llama.cpp <a href="https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp" rel="external nofollow noopener" target="_blank">HF blog</a> says questions are answered independently, and that Kev-4B, lev, and OpenJev “process state only once”; others are unspecified.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-pack" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="pack"></iframe> <p><em>One request packed into a sequence: shared state is encoded once; each question is a block that reads out at its own marker.</em></p> <p>In implementation, the core is an <strong>attention mask</strong>: pack state and all questions into one sequence and decide who can see whom. Perplexity tried three schemes:</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-mask" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="mask"></iframe> <p><em>Three attention schemes for state (S) and two questions (Q1, Q2). Rows are the reader, columns the read target; a check means visible. Perplexity settled on the middle one.</em></p> <ul> <li> <strong>Everyone sees everyone</strong> (v1.2): state compute is shared, but one question’s answer can shift with other questions present.</li> <li> <strong>Questions isolated</strong> (v1.3, final choice): state can see all questions; each question sees only state and itself. Cross-question effects are only via state—more stable.</li> <li> <strong>Fully cacheable:</strong> state sees only itself; each question sees state and itself. State is question-agnostic and cacheable across requests. Not the default, because letting state see questions matters for many tasks—but a small fine-tune can switch.</li> </ul> <p><a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict</a> writes the rules most carefully (open source, encoder). Four rules:</p> <ol> <li> <strong>State sees only state.</strong> State encoding is question-agnostic and cacheable.</li> <li> <strong>Each question block sees only state and itself, and every block’s positions restart after state.</strong> So answers do not depend on which other questions share the request or their order—batch and solo match.</li> <li> <strong>Inside a block: question tokens see all options; each option sees state, the question, and itself.</strong> Options communicate only through question tokens.</li> <li> <strong>All options of one question share position ids.</strong> Permuting options changes nothing.</li> </ol> <p>Rule 3 is not optional. If options can also see each other, their marker tokens share position and visibility and collapse to one representation: the model outputs a uniform distribution and fails to learn, while invariance tests still pass.</p> <p>The gain: one forward over the whole case is 2.7–2.8× faster than one pass per question (batch 8; batch 1 is 1.3–1.8×). The cost: giving each question a “state copy that can see that question” gains 0.9–3.5 points on RACE and MultiRC but is 1.4–2.5× slower, with no measurable gain on its own decision bench.</p> <iframe class="figure-frame" src="/assets/figures/decision-model.en.html?v=72c920cd5f#only-cost" style="height:400px" sandbox="allow-scripts allow-same-origin" loading="lazy" title="cost"></iframe> <p><em>Same three questions: separate calls read 1,980 tokens; one packed request reads 780. Numbers are demo assumptions (600-token ticket, three 60-token questions), not measurements.</em></p> <p>What about decoder versions? Cloudflare says <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Clef</a> does one Prefill-only forward, then scores valid schema options in parallel. Causal masking already looks like scheme three above: state first, seeing only itself. My inference: commercial APIs mostly look like this too, but Google, Jev, and OpenAI publish behavior (mutual invisibility, one forward), not the implementation.</p> <p>One more number to handle carefully: the survey says “10 decisions ≈ 1.3× a single,” but in the Verdict paper I only found the multiples above—no 1.3—so I did not use it.</p> <p><strong>Implications for use:</strong> put every question about the same evidence in one request; one question’s answer cannot feed another, because they cannot see each other; speculative extra questions barely add latency—only their own instruction tokens.</p> <h2 id="how-to-choose">How to choose: four steps on your own tickets</h2> <p>Put together, picking is four steps:</p> <ol> <li> <strong>Filter by type and modality.</strong> Text-only multiple choice: all four work. Need audio or video: only Google.</li> <li> <strong>Send the same tickets and the same candidates to the shortlisted two or three.</strong> Rewrite request bodies per the packaging above; leave stems and candidates untouched.</li> <li> <strong>Track end-to-end metrics.</strong> Accept coverage, accept accuracy, deferral rate, cost per successful task, and p95 latency (definitions in the Decision Model summary).</li> <li> <strong>Pin versions and retest.</strong> Record model version, option order, and thresholds—leaderboard scores are not comparable across versions. Same within one vendor: Gemini Decision 1 → 2’s <a href="https://aistudio.google.com/docs/decisions-api#calibration-migration" rel="external nofollow noopener" target="_blank">official migration notes</a> say you cannot just change the model name— <ul> <li>noul probabilities widen from 0.01–0.99 to 0–1; client checks that clamp that band must go;</li> <li>probability distributions and score confidence algorithms both changed; retune τ per question type on your labeled data;</li> <li>adding or removing sibling questions in the same request causes tiny numeric drift—if thresholds are tight, calibrate with the same question mix as production.</li> </ul> </li> </ol> <p>That is it—not complicated. The hard part is running steps 2 and 3 on your own data.</p> <p><strong>Note: Anthropic.</strong> I did not find an Anthropic-owned decision model or Decisions API (only that this search did not find one—not proof none exists). Vercel’s <a href="https://ai-sdk.dev/docs/ai-sdk-core/decisions" rel="external nofollow noopener" target="_blank">AI SDK</a> offers <code class="language-plaintext highlighter-rouge">anthropic.decisionModel(...)</code>, but that is a wrapper over Claude: yes/no probabilities are estimated from prompting, not calibrated one-forward probabilities. To use Claude as a baseline, treat Claude Haiku as a general LLM baseline the way papers do, e.g. <a href="https://arxiv.org/pdf/2610.29961" rel="external nofollow noopener" target="_blank">Commit or Abstain?</a>.</p> <h2 id="recap">Recap</h2> <ul> <li> <strong>Where they differ:</strong> two request camps (Jev/Microsoft/Google vs OpenAI’s array); input at $0.042 vs $0.10; output free everywhere; latency yardsticks do not line up; the two leaderboards are not interchangeable.</li> <li> <strong>How to filter:</strong> pure-text tickets favor Jev / Microsoft on unit price; need audio, video, PDF, or a huge context—look at Gemini; many questions on one input—prefer a vendor that packs them.</li> <li> <strong>How to verify:</strong> send the same tickets and candidates to the shortlisted two or three; track accept coverage, accuracy, deferral, cost per successful task, and p95 latency; pin versions and retest.</li> <li> <strong>Mechanism reminder:</strong> output is free because one forward emits probabilities, not tokens; packed questions cannot see each other, so one answer cannot feed another.</li> </ul> <h2 id="further-reading">Further reading</h2> <ul> <li> <em>The Illustrated KV Cache</em>, <em>The Illustrated Prefix Caching</em>, <em>The Illustrated vLLM</em>, <em>The Illustrated Batch API</em>: same series on cache hits, GPU memory, and half-price batch waiting.</li> <li> <a href="https://arxiv.org/abs/2610.33775" rel="external nofollow noopener" target="_blank">The Hitchhiker’s Guide to System 1 Models</a>: survey of decision models (its picture of Jev’s internals disagrees with official docs; treat it as a survey only).</li> <li> <a href="https://arxiv.org/abs/2610.20778" rel="external nofollow noopener" target="_blank">Verdict: Encode Once, Decide Many</a>, <a href="https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider" rel="external nofollow noopener" target="_blank">Perplexity Decider v1.3</a>, <a href="https://blog.cloudflare.com/clef-decision-models/" rel="external nofollow noopener" target="_blank">Cloudflare Clef</a>, <a href="https://arxiv.org/abs/2610.17205" rel="external nofollow noopener" target="_blank">Releasing the Inner Jev</a>, <a href="https://arxiv.org/abs/2611.26509" rel="external nofollow noopener" target="_blank">GLiDE</a>, <a href="https://arxiv.org/abs/2610.24929" rel="external nofollow noopener" target="_blank">What Can’t Jev Decide?</a>: masks, readout, training, and capability limits.</li> <li> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="external nofollow noopener" target="_blank">Gemini Decision 2 launch blog</a> (2026-12-15); <a href="https://www.eesel.ai/blog/gemini-decisions-api" rel="external nofollow noopener" target="_blank">eesel: Gemini Decisions API</a> (Decision 1 mechanism and comparisons).</li> <li> <strong>Main sources</strong> (looked up 2026-12-01; Decision 2 added 12-16): request bodies from <a href="https://docs.typesafe.ai/primitives/choice" rel="external nofollow noopener" target="_blank">TypeSafe Choice</a>, <a href="https://developers.openai.com/api/docs/guides/decisions" rel="external nofollow noopener" target="_blank">OpenAI Decisions</a>, <a href="https://aistudio.google.com/docs/decisions-api.md" rel="external nofollow noopener" target="_blank">Google Decisions</a>, <a href="https://commandline.microsoft.com/microsoft-decision-model-ga" rel="external nofollow noopener" target="_blank">Microsoft Decision-1.1</a>; boards and usage from <a href="https://artificialanalysis.ai/articles/decision-index-v2" rel="external nofollow noopener" target="_blank">Artificial Analysis v2</a> and <a href="https://openrouter.ai/rankings/decisions" rel="external nofollow noopener" target="_blank">OpenRouter Decisions</a> (CC BY 4.0). Prices and latency mostly from third-party reporting; official docs not re-checked item by item. Figures and tone draw on Maarten Grootendorst’s <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses" rel="external nofollow noopener" target="_blank">A Visual Guide to Agent Harnesses</a>; prose and figures were rewritten and redrawn.</li> </ul> </div> <hr> <div class="author-box"> <p><strong>About the author</strong></p> <p>Dongxiao Huang is a Senior Staff Researcher at Tencent IEG Global in London, working on Unreal Engine and AI for game development in the AI Accelerator team. Before that he led DataBrain, the AI agent platform for game publishing. MSc Computing Science with Distinction, Imperial College London.</p> <p><a href="/">Home</a> · <a href="/cv/">CV</a> · <a href="/blog/">All illustrated essays</a></p> <p><strong>More illustrated essays</strong></p> <ul> <li><a href="/en/kv-cache/">The Illustrated KV Cache: Why Output Tokens Cost More, and Why the Cache Is Cheap</a></li> <li><a href="/en/prefix-caching/">The Illustrated Prefix Caching: Why a Shared Beginning Skips Work and Cost</a></li> <li><a href="/en/vllm/">The Illustrated vLLM: Treat GPU Memory Like RAM and Serve More Requests</a></li> <li><a href="/en/batch-api/">The Illustrated Batch API: The Half Price Comes from Waiting</a></li> </ul> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Dongxiao Huang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-9JCC2ZMHC2"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-9JCC2ZMHC2");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    (function () {
+      var chevron =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      addBackToTop({
+        diameter: 28,
+        backgroundColor: 'transparent',
+        textColor: 'inherit',
+        cornerOffset: 24,
+        showWhenScrollTopIs: 400,
+        zIndex: 10,
+        innerHTML: chevron,
+      });
+      var button = document.getElementById('back-to-top');
+      if (button) {
+        button.setAttribute('role', 'button');
+        button.setAttribute('tabindex', '0');
+        button.setAttribute('aria-label', 'Back to top');
+        button.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            button.click();
+          }
+        });
+      }
+    })();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "Research",
+          description: "Research on knowledge-enhanced language models, game knowledge graphs, and recommendation, and patents from building games data systems at Tencent.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Games data, AI agents, teaching and talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Illustrated notes on LLM inference, caching and API pricing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV of Dongxiao Huang, Senior Staff Researcher at Tencent IEG Global.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-lt-i-class-quot-fa-solid-fa-language-quot-title-quot-en-中文-quot-aria-label-quot-en-中文-quot-gt-lt-i-gt",
+          title: "&lt;i class=&quot;fa-solid fa-language&quot; title=&quot;EN / 中文&quot; aria-label=&quot;EN / 中文&quot;&gt;&lt;/i&gt;",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/language/";
+          },
+        },{id: "post-图解-skydive",
+        
+          title: "图解 Skydive",
+        
+        description: "下午两点，海报五点要交，上面的 logo 还是旧的。小林没有打开设计软件，而是把电脑交给了 AI。这一回，小林不开车，坐副驾驶。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/skydive/";
+          
+        },
+      },{id: "post-a-visual-guide-to-skydive",
+        
+          title: "A Visual Guide to Skydive",
+        
+        description: "It&#39;s 2 p.m. The poster is due at five, and it still has the old logo. Instead of opening a design app, Xiaolin hands the computer over to the AI. This time, Xiaolin rides shotgun.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/skydive/";
+          
+        },
+      },{id: "post-图解-muse-产品设计",
+        
+          title: "图解 Muse 产品设计",
+        
+        description: "小林把一长串待办交给了 Muse。这一周，它每多露一手本事，就多带来一个麻烦。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-product-design/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-product-design",
+        
+          title: "A Visual Guide to Muse Product Design",
+        
+        description: "Xiaolin hands Muse a long to-do list. Over one week, every new thing it can do brings a new problem.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-product-design/";
+          
+        },
+      },{id: "post-图解-muse-安全架构",
+        
+          title: "图解 Muse 安全架构",
+        
+        description: "小林把邮箱和信用卡交给了 AI，一个骗子花了一周想把它们骗走。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/muse-security-architecture/";
+          
+        },
+      },{id: "post-a-visual-guide-to-muse-security-architecture",
+        
+          title: "A Visual Guide to Muse Security Architecture",
+        
+        description: "Xiaolin hands her email and credit card to an AI. A scammer spends a week trying to talk them out of it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/muse-security-architecture/";
+          
+        },
+      },{id: "post-图解-unreal-engine-mcp",
+        
+          title: "图解 Unreal Engine MCP",
+        
+        description: "Unreal MCP 是运行在 Unreal Editor 进程内的 MCP 服务，它把编辑器操作暴露成工具，让客户端可以查询和调用。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-the-illustrated-unreal-engine-mcp",
+        
+          title: "The Illustrated Unreal Engine MCP",
+        
+        description: "Unreal MCP is an MCP server that runs inside the Unreal Editor process. It exposes editor operations as tools that a client can query and call.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/unreal-engine-mcp/";
+          
+        },
+      },{id: "post-图解-decision-model-同一张工单怎么选",
+        
+          title: "图解 Decision Model：同一张工单怎么选",
+        
+        description: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/decision-model/";
+          
+        },
+      },{id: "post-the-illustrated-decision-model-how-to-pick-one-for-the-same-ticket",
+        
+          title: "The Illustrated Decision Model: How to Pick One for the Same Ticket",
+        
+        description: "Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/decision-model/";
+          
+        },
+      },{id: "post-图解-batch-api-半价是用等待换来的",
+        
+          title: "图解 Batch API：半价是用等待换来的",
+        
+        description: "批处理为什么是半价：你让服务商挑时间算，它把活塞进 GPU 的空闲时段。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/batch-api/";
+          
+        },
+      },{id: "post-the-illustrated-batch-api-the-half-price-comes-from-waiting",
+        
+          title: "The Illustrated Batch API: The Half Price Comes from Waiting",
+        
+        description: "Why batch is half price: you let the provider pick the time, and it fits your jobs into idle GPU hours.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/batch-api/";
+          
+        },
+      },{id: "post-图解-vllm-把显存当内存管-一块-gpu-多服务几倍的请求",
+        
+          title: "图解 vLLM：把显存当内存管，一块 GPU 多服务几倍的请求",
+        
+        description: "显存到底被什么占满了，PagedAttention 怎样像操作系统管内存一样管 KV Cache。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/vllm/";
+          
+        },
+      },{id: "post-the-illustrated-vllm-treat-gpu-memory-like-ram-and-serve-more-requests",
+        
+          title: "The Illustrated vLLM: Treat GPU Memory Like RAM and Serve More Requests",
+        
+        description: "What actually fills GPU memory, and how PagedAttention manages the KV cache the way an operating system manages RAM.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/vllm/";
+          
+        },
+      },{id: "post-图解-prefix-caching-前缀缓存-为什么开头一样-就能少算-少付钱",
+        
+          title: "图解 Prefix Caching（前缀缓存）：为什么开头一样，就能少算、少付钱",
+        
+        description: "Agent 每一轮的开头都一样，模型凭什么说“这段我读过了”，又有哪些写法会把缓存弄坏。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/prefix-caching/";
+          
+        },
+      },{id: "post-the-illustrated-prefix-caching-why-a-shared-beginning-skips-work-and-cost",
+        
+          title: "The Illustrated Prefix Caching: Why a Shared Beginning Skips Work and Cost",
+        
+        description: "Every agent turn starts the same way. How the model knows it has read that part already, and which habits break the cache.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/prefix-caching/";
+          
+        },
+      },{id: "post-图解-kv-cache-为什么输出比输入贵-缓存又为什么能省钱",
+        
+          title: "图解 KV Cache：为什么输出比输入贵，缓存又为什么能省钱",
+        
+        description: "输出为什么比输入贵，缓存命中为什么便宜，从自注意力里的 K 和 V 讲起。",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/zh/kv-cache/";
+          
+        },
+      },{id: "post-the-illustrated-kv-cache-why-output-tokens-cost-more-and-why-the-cache-is-cheap",
+        
+          title: "The Illustrated KV Cache: Why Output Tokens Cost More, and Why the Cache...",
+        
+        description: "Why output tokens cost more than input, and why a cache hit is cheap, starting from the K and V in self-attention.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/en/kv-cache/";
+          
+        },
+      },{id: "news-the-first-run-of-natural-language-processing-39-projects-scut-nlp-course-39-relative-url-a-credit-course-run-jointly-by-tencent-games-academy-and-south-china-university-of-technology-finished-i-taught-on-it-as-one-of-eleven-tencent-lecturers",
+          title: 'The first run of [_Natural Language Processing_]({{ &amp;#39;/projects/scut-nlp-course/&amp;#39; | relative_url }}), a credit...',
+          description: "",
+          section: "News",},{id: "news-livestream-chatgpt-code-interpreter-an-ai-tool-changing-data-analysis",
+          title: 'Livestream: ChatGPT Code Interpreter, an AI Tool Changing Data Analysis',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2023-08-24-code-interpreter-livestream/";
+            },},{id: "news-selected-for-the-ieg-code-core-group-2024-2025-and-joined-the-python-working-group-of-tencent-39-s-company-wide-code-standards-oteam-which-defines-the-company-39-s-coding-standards",
+          title: 'Selected for the IEG Code Core Group (2024–2025) and joined the Python Working...',
+          description: "",
+          section: "News",},{id: "news-certified-as-a-tencent-company-level-lecturer-for-the-course-exploring-and-practising-chatgpt-in-data-analysis-appointed-for-a-two-year-term",
+          title: 'Certified as a Tencent company-level lecturer for the course *Exploring and Practising ChatGPT...',
+          description: "",
+          section: "News",},{id: "news-named-a-tencent-company-level-outstanding-mentor-of-2024-the-company-s-annual-award-for-mentors-of-new-team-members",
+          title: 'Named a Tencent Company-level Outstanding Mentor of 2024, the company’s annual award for...',
+          description: "",
+          section: "News",},{id: "news-talk-at-kingston-university-data-driven-game-publishing",
+          title: 'Talk at Kingston University: Data-Driven Game Publishing',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/2026-10-07-kingston/";
+            },},{id: "projects-ai-agents-on-databrain",
+          title: 'AI agents on DataBrain',
+          description: "Tencent IEG Global, London, 2023 to 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/games-data-agent/";
+            },},{id: "projects-jd-smart-speaker",
+          title: 'JD smart speaker',
+          description: "JD.com, Beijing, November 2018 to August 2020",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/jd-speaker/";
+            },},{id: "projects-data-driven-game-publishing",
+          title: 'Data-Driven Game Publishing',
+          description: "Invited talk at Kingston University, 7 October 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/kingston-talk/";
+            },},{id: "projects-databrain-overseas-games-data-platform",
+          title: 'DataBrain: overseas games data platform',
+          description: "Tencent, August 2020 to August 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/overseas-games-data/";
+            },},{id: "projects-natural-language-processing-course",
+          title: 'Natural Language Processing course',
+          description: "Adjunct Lecturer, School of Software Engineering, South China University of Technology, March 2021 to July 2023",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/scut-nlp-course/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6D%65@%64%6F%6E%67%78%69%61%6F%68%75%61%6E%67.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/dongxiaohuang", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/dongxiao-huang-b2b835151", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=psALtkgAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0002-8673-6504", "_blank");
+        },
+      },{
+        id: 'social-zhihu',
+        title: 'Zhihu',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.zhihu.com/people/sergio-89/posts", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> <script data-goatcounter="https://dongxiaohuang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> <script src="/assets/js/lang-switch.js?v=19ba3813e3"></script> <script defer src="/assets/js/toc-dashes.js?v=245812c3fe" data-lang="en"></script> </body> </html>
