@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "The Illustrated Decision Model: Picking One for Your Pipeline"
+title: "The Illustrated Decision Model: How to Pick One for the Same Ticket"
 date: 2026-12-01 12:00:00 +0000
-description: "Send the same ticket to Jev, Microsoft, OpenAI and Gemini decision models and compare requests, price, latency, scores and usage side by side."
+description: "Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."
 tags: [ai-infra, agent, decision-model]
 categories: illustrations
 lang: en
@@ -13,14 +13,14 @@ toc_style: dashes
 related_posts: false
 listed: true
 cover: assets/img/essays/decision-model/cover.png
-summary: "Send the same ticket to different decision models and you get different requests, prices, latencies and leaderboard scores. This post puts them side by side."
+summary: "Send the same ticket to four decision models: where they differ on request, price, latency and scores, and how to pick."
 card_tags: ["AI Infra", "Agent", "Decision Model"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=daed09b56e"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=fc5582fa11"></script>
 
 <details class="callout" markdown="1">
-<summary><strong>TLDR.</strong> Send the same ticket to different decision models and you get different requests, prices, latencies and leaderboard scores. This post puts them side by side.</summary>
+<summary><strong>TLDR.</strong> Send the same ticket to four decision models and you get different requests, prices, latencies and leaderboard scores. This post clears up where they differ and how to pick.</summary>
 
 - **Request**: All four have choice questions; yes/no is noul at Jev, Microsoft and Google, and predicate at OpenAI. Microsoft’s request body is almost the same as Jev’s; OpenAI puts questions in an array. OpenAI allows up to 400 questions per request; Google up to 1,000.
 - **Price**: Input is $0.042 for Jev 1.14 and Microsoft Decision-1.1, and $0.10 for OpenAI and Google (per million tokens). Output is free.
@@ -30,17 +30,15 @@ card_tags: ["AI Infra", "Agent", "Decision Model"]
 
 </details>
 
-Not every decision model is the same. Jev, Microsoft’s Decision-1.1, OpenAI’s Decisions API, and Google’s Gemini Decision 2 each have their own interface, price, and quirks. Which one you pick changes your program, and it is less simple than it looks.
+Send the same ticket to Jev, Microsoft, OpenAI, and Google, and you get different request bodies, different prices, and latency numbers that barely compare. This post clears up one thing: **where the four differ, and how to pick for the same ticket.**
 
-In fact, if you send the **same ticket** to each of them, you get different request shapes, different prices, and sets of latency numbers that barely compare.
+Background: inference has other ways to save money—cache hits in _The Illustrated KV Cache_ and _The Illustrated Prefix Caching_, half-price waiting in _The Illustrated Batch API_, and GPU memory in _The Illustrated vLLM_. This essay is about another choice: which decision model to wire in for “choose, don’t write” jobs like ticket routing.
 
-These models move fast, so I only look at a fixed snapshot: public material available on **2026-12-01** (on 12-16 I added Gemini Decision 2, shipped on 12-15, and the new usage numbers). That also makes it easier to update this post a year from now ;)
+These models move fast, so I only look at a fixed snapshot: public material available on **2026-12-01** (on 12-16 I added Gemini Decision 2, shipped on 12-15, and the new usage numbers). Request bodies were checked against TypeSafe, OpenAI, and Google docs; prices, latency, and scores mostly come from third-party reporting and host pages and were not re-checked item by item—wherever something is uncertain, I say so where it appears.
 
-I went through docs, write-ups, and leaderboards and drew them into 13 figures. One caveat up front: I checked request bodies against the three vendors’ official docs, but prices, latency, and scores mostly come from third-party reporting and host pages and were not re-checked item by item. Wherever something is uncertain, I say so where it appears.
+The first half compares request, price, latency, scores, usage, and modalities side by side. The next two sections are a short mechanism appendix (why output is free; what public sources say about architecture and multi-question inference), so the “why it looks like this” is nearby when you pick. Selection steps and a recap close the post.
 
-So, start with the most basic question.
-
-## What is a decision model? {#what-is-a-decision-model}
+## A decision model does not write a reply—it picks one of the answers you allowed {#what-is-a-decision-model}
 
 Large language models are good at writing; decision models are good at choosing. You give them evidence and a question; they do not write a reply—they pick one of the answers you allowed and tell you how sure they are.
 
@@ -49,7 +47,7 @@ Take customer support. A message comes in: “I was charged twice this month, or
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-where"
-  style="height:375px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="where"
@@ -61,7 +59,7 @@ Notice **τ** in the figure. The model only produces a probability; whether to t
 
 The four dashed boxes on the right are what this post compares.
 
-## Request {#request}
+## The same question, packaged three different ways {#request}
 
 Start with the most visible difference: the same question, asked three ways.
 
@@ -72,7 +70,7 @@ Look at the packaging and they split into two camps. TypeSafe Jev, Microsoft Dec
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-req"
-  style="height:810px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="req"
@@ -86,7 +84,7 @@ Beyond packaging, the type names differ too: yes/no is noul at Jev and Google, a
 
 So switching vendors is not hard: Jev, Microsoft, and Google almost copy-paste; OpenAI needs the object rewritten as an array.
 
-## Price {#price}
+## Output is free; the bill is only the input price {#price}
 
 All three bill only on input; output is free.
 
@@ -95,7 +93,7 @@ Jev is **$0.042** on TypeSafe’s official pricing page (2026-11-03; see Illustr
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-price"
-  style="height:330px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="price"
@@ -107,7 +105,7 @@ Token unit price becomes per-question cost only once you know how long each ques
 
 **Why is output free?** Because it does not generate text. Google’s docs say it “generates zero text tokens, so output token usage is always 0”; [eesel’s write-up](https://www.eesel.ai/blog/gemini-decisions-api) reads that as one forward pass that scores every allowed answer after reading the input once, rather than emitting tokens one by one—hence free output and latency that does not grow with question count. That second half is third-party interpretation; the vendor only stated the first half.
 
-## Latency {#latency}
+## Latency is hard to compare: different yardsticks, boxes you cannot line up {#latency}
 
 Latency is harder to compare. Only two vendors give milliseconds, and both are vendor-framed.
 
@@ -118,7 +116,7 @@ Microsoft’s numbers are the most interesting. First-generation Decision-1 clai
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-latency"
-  style="height:385px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="latency"
@@ -128,7 +126,7 @@ _Light boxes are end-to-end ranges; purple marks narrower metrics: Jev’s red d
 
 Also remember these are single small-request latencies, without your retries and fallbacks. To compare tail latency, measure p95 on your own load.
 
-## Quality {#quality}
+## Many leaderboards, each with its own ruler {#quality}
 
 Finally, quality. There are many boards, and each has its own ruler.
 
@@ -137,7 +135,7 @@ Finally, quality. There are many boards, and each has its own ruler.
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-score"
-  style="height:545px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="score"
@@ -149,7 +147,7 @@ Jev on JevBench is **1.13**, not 1.14, so that row is not a 1.14 result. Microso
 
 Google says Gemini Decision 2 **ties for #1 at 79** on the Artificial Analysis Decision Index, 13 points above the first generation ([Google blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)). The blog does not say v2 or v2.1, and v2’s #1 was only 73 on 12-01, so 79 is likely another version or a later snapshot; the figure puts it alone on the bottom axis.
 
-## Usage {#usage}
+## Who is actually used: OpenRouter ranks by real request volume {#usage}
 
 Boards tell you who is more accurate, not who is being used. The [OpenRouter Decisions ranking](https://openrouter.ai/rankings/decisions) ranks by **real request volume** (data through 2026-12-15, read on 2026-12-16; the previous snapshot went through 11-30).
 
@@ -176,14 +174,14 @@ The two snapshots may use different windows (the “change” column is the boar
 
 These counts only cover OpenRouter requests, not direct calls on each vendor’s own platform, so they look more like “what developers are willing to try on a third-party router” than whole-market share (my inference; the board does not say). Decider V1.3 is marked free, so trial traffic may inflate volume. Usage is also not quality: Jev leads here but only ranks third on JevBench above.
 
-## Capabilities {#capabilities}
+## Also ask whether it can read the evidence you have {#capabilities}
 
 Beyond price and scores, a practical question: can it read the evidence you have? For audio and video, only Google clearly documents support; Microsoft takes text, JSON, and images; open-weight models need a per-checkpoint check.
 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-modal"
-  style="height:350px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="modal"
@@ -216,7 +214,7 @@ On price and hosting, three points:
 
 So the rough pick: pure-text tickets favor Jev and Microsoft per token; if the input has audio, images, or PDFs, needs more than 32K context, or must run dozens of checks on one input, Gemini fits better. Decision 2 keeps the price and is faster, so that trade looks better than Generation 1.
 
-## Why is output free? {#why-is-output-free}
+## Why is output free: because it does not generate text {#why-is-output-free}
 
 Bottom line: **because it does not generate text—not because output is somehow cheap.**
 
@@ -227,7 +225,7 @@ The survey [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/261
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-passes"
-  style="height:300px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="passes"
@@ -235,7 +233,7 @@ The survey [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/261
 
 _A large language model reruns the model for every output token; a decision model runs once and emits probabilities, not text. The ~5× output/input price ratio is TypeSafe’s launch comparison._
 
-## If I were designing one: architecture, training, and inference {#if-i-were-designing-one}
+## Appendix: what public sources say about architecture, training, and inference {#if-i-were-designing-one}
 
 No need to invent from scratch—plenty of open practice already. Below is what public sources say. Jev’s own architecture is unpublished; the launch post only calls it a “new model architecture.” The survey calls it a bidirectional encoder; that is the survey’s claim, and I could not verify it.
 
@@ -249,7 +247,7 @@ No need to invent from scratch—plenty of open practice already. Below is what 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-readout"
-  style="height:450px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="readout"
@@ -262,7 +260,7 @@ _How one forward becomes probabilities: take the answer at the readout position 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-vocab"
-  style="height:330px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="vocab"
@@ -286,14 +284,14 @@ _Inner Jev’s letter readout: the last prompt position’s hidden state goes th
 
 **Limits.** With no intermediate steps, questions that need mid-chain reasoning suffer. [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929) measured 97.5% when one forward is enough, only 74% when you must think first. It also does not know its own limits: confidence does not catch errors like “the state in the input is already stale.”
 
-## Multiple questions in one request—how does inference work? {#multiple-questions-in-one-request}
+## Appendix: multiple questions in one request—how inference runs in parallel {#multiple-questions-in-one-request}
 
 Start with promised behavior. Google’s [docs](https://aistudio.google.com/docs/decisions-api.md) say each question gets one forward on the shared input; questions cannot see each other; latency stays nearly flat as question count grows. Jev’s docs say questions are evaluated in parallel. The llama.cpp [HF blog](https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp) says questions are answered independently, and that Kev-4B, lev, and OpenJev “process state only once”; others are unspecified.
 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-pack"
-  style="height:290px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="pack"
@@ -306,7 +304,7 @@ In implementation, the core is an **attention mask**: pack state and all questio
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-mask"
-  style="height:300px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="mask"
@@ -332,7 +330,7 @@ The gain: one forward over the whole case is 2.7–2.8× faster than one pass pe
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.en.html' | relative_url }}?v=72c920cd5f#only-cost"
-  style="height:230px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="cost"
@@ -346,7 +344,7 @@ One more number to handle carefully: the survey says “10 decisions ≈ 1.3× a
 
 **Implications for use:** put every question about the same evidence in one request; one question’s answer cannot feed another, because they cannot see each other; speculative extra questions barely add latency—only their own instruction tokens.
 
-## How to choose {#how-to-choose}
+## How to choose: four steps on your own tickets {#how-to-choose}
 
 Put together, picking is four steps:
 
@@ -362,20 +360,17 @@ That is it—not complicated. The hard part is running steps 2 and 3 on your own
 
 **Note: Anthropic.** I did not find an Anthropic-owned decision model or Decisions API (only that this search did not find one—not proof none exists). Vercel’s [AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/decisions) offers `anthropic.decisionModel(...)`, but that is a wrapper over Claude: yes/no probabilities are estimated from prompting, not calibrated one-forward probabilities. To use Claude as a baseline, treat Claude Haiku as a general LLM baseline the way papers do, e.g. [Commit or Abstain?](https://arxiv.org/pdf/2610.29961).
 
+## Recap {#recap}
+
+- **Where they differ:** two request camps (Jev/Microsoft/Google vs OpenAI’s array); input at $0.042 vs $0.10; output free everywhere; latency yardsticks do not line up; the two leaderboards are not interchangeable.
+- **How to filter:** pure-text tickets favor Jev / Microsoft on unit price; need audio, video, PDF, or a huge context—look at Gemini; many questions on one input—prefer a vendor that packs them.
+- **How to verify:** send the same tickets and candidates to the shortlisted two or three; track accept coverage, accuracy, deferral, cost per successful task, and p95 latency; pin versions and retest.
+- **Mechanism reminder:** output is free because one forward emits probabilities, not tokens; packed questions cannot see each other, so one answer cannot feed another.
+
 ## Further reading {#further-reading}
 
-- [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/2610.33775): survey of decision models—five architecture families, RLCD, and calibration theory (note: its picture of Jev’s internals and API disagrees with official docs; treat it as a survey only).
-- [Verdict: Encode Once, Decide Many](https://arxiv.org/abs/2610.20778): structured attention masks that read state and all questions once; open source.
-- [Perplexity Decider v1.3](https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider): three attention schemes, marker readout, three-stage training.
-- [Cloudflare Clef](https://blog.cloudflare.com/clef-decision-models/): Clef’s training and inference practice.
-- [Releasing the Inner Jev](https://arxiv.org/abs/2610.17205), [GLiDE](https://arxiv.org/abs/2611.26509), [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929): zero-training baseline, distillation from reasoning teachers, and one-forward capability limits.
-- [Gemini Decision 2 launch blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) (Google, 2026-12-15): 79 score, 120–170 ms, same price, mixed three-type examples, and Google internal use cases.
-- [Gemini Decisions API: how Google's decision model works, costs, and compares](https://www.eesel.ai/blog/gemini-decisions-api) (eesel, 2026-11-24): clear write-up of Gemini Decision 1’s mechanism, cost, limits, and comparison with Jev and OpenAI.
-
-## Sources and acknowledgments {#sources-and-acknowledgments}
-
-Data looked up on 2026-12-01, mostly third-party reporting and host pages: [Artificial Analysis Decision Index v2](https://artificialanalysis.ai/articles/decision-index-v2), [Gemini Decisions API coverage](https://aiweekly.co/alerts/google-launches-gemini-decisions-api-at-010-per-1m-tokens), [eesel: Gemini Decisions API](https://www.eesel.ai/blog/gemini-decisions-api), [OpenAI Decisions API pricing coverage](https://fourweekmba.com/ai-openai-prices-decisions-api-0-10-m-input-no-output-fees/), [Jev 1.14 on OrcaRouter](https://www.orcarouter.ai/models/typesafe/jev-1.14); usage from [OpenRouter Decisions ranking](https://openrouter.ai/rankings/decisions) (CC BY 4.0; updated 2026-12-16 to data through 2026-12-15; first edition through 2026-11-30); leaderboard snapshots from the Decision Model summary. Official docs were not re-checked item by item.
-
-**Gemini Decision 2 sources** (added 2026-12-16): scores, latency, price, usage, and use cases from the [Google launch blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) (2026-12-15); migration, confidence, input types, question/context limits, and limitations from [Google Decisions API docs](https://aistudio.google.com/docs/decisions-api) (read 2026-12-16); enterprise hosting in [Gemini for business docs](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions); third-party hosting on [OpenRouter](https://openrouter.ai/google/gemini-decision-2). All vendor-stated; no independent retest.
-
-Request bodies from these three official docs: [TypeSafe Choice](https://docs.typesafe.ai/primitives/choice), [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions), [Google Decisions API](https://aistudio.google.com/docs/decisions-api.md). Microsoft’s request body and pricing from [Microsoft-Decision-1.1 GA](https://commandline.microsoft.com/microsoft-decision-model-ga) and [Foundry docs](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision); 85 ms and 32K tokens from third-party [wilsonwu.me](https://wilsonwu.me/blog/2026/microsoft-decision-1/) and [innfactory.ai](https://innfactory.ai/en/ai-models/microsoft-decision-1/). Figures and tone draw on Maarten Grootendorst’s [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses): thick black outlines, flat fills, progressive unpacking, conversational explanation. Prose and figures were rewritten and redrawn.
+- _The Illustrated KV Cache_, _The Illustrated Prefix Caching_, _The Illustrated vLLM_, _The Illustrated Batch API_: same series on cache hits, GPU memory, and half-price batch waiting.
+- [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/2610.33775): survey of decision models (its picture of Jev’s internals disagrees with official docs; treat it as a survey only).
+- [Verdict: Encode Once, Decide Many](https://arxiv.org/abs/2610.20778), [Perplexity Decider v1.3](https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider), [Cloudflare Clef](https://blog.cloudflare.com/clef-decision-models/), [Releasing the Inner Jev](https://arxiv.org/abs/2610.17205), [GLiDE](https://arxiv.org/abs/2611.26509), [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929): masks, readout, training, and capability limits.
+- [Gemini Decision 2 launch blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) (2026-12-15); [eesel: Gemini Decisions API](https://www.eesel.ai/blog/gemini-decisions-api) (Decision 1 mechanism and comparisons).
+- **Main sources** (looked up 2026-12-01; Decision 2 added 12-16): request bodies from [TypeSafe Choice](https://docs.typesafe.ai/primitives/choice), [OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions), [Google Decisions](https://aistudio.google.com/docs/decisions-api.md), [Microsoft Decision-1.1](https://commandline.microsoft.com/microsoft-decision-model-ga); boards and usage from [Artificial Analysis v2](https://artificialanalysis.ai/articles/decision-index-v2) and [OpenRouter Decisions](https://openrouter.ai/rankings/decisions) (CC BY 4.0). Prices and latency mostly from third-party reporting; official docs not re-checked item by item. Figures and tone draw on Maarten Grootendorst’s [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses); prose and figures were rewritten and redrawn.

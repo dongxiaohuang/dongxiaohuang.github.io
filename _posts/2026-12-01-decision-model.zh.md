@@ -2,7 +2,7 @@
 layout: post
 title: "图解 Decision Model：同一张工单怎么选"
 date: 2026-12-01 12:00:00 +0000
-description: "把同一张工单发给 Jev、Microsoft、OpenAI、Gemini 等决策模型，并排比较请求、价格、耗时、榜单与用量。"
+description: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"
 tags: [ai-infra, agent, decision-model]
 categories: illustrations
 lang: zh
@@ -12,16 +12,15 @@ alternate: /en/decision-model/
 toc_style: dashes
 related_posts: false
 listed: true
-cover: assets/img/essays/decision-model/cover-zh.png
-og_image: /assets/img/essays/decision-model/og-zh.png
-summary: "把同一张工单发给不同的决策模型，请求、价格、耗时和榜单分数都不一样。这篇文章把它们并排摆出来。"
-card_tags: ["AI Infra", "Agent", "Decision Model"]
+cover: assets/img/essays/decision-model/cover.png
+summary: "同一张工单发给四家决策模型，请求、价格、耗时和榜单差在哪、该怎么挑。"
+card_tags: ["AI Infra", "智能体", "Decision Model"]
 ---
 
-<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=daed09b56e"></script>
+<script src="{{ '/assets/js/figure-frames.js' | relative_url }}?v=fc5582fa11"></script>
 
 <details class="callout" markdown="1">
-<summary><strong>TLDR.</strong> 把同一张工单发给不同的决策模型，请求、价格、耗时和榜单分数都不一样。这篇文章把它们并排摆出来。</summary>
+<summary><strong>TLDR.</strong> 同一张工单发给四家决策模型，请求、价格、耗时和榜单分数都不一样。这篇文章讲清差在哪、该怎么挑。</summary>
 
 - **请求**：四家都有 choice 题；是非题 Jev、Microsoft 和 Google 叫 noul，OpenAI 叫 predicate。Microsoft 与 Jev 的请求体几乎一样，OpenAI 把题目放进数组。OpenAI 单请求最多 400 题，Google 最多 1,000 题。
 - **价格**：输入价 Jev 1.14 和 Microsoft Decision-1.1 各 $0.042，OpenAI 和 Google 各 $0.10（每百万 token）；输出都不计费。
@@ -31,17 +30,15 @@ card_tags: ["AI Infra", "Agent", "Decision Model"]
 
 </details>
 
-并不是所有决策模型都一样。Jev、Microsoft 的 Decision-1.1、OpenAI 的 Decisions API、Google 的 Gemini Decision 2，各有各的接口、价格和脾气，挑哪一个会直接影响你的程序，而且并不像看上去那么简单。
+把同一张工单分别发给 Jev、Microsoft、OpenAI 和 Google，你会得到不同的请求体、不同的价格，以及几套不太能互相比的耗时。这篇文章要讲清一件事：**四家差在哪，同一张工单该怎么挑。**
 
-事实上，如果把**同一张工单**分别发给它们，我们会得到几份不同的请求、不同的价格，以及几套不太能互相比较的耗时数字。
+背景知识：推理侧另有几条省钱的路——缓存命中见《_图解 KV Cache_》和《_图解 Prefix Caching（前缀缓存）_》，批处理半价见《_图解 Batch API_》，显存怎么管见《_图解 vLLM_》。这篇讲的是另一层选择：工单分流这类「只选不写」的决策模型，该接哪一家。
 
-这些模型更新得很快，所以我只看一个固定的快照：**2026-12-01** 能查到的公开资料（12-16 补上了 12-15 发布的 Gemini Decision 2 和新的用量数据）。这样一年后更新这篇文章也会容易一些;)
+这些模型更新得很快，所以我只看一个固定快照：**2026-12-01** 能查到的公开资料（12-16 补上了 12-15 发布的 Gemini Decision 2 和新的用量数据）。请求体对着 TypeSafe、OpenAI、Google 的官方文档核对过；价格、耗时和榜单多来自第三方报道和托管页，没有逐项核对——不确定的地方会在它出现的地方说出来。
 
-我把文档、报道和榜单翻了一遍，把它们画成了 13 张图。有一点要先说清楚：请求体我对着三家的官方文档核对过，但价格、耗时和榜单多来自第三方报道和托管页，没有逐项核对。每处不确定的地方，我都会在它出现的地方说出来。
+前半先并排比请求、价格、耗时、榜单、用量和模态；后半两节是机制附录（为什么输出免费、公开资料里架构和多题推理怎么做），方便选型时知道「为什么会这样」。最后用四步选型 + 回顾收束。
 
-那么，先从最基本的问题开始。
-
-## 什么是决策模型？ {#what-is-a-decision-model}
+## 决策模型不写回复，只在你给定的答案里选一个 {#what-is-a-decision-model}
 
 大语言模型擅长写，决策模型擅长选。你给它一份证据和一道题，它不写回复，只在你给定的几个答案里选一个，并且告诉你它有多大把握。
 
@@ -50,7 +47,7 @@ card_tags: ["AI Infra", "Agent", "Decision Model"]
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-where"
-  style="height:375px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="where"
@@ -62,7 +59,7 @@ _决策模型是你程序里的一个部件：证据进去，答案和概率出�
 
 而右边那四个虚线框，就是这篇文章要比较的东西。
 
-## 请求 {#request}
+## 同一道题，三家请求体长得不一样 {#request}
 
 先看最直观的差别：同一道题，三家怎么问。
 
@@ -73,7 +70,7 @@ _决策模型是你程序里的一个部件：证据进去，答案和概率出�
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-req"
-  style="height:810px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="req"
@@ -87,7 +84,7 @@ Microsoft 有两处和别家不同：`model` 填的是你自己部署的名字�
 
 所以换一家并不难：Jev、Microsoft、Google 几乎可以照搬，换成 OpenAI 要把对象改成数组。
 
-## 价格 {#price}
+## 输出都不计费，账单只看输入单价 {#price}
 
 三家的输出都不计费，账单只看输入。
 
@@ -96,7 +93,7 @@ Jev 是 TypeSafe 官方定价页上的 **$0.042**（2026-11-03，见 图解 Jev�
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-price"
-  style="height:330px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="price"
@@ -108,7 +105,7 @@ token 单价要换成每道题的成本，得知道每道题有多长。假设�
 
 **输出为什么不收费？** 因为它不生成文字。Google 的文档写明它「生成零个文本 token，所以输出 token 用量永远是 0」；[eesel 的文章](https://www.eesel.ai/blog/gemini-decisions-api)的解读是，它把输入读一遍，一次前向就给每个允许的答案打分，而不是一个 token 一个 token 地往外写，所以输出免费，延迟也不随题数增加。这是第三方的解读，官方只说了前半句。
 
-## 耗时 {#latency}
+## 耗时难比：口径不同，框的长短不能直接对 {#latency}
 
 耗时更难比。只有两家给了毫秒数，而且都是厂商自己的口径。
 
@@ -119,7 +116,7 @@ Microsoft 的数字最有意思。第一代 Decision-1 自称中位 **85 毫秒*
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-latency"
-  style="height:385px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="latency"
@@ -129,7 +126,7 @@ _浅色框是端到端的区间，紫色是更窄的指标：Jev 的红点是托
 
 还要记住，这些都是单次小请求的延迟，不含你的重试和回退。想比较尾延迟，得在自己的负载上测第 95 百分位耗时。
 
-## 效果 {#quality}
+## 榜单很多，每个榜单有自己的尺子 {#quality}
 
 最后是效果。榜单很多，但每个榜单有自己的尺子。
 
@@ -138,7 +135,7 @@ _浅色框是端到端的区间，紫色是更窄的指标：Jev 的红点是托
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-score"
-  style="height:545px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="score"
@@ -150,7 +147,7 @@ Jev 在 JevBench 上是 **1.13**，不是 1.14，所以这一行不能直接当�
 
 Google 称 Gemini Decision 2 在 Artificial Analysis Decision Index 上 **79 分并列第一**，比第一代高 13 分（[Google 博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)）。博客没写是 v2 还是 v2.1，而 v2 榜首在 12-01 只有 73，所以 79 大概率是另一版本或之后的新快照，图里单独放在最下面一条轴上。
 
-## 用量 {#usage}
+## 谁在被用：OpenRouter 按真实请求量排名 {#usage}
 
 榜单告诉你谁更准，不告诉你谁在被用。[OpenRouter Decisions 排行](https://openrouter.ai/rankings/decisions)按**真实请求量**排名（数据截至 2026-12-15，2026-12-16 读取；上一版快照截至 11-30）。
 
@@ -177,14 +174,14 @@ _OpenRouter 上请求量前十的决策模型（数据截至 2026-12-15）。深
 
 这个数只算 OpenRouter 上的请求，不含各家自己平台上的直接调用，所以更像「开发者在第三方路由上愿意试什么」，不是整个市场的份额（这是我的推断，榜单没有说明）。Decider V1.3 标了免费，请求量里可能有试用的成分。用量也不代表效果好，Jev 在这里领先，在上面 JevBench 的分数却只排第三。
 
-## 能力 {#capabilities}
+## 还要看它能不能读你手上的证据 {#capabilities}
 
 价格和分数之外，还有一个很实际的问题：它能不能读你手上的证据。音频和视频，目前只有 Google 明确写了支持；Microsoft 收文本、JSON 和图片；开放权重的模型则要逐个检查点去核对。
 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-modal"
-  style="height:350px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="modal"
@@ -217,7 +214,7 @@ Decision 2 没加新的输入类型，演示和用例见 [Google 发布页](http
 
 所以选法大致是：输入是纯文本工单，Jev 和 Microsoft 每个 token 更便宜；输入里有语音、图片、PDF，或者需要超过 32K 的上下文，或者同一份输入要做几十项检查，Gemini 更合适。Decision 2 价格不变、更快，这笔交换比第一代更划算。
 
-## 输出为什么不用钱？ {#why-is-output-free}
+## 输出为什么不用钱：因为它不生成文字 {#why-is-output-free}
 
 先说结论：**因为它不生成文字，而不是因为输出特别便宜。**
 
@@ -228,7 +225,7 @@ Decision 2 没加新的输入类型，演示和用例见 [Google 发布页](http
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-passes"
-  style="height:300px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="passes"
@@ -236,7 +233,7 @@ Decision 2 没加新的输入类型，演示和用例见 [Google 发布页](http
 
 _大语言模型每写一个 token 就要再跑一遍模型，决策模型只跑一次，输出的是概率而不是文字。输出价约为输入价 5 倍是 TypeSafe 发布文章里的对比。_
 
-## 如果我来设计，架构、训练和推理怎么做？ {#if-i-were-designing-one}
+## 附录：公开资料里，架构、训练和推理怎么做 {#if-i-were-designing-one}
 
 不用凭空设计，开放的做法已经不少。下面是从公开资料里归纳的。Jev 本身的架构没有公开，发布文章只说是「新的模型架构」；综述说它是双向编码器，但那是综述的说法，我没能核实。
 
@@ -250,7 +247,7 @@ _大语言模型每写一个 token 就要再跑一遍模型，决策模型只跑
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-readout"
-  style="height:450px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="readout"
@@ -263,7 +260,7 @@ _一次前向怎么变成概率：答案在读出位置取（Perplexity 用专�
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-vocab"
-  style="height:330px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="vocab"
@@ -287,14 +284,14 @@ _Inner Jev 的字母读出：最后一个提示位置的隐藏状态经过语言
 
 **短板。** 因为不写中间步骤，需要中间推理才能做对的题它会吃亏。[What Can't Jev Decide?](https://arxiv.org/abs/2610.24929) 测到：一次前向就能解决的题，Jev 对 97.5%；需要先想一想的题只对 74%。而且它不知道自己的极限，置信度挡不住「输入里的状态本身过时」这类错误。
 
-## 一次请求里有多个 question，推理怎么做？ {#multiple-questions-in-one-request}
+## 附录：一次请求里多道题，推理怎么并行 {#multiple-questions-in-one-request}
 
 先说各家承诺的行为。Google 的[文档](https://aistudio.google.com/docs/decisions-api.md)写明：每道题都在共享输入上做一次前向，题与题互相看不见，题数增加时延迟几乎持平。Jev 的文档说题目并行评估。llama.cpp 的 [HF 博客](https://huggingface.co/blog/ggml-org/decision-models-in-llamacpp)说题是独立回答的，其中 Kev-4B、lev 和 OpenJev「只处理一次 state」，别的模型没说。
 
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-pack"
-  style="height:290px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="pack"
@@ -307,7 +304,7 @@ _一个请求被拼成一个序列：共享的 state 只编码一次，每道题
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-mask"
-  style="height:300px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="mask"
@@ -333,7 +330,7 @@ _state（S）和两道题（Q1、Q2）的三种注意力方案。每行是读的
 <iframe
   class="figure-frame"
   src="{{ '/assets/figures/decision-model.html' | relative_url }}?v=72c920cd5f#only-cost"
-  style="height:230px"
+  style="height:400px"
   sandbox="allow-scripts allow-same-origin"
   loading="lazy"
   title="cost"
@@ -347,7 +344,7 @@ _同样三道题，分开调用要读 1,980 个 token，打包成一次只读 78
 
 **对用法的含义**：同一份证据的所有问题放进同一个请求；一道题的答案不能当另一道题的输入，因为它们本来就互相看不见；加几道投机性的题几乎不加延迟，只多算它们自己的指令 token。
 
-## 怎么选 {#how-to-choose}
+## 怎么选：四步落到你自己的工单上 {#how-to-choose}
 
 把这几项放在一起，选型其实就是四步：
 
@@ -363,20 +360,17 @@ _同样三道题，分开调用要读 1,980 个 token，打包成一次只读 78
 
 **备注：Anthropic。** 我没查到 Anthropic 自己的决策模型或决策 API（只是这次搜索没查到，不代表一定没有）。Vercel 的 [AI SDK](https://ai-sdk.dev/docs/ai-sdk-core/decisions) 提供 `anthropic.decisionModel(...)`，但那是套在 Claude 上的包装，是非题的概率靠提示词估出来，不是一次前向算出的校准概率。要拿 Claude 做对照，可以把 Claude Haiku 当通用大模型基线，论文里也是这么用的，例如 [Commit or Abstain?](https://arxiv.org/pdf/2610.29961)。
 
+## 回顾 {#recap}
+
+- **差在哪**：请求体两派（Jev/Microsoft/Google 一派，OpenAI 数组另一派）；输入价 $0.042 vs $0.10；输出都不计费；耗时口径不能直接比；两个榜单分数不能换算。
+- **怎么筛**：纯文本工单看 Jev / Microsoft 的单价；要音频、视频、PDF 或超大上下文，看 Gemini；同一份输入要堆很多题，优先能打包的一家。
+- **怎么验**：同一批工单、同一份候选发给入围的两三家；记接纳覆盖率、正确率、回退率、每成功任务成本和 p95 耗时；固定版本后再复测。
+- **机制提醒**：输出免费是因为一次前向出概率、不写 token；多题打包时题与题互相看不见，一道题的答案不能当另一道的输入。
+
 ## 继续探索 {#further-reading}
 
-- [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/2610.33775)：决策模型的综述，含五类架构、RLCD 和校准理论（注意：它对 Jev 内部和 API 的描述与官方文档不一致，只当综述用）。
-- [Verdict: Encode Once, Decide Many](https://arxiv.org/abs/2610.20778)：一次读完 state 和所有题的结构化注意力掩码，开源。
-- [Perplexity Decider v1.3](https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider)：三种注意力方案、marker 读出和三阶段训练。
-- [Cloudflare Clef](https://blog.cloudflare.com/clef-decision-models/)：Clef 的训练与推理做法。
-- [Releasing the Inner Jev](https://arxiv.org/abs/2610.17205)、[GLiDE](https://arxiv.org/abs/2611.26509)、[What Can't Jev Decide?](https://arxiv.org/abs/2610.24929)：零训练基线、从推理教师蒸馏、一次前向的能力边界。
-- [Gemini Decision 2 发布博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)（Google，2026-12-15）：79 分、120–170 毫秒、价格不变、三题型混合示例和 Google 内部用例。
-- [Gemini Decisions API: how Google's decision model works, costs, and compares](https://www.eesel.ai/blog/gemini-decisions-api)（eesel，2026-11-24）：Gemini Decision 1 的机制、成本、限制和与 Jev、OpenAI 的对比，写得很清楚。
-
-## 来源与致谢 {#sources-and-acknowledgments}
-
-数据查阅于 2026-12-01，多为第三方报道和托管页：[Artificial Analysis Decision Index v2](https://artificialanalysis.ai/articles/decision-index-v2)、[Gemini Decisions API 报道](https://aiweekly.co/alerts/google-launches-gemini-decisions-api-at-010-per-1m-tokens)、[eesel：Gemini Decisions API](https://www.eesel.ai/blog/gemini-decisions-api)、[OpenAI Decisions API 定价报道](https://fourweekmba.com/ai-openai-prices-decisions-api-0-10-m-input-no-output-fees/)、[OrcaRouter 上的 Jev 1.14](https://www.orcarouter.ai/models/typesafe/jev-1.14)，用量数据来自 [OpenRouter Decisions 排行](https://openrouter.ai/rankings/decisions)（CC BY 4.0，2026-12-16 更新为截至 2026-12-15 的数据，首版截至 2026-11-30），榜单快照取自 Decision Model 汇总。没有逐项核对官方文档。
-
-**Gemini Decision 2 的来源**（2026-12-16 补充）：Gemini Decision 2 的分数、耗时、价格、用法和用例来自 [Google 发布博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)（2026-12-15）；迁移、confidence、输入类型、题数与上下文上限、限制来自 [Google Decisions API 文档](https://aistudio.google.com/docs/decisions-api)（2026-12-16 读取）；企业托管见 [Gemini for business 文档](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions)，第三方托管见 [OpenRouter](https://openrouter.ai/google/gemini-decision-2)。都是厂商自述，没有独立复测。
-
-请求体来自这三份官方文档：[TypeSafe Choice](https://docs.typesafe.ai/primitives/choice)、[OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions)、[Google Decisions API](https://aistudio.google.com/docs/decisions-api.md)。Microsoft 的请求体和价格来自 [Microsoft-Decision-1.1 正式发布](https://commandline.microsoft.com/microsoft-decision-model-ga) 和 [Foundry 文档](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)，85 毫秒和 32K token 来自第三方 [wilsonwu.me](https://wilsonwu.me/blog/2026/microsoft-decision-1/) 与 [innfactory.ai](https://innfactory.ai/en/ai-models/microsoft-decision-1/)。图和文风参考 Maarten Grootendorst 的 [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)：粗黑描边、平面填色、从小到大逐个拆开、口语化的讲法。文字和图都是重新撰写和绘制的。
+- 《_图解 KV Cache_》《_图解 Prefix Caching（前缀缓存）_》《_图解 vLLM_》《_图解 Batch API_》：同系列里推理侧的缓存、显存和批处理半价。
+- [The Hitchhiker's Guide to System 1 Models](https://arxiv.org/abs/2610.33775)：决策模型综述（对 Jev 内部的描述与官方文档不一致，只当综述用）。
+- [Verdict: Encode Once, Decide Many](https://arxiv.org/abs/2610.20778)、[Perplexity Decider v1.3](https://www.perplexity.ai/en-GB/hub/blog/perplexity-decider)、[Cloudflare Clef](https://blog.cloudflare.com/clef-decision-models/)、[Releasing the Inner Jev](https://arxiv.org/abs/2610.17205)、[GLiDE](https://arxiv.org/abs/2611.26509)、[What Can't Jev Decide?](https://arxiv.org/abs/2610.24929)：掩码、读出、训练与能力边界。
+- [Gemini Decision 2 发布博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)（2026-12-15）；[eesel：Gemini Decisions API](https://www.eesel.ai/blog/gemini-decisions-api)（Decision 1 机制与对比）。
+- **主要来源**（查阅于 2026-12-01，12-16 补 Decision 2）：请求体 [TypeSafe Choice](https://docs.typesafe.ai/primitives/choice)、[OpenAI Decisions](https://developers.openai.com/api/docs/guides/decisions)、[Google Decisions](https://aistudio.google.com/docs/decisions-api.md)、[Microsoft Decision-1.1](https://commandline.microsoft.com/microsoft-decision-model-ga)；榜单与用量 [Artificial Analysis v2](https://artificialanalysis.ai/articles/decision-index-v2)、[OpenRouter Decisions](https://openrouter.ai/rankings/decisions)（CC BY 4.0）。价格与耗时多来自第三方报道，未逐项核对官方文档。图和文风参考 Maarten Grootendorst 的 [A Visual Guide to Agent Harnesses](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses)；文字和图都是重新撰写和绘制的。
