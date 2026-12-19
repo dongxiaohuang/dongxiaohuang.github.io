@@ -10,7 +10,7 @@ nav: false
 
 <div class="row justify-content-center my-4">
   <div class="col-12 col-md-10">
-    {% include figure.liquid loading="eager" path="assets/img/code-interpreter-2023.jpg" alt="分享标题页：ChatGPT Code Interpreter，腾讯技术工程，2023.08.24" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/code-interpreter-2023.jpg" alt="分享标题页（当时标题）：ChatGPT Code Interpreter：革新数据分析的 AI 工具，腾讯技术工程，2023.08.24" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 
