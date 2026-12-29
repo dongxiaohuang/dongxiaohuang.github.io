@@ -70,7 +70,7 @@ DataBrain started in Shenzhen: I joined Tencent’s Interactive Entertainment Gr
 
 Research with Tsinghua University on knowledge-enhanced language models, game knowledge graphs and recommendation, published at ECAI 2023, SEKE 2023, CCKS 2021 and in _Electronics_. [All publications]({{ '/publications/' | relative_url }})
 
-From 2021 to 2023 I was an adjunct lecturer at the School of Software Engineering, South China University of Technology, teaching [_Natural Language Processing_]({{ '/projects/scut-nlp-course/' | relative_url }}), a credit course run jointly by Tencent Games Academy and SCUT. In October 2026 I gave the talk [_Data-Driven Game Publishing_]({{ '/projects/kingston-talk/' | relative_url }}) at Kingston University. I also wrote on [Zhihu](https://www.zhihu.com/people/sergio-89/posts), where I had more than 10,000 followers. I also offer one-on-one consulting on AI agents — 5 sessions completed, rated 5.0/5.
+From 2021 to 2023 I was an adjunct lecturer at the School of Software Engineering, South China University of Technology, teaching [_Natural Language Processing_]({{ '/projects/scut-nlp-course/' | relative_url }}), a credit course run jointly by Tencent Games Academy and SCUT. In October 2026 I gave the talk [_Data-Driven Game Publishing_]({{ '/projects/kingston-talk/' | relative_url }}) at Kingston University. I also wrote on [Zhihu](https://www.zhihu.com/people/sergio-89/posts), where I had more than 10,000 followers.
 
 ## <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
 
